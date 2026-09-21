@@ -3,9 +3,9 @@
 class SchoolDatatable {
     constructor({ url, tableId, bodyId, paginationId, columns, renderRow, perPage = 15 }) {
         this.url = url;
-        this.table = document.getElementById(tableId);
-        this.tbody = document.getElementById(bodyId || tableId + '-body');
-        this.paginationEl = document.getElementById(paginationId || tableId + '-pagination');
+        this.tableId = tableId;
+        this.bodyId = bodyId || tableId + '-body';
+        this.paginationId = paginationId || tableId + '-pagination';
         this.columns = columns;
         this.renderRow = renderRow;
         this.perPage = perPage;
@@ -17,9 +17,31 @@ class SchoolDatatable {
         this._searchTimer = null;
     }
 
+    get table() { return document.getElementById(this.tableId); }
+    get tbody() { return document.getElementById(this.bodyId); }
+    get paginationEl() { return document.getElementById(this.paginationId); }
+
     init() {
-        this._bindSortHeaders();
-        this.load();
+        // Table markup lives inside an Alpine `x-if` template (the card component) and
+        // isn't in the DOM yet when this inline script runs, so wait for it.
+        this._whenBodyReady(() => {
+            this._bindSortHeaders();
+            this.load();
+        });
+    }
+
+    _whenBodyReady(callback) {
+        if (this.tbody) {
+            callback();
+            return;
+        }
+        const observer = new MutationObserver(() => {
+            if (this.tbody) {
+                observer.disconnect();
+                callback();
+            }
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
     }
 
     async load() {
@@ -94,7 +116,7 @@ class SchoolDatatable {
 
         this.paginationEl.innerHTML = `
             <div class="flex items-center justify-between gap-4 flex-wrap">
-                <p class=”text-sm text-gray-600 dark:text-gray-400”>Showing ${from}&ndash;${to} of ${total}</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Showing ${from}&ndash;${to} of ${total}</p>
                 <div class="flex items-center gap-1">
                     <button class="px-3 py-1 text-sm border rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed" onclick="window.__currentDt.goToPage(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>&laquo; Prev</button>
                     ${pages}
