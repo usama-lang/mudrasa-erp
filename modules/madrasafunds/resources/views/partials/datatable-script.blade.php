@@ -3,9 +3,9 @@
 class MfDatatable {
     constructor({ url, tableId, bodyId, paginationId, columns, renderRow, perPage = 15 }) {
         this.url = url;
-        this.table = document.getElementById(tableId);
-        this.tbody = document.getElementById(bodyId || tableId + '-body');
-        this.paginationEl = document.getElementById(paginationId || tableId + '-pagination');
+        this.tableId = tableId;
+        this.bodyId = bodyId || tableId + '-body';
+        this.paginationId = paginationId || tableId + '-pagination';
         this.columns = columns;
         this.renderRow = renderRow;
         this.perPage = perPage;
@@ -17,9 +17,28 @@ class MfDatatable {
         this._searchTimer = null;
     }
 
+    get table() { return document.getElementById(this.tableId); }
+    get tbody() { return document.getElementById(this.bodyId); }
+    get paginationEl() { return document.getElementById(this.paginationId); }
+
     init() {
-        this._bindSortHeaders();
-        this.load();
+        // Table markup lives inside an Alpine `x-if` template (the card component) and
+        // may not be in the DOM yet when this inline script runs, so wait for it.
+        const start = () => {
+            this._bindSortHeaders();
+            this.load();
+        };
+        if (this.tbody) {
+            start();
+            return;
+        }
+        const observer = new MutationObserver(() => {
+            if (this.tbody) {
+                observer.disconnect();
+                start();
+            }
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
     }
 
     async load() {
@@ -109,23 +128,36 @@ class MfDatatable {
         this.load();
     }
 
-    bindSearch(inputId) {
-        const input = document.getElementById(inputId);
-        if (!input) return;
-        input.addEventListener('input', (e) => {
-            clearTimeout(this._searchTimer);
-            this._searchTimer = setTimeout(() => {
-                this.search = e.target.value;
-                this.currentPage = 1;
-                this.load();
-            }, 350);
+    // Search/filter controls live inside the card's Alpine `x-if` template, so they may
+    // not be in the DOM when this script runs. Delegate from `document` instead of binding
+    // directly to the element.
+    _delegate(eventName, elementId, handler) {
+        document.addEventListener(eventName, (e) => {
+            if (e.target && e.target.id === elementId) {
+                handler(e);
+            }
         });
     }
 
+    bindSearch(inputId) {
+        const apply = (value, immediate = false) => {
+            clearTimeout(this._searchTimer);
+            const run = () => {
+                const term = value.trim();
+                if (term === this.search) return;
+                this.search = term;
+                this.currentPage = 1;
+                this.load();
+            };
+            immediate ? run() : (this._searchTimer = setTimeout(run, 350));
+        };
+        this._delegate('input', inputId, (e) => apply(e.target.value));
+        // Native "search" event fires on Enter and when the clear (x) button is clicked.
+        this._delegate('search', inputId, (e) => apply(e.target.value, true));
+    }
+
     bindFilter(selectId, paramName) {
-        const select = document.getElementById(selectId);
-        if (!select) return;
-        select.addEventListener('change', (e) => {
+        this._delegate('change', selectId, (e) => {
             this.filters[paramName] = e.target.value;
             this.currentPage = 1;
             this.load();
@@ -133,9 +165,7 @@ class MfDatatable {
     }
 
     bindInput(inputId, paramName) {
-        const input = document.getElementById(inputId);
-        if (!input) return;
-        input.addEventListener('change', (e) => {
+        this._delegate('change', inputId, (e) => {
             this.filters[paramName] = e.target.value;
             this.currentPage = 1;
             this.load();

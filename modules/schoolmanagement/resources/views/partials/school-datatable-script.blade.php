@@ -131,23 +131,36 @@ class SchoolDatatable {
         this.load();
     }
 
-    bindSearch(inputId) {
-        const input = document.getElementById(inputId);
-        if (!input) return;
-        input.addEventListener('input', (e) => {
-            clearTimeout(this._searchTimer);
-            this._searchTimer = setTimeout(() => {
-                this.search = e.target.value;
-                this.currentPage = 1;
-                this.load();
-            }, 350);
+    // Search/filter controls live inside the card's Alpine `x-if` template, so they are
+    // not in the DOM when this script runs. Delegate from `document` instead of binding
+    // directly to the element.
+    _delegate(eventName, elementId, handler) {
+        document.addEventListener(eventName, (e) => {
+            if (e.target && e.target.id === elementId) {
+                handler(e);
+            }
         });
     }
 
+    bindSearch(inputId) {
+        const apply = (value, immediate = false) => {
+            clearTimeout(this._searchTimer);
+            const run = () => {
+                const term = value.trim();
+                if (term === this.search) return;
+                this.search = term;
+                this.currentPage = 1;
+                this.load();
+            };
+            immediate ? run() : (this._searchTimer = setTimeout(run, 350));
+        };
+        this._delegate('input', inputId, (e) => apply(e.target.value));
+        // Native "search" event fires on Enter and when the clear (x) button is clicked.
+        this._delegate('search', inputId, (e) => apply(e.target.value, true));
+    }
+
     bindFilter(selectId, paramName) {
-        const select = document.getElementById(selectId);
-        if (!select) return;
-        select.addEventListener('change', (e) => {
+        this._delegate('change', selectId, (e) => {
             this.filters[paramName] = e.target.value;
             this.currentPage = 1;
             this.load();
