@@ -75,22 +75,26 @@ x-init="
                 @php
                     $authSiteName = config('settings.app_name') ?: config('app.name');
                     $authLogo = config('settings.site_logo_dark') ?: config('settings.site_logo_lite');
-                    $authBackground = config('settings.auth_login_background');
+                    // Settings image first; otherwise the bundled madrasa photo.
+                    $authBackground = config('settings.auth_login_background')
+                        ?: (file_exists(public_path('images/auth/login-bg.jpg')) ? asset('images/auth/login-bg.jpg') : null);
                     $authAbout = config('settings.site_tagline');
                 @endphp
                 <div class="relative flex w-full min-h-screen flex-col lg:flex-row">
-                    {{-- Visual panel (start side): photo or pattern, logo, about text. Hidden on phones. --}}
-                    <div class="auth-visual relative hidden overflow-hidden lg:flex lg:flex-1"
+                    {{-- Visual panel (start side): madrasa photo, logo on top, about text. Hidden on phones. --}}
+                    <div class="auth-visual relative hidden overflow-hidden lg:flex lg:flex-1 {{ $authBackground ? 'has-photo' : '' }}"
                          @if ($authBackground) style="background-image: url('{{ $authBackground }}')" @endif>
-                        <div class="auth-visual-pattern absolute inset-0" aria-hidden="true"></div>
-                        <div class="relative z-1 flex w-full flex-col justify-between p-10 text-white">
-                            <div class="flex justify-end">
-                                <a href="{{ url('/') }}" class="flex flex-col items-center gap-2 text-center">
+                        @unless ($authBackground)
+                            <div class="auth-visual-pattern absolute inset-0" aria-hidden="true"></div>
+                        @endunless
+                        <div class="relative z-1 flex w-full flex-col justify-between p-8 text-white">
+                            <div class="flex justify-center">
+                                <a href="{{ url('/') }}" class="auth-logo-badge flex items-center gap-3 rounded-xl px-5 py-3 text-center">
                                     @if ($authLogo)
-                                        <img src="{{ $authLogo }}" alt="{{ $authSiteName }}" class="max-h-28">
+                                        <img src="{{ $authLogo }}" alt="{{ $authSiteName }}" class="max-h-20">
                                     @else
-                                        <iconify-icon icon="mdi:mosque" width="72" height="72" aria-hidden="true"></iconify-icon>
-                                        <span class="text-3xl font-bold leading-relaxed">{{ $authSiteName }}</span>
+                                        <iconify-icon icon="mdi:mosque" width="44" height="44" aria-hidden="true"></iconify-icon>
+                                        <span class="text-2xl font-bold leading-relaxed">{{ $authSiteName }}</span>
                                     @endif
                                 </a>
                             </div>

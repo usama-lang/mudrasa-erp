@@ -101,6 +101,9 @@
                 deleteConfirm: '{{ bi('Delete this student?') }}',
                 @endcan
             });
+            @can('school_fee.collect')
+            actions = actions.replace('</div>', `<a href="{{ route('school.fees.create') }}?student=${Number(item.id)}" class="btn btn-success btn-xs" title="{{ bi('Collect Fee') }}" aria-label="{{ bi('Collect Fee') }}"><iconify-icon icon="lucide:wallet" width="14" aria-hidden="true"></iconify-icon></a></div>`);
+            @endcan
             @can('school_student.edit')
             actions = actions.replace('</div>', `<button type="button" class="btn btn-default btn-xs" title="{{ bi('Record Leaving') }}" aria-label="{{ bi('Record Leaving') }}" onclick='window.dispatchEvent(new CustomEvent("open-leave-modal", { detail: ${detail} }))'><iconify-icon icon="lucide:log-out" width="14" aria-hidden="true"></iconify-icon></button></div>`);
             @endcan

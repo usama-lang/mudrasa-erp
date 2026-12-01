@@ -1,136 +1,105 @@
 <x-layouts.backend-layout :breadcrumbs="$breadcrumbs">
+    @php
+        $money = fn ($v) => number_format((float) $v, 0);
+        $methodLabels = ['cash' => bi('Cash'), 'bank_transfer' => bi('Bank Transfer'), 'cheque' => bi('Cheque')];
+        $cards = [
+            ['label' => bi("Today's collection"), 'value' => $money($stats['today_collection']), 'icon' => 'lucide:hand-coins', 'tint' => 'bg-emerald-100 text-emerald-700'],
+            ['label' => bi('This Month Collection'), 'value' => $money($stats['this_month_collection']), 'icon' => 'lucide:banknote', 'tint' => 'bg-sky-100 text-sky-700'],
+            ['label' => bi('Pending Monthly Dues'), 'value' => $stats['pending_dues'], 'icon' => 'lucide:circle-alert', 'tint' => 'bg-rose-100 text-rose-700'],
+            ['label' => bi('Receipts'), 'value' => number_format($stats['total_payments']), 'icon' => 'lucide:receipt', 'tint' => 'bg-violet-100 text-violet-700'],
+        ];
+    @endphp
 
-    {{-- Summary cards --}}
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
-        <x-card class="flex flex-col gap-2">
-            <div class="flex items-center gap-3">
-                <div class="rounded-lg bg-green-100 dark:bg-green-900/30 p-3">
-                    <iconify-icon icon="lucide:banknote" class="h-6 w-6 text-green-600 dark:text-green-400" width="24" height="24"></iconify-icon>
+    <div class="flex flex-col gap-4">
+        <section aria-label="{{ __('Statistics') }}" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            @foreach ($cards as $card)
+                <div class="info-card flex items-center gap-3 p-4">
+                    <span class="flex size-11 shrink-0 items-center justify-center rounded-full {{ $card['tint'] }}">
+                        <iconify-icon icon="{{ $card['icon'] }}" width="22" aria-hidden="true"></iconify-icon>
+                    </span>
+                    <span class="flex min-w-0 flex-col">
+                        <span class="text-2xl font-bold tabular-nums text-gray-900 dark:text-white">{{ $card['value'] }}</span>
+                        <span class="truncate text-sm text-gray-500 dark:text-gray-400">{{ $card['label'] }}</span>
+                    </span>
                 </div>
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ bi('This Month Collection') }}</p>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-white">PKR {{ number_format($stats['this_month_collection'], 0) }}</p>
-                </div>
-            </div>
-        </x-card>
+            @endforeach
+        </section>
 
-        <x-card class="flex flex-col gap-2">
-            <div class="flex items-center gap-3">
-                <div class="rounded-lg bg-red-100 dark:bg-red-900/30 p-3">
-                    <iconify-icon icon="lucide:alert-circle" class="h-6 w-6 text-red-600 dark:text-red-400" width="24" height="24"></iconify-icon>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ bi('Pending Monthly Dues') }}</p>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $stats['pending_dues'] }}</p>
-                </div>
-            </div>
-        </x-card>
-
-        <x-card class="flex flex-col gap-2">
-            <div class="flex items-center gap-3">
-                <div class="rounded-lg bg-blue-100 dark:bg-blue-900/30 p-3">
-                    <iconify-icon icon="lucide:receipt" class="h-6 w-6 text-blue-600 dark:text-blue-400" width="24" height="24"></iconify-icon>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ bi('Total Payments') }}</p>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $stats['total_payments'] }}</p>
-                </div>
-            </div>
-        </x-card>
-    </div>
-
-    <x-card>
-        {{-- Filter bar --}}
-        <form method="GET" action="{{ route('school.fees.index') }}" class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 mb-4">
-            <div class="flex items-end gap-2 flex-wrap">
-                @if($isSuperAdmin)
-                <div>
-                    <label class="form-label">{{ bi('Campus') }}</label>
-                    <select name="campus" class="form-control text-sm">
+        <x-card>
+            <form method="GET" action="{{ route('school.fees.index') }}" class="mb-3 flex flex-wrap items-end gap-2">
+                <input type="search" name="search" value="{{ $filters['search'] ?? '' }}" class="form-control w-full sm:w-72"
+                       placeholder="{{ bi('Receipt no., student, admission no.') }}" aria-label="{{ bi('Search') }}">
+                <input type="month" name="month" value="{{ $filters['month'] ?? '' }}" class="form-control w-44" aria-label="{{ bi('Month') }}">
+                <select name="state" class="form-control w-40" aria-label="{{ bi('Status') }}">
+                    <option value="">{{ bi('All') }}</option>
+                    <option value="active" @selected(($filters['state'] ?? '') === 'active')>{{ bi('Valid') }}</option>
+                    <option value="cancelled" @selected(($filters['state'] ?? '') === 'cancelled')>{{ bi('Cancelled') }}</option>
+                </select>
+                @if ($campuses->isNotEmpty())
+                    <select name="campus" class="form-control w-44" aria-label="{{ bi('All Campuses') }}">
                         <option value="">{{ bi('All Campuses') }}</option>
-                        @foreach($campuses as $c)
-                        <option value="{{ $c->id }}" @selected(request('campus') == $c->id)>{{ $c->name }}</option>
+                        @foreach ($campuses as $c)
+                            <option value="{{ $c->id }}" @selected((string) ($filters['campus'] ?? '') === (string) $c->id)>{{ $c->name }}</option>
                         @endforeach
                     </select>
-                </div>
                 @endif
-                <div>
-                    <label class="form-label">{{ bi('Fee Month') }}</label>
-                    <input type="month" name="month" value="{{ request('month') }}" class="form-control text-sm">
-                </div>
-                <div>
-                    <label class="form-label">{{ bi('Status') }}</label>
-                    <select name="status" class="form-control text-sm">
-                        <option value="">{{ bi('All Status') }}</option>
-                        <option value="paid" @selected(request('status') === 'paid')>{{ bi('Paid') }}</option>
-                        <option value="partial" @selected(request('status') === 'partial')>{{ bi('Partial') }}</option>
-                        <option value="waived" @selected(request('status') === 'waived')>{{ bi('Waived') }}</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn btn-default">{{ bi('Apply') }}</button>
+                <button type="submit" class="btn btn-primary">{{ bi('Show') }}</button>
+                @can('school_fee.collect')
+                    <a href="{{ route('school.fees.create') }}" class="btn btn-success ms-auto">
+                        <iconify-icon icon="lucide:plus" width="16" aria-hidden="true"></iconify-icon>
+                        {{ bi('Collect Fee') }}
+                    </a>
+                @endcan
+            </form>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-start">
+                    <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs">
+                        <tr>
+                            <th class="px-3 py-2">{{ bi('Receipt No.') }}</th>
+                            <th class="px-3 py-2">{{ bi('Date') }}</th>
+                            <th class="px-3 py-2">{{ bi('Student') }}</th>
+                            <th class="px-3 py-2">{{ bi('Months') }}</th>
+                            <th class="px-3 py-2 text-end">{{ bi('Paid') }}</th>
+                            <th class="px-3 py-2">{{ bi('Payment Method') }}</th>
+                            <th class="px-3 py-2">{{ bi('Received by') }}</th>
+                            <th class="px-3 py-2">{{ bi('Actions') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($receipts as $receipt)
+                            <tr class="border-b border-gray-100 dark:border-gray-700 {{ $receipt->isCancelled() ? 'opacity-60' : '' }}">
+                                <td class="px-3 py-1.5 ltr font-medium">
+                                    {{ $receipt->receipt_no }}
+                                    @if ($receipt->isCancelled())
+                                        <span class="badge badge-danger ms-1">{{ bi('Cancelled') }}</span>
+                                    @endif
+                                </td>
+                                <td class="px-3 py-1.5 ltr whitespace-nowrap">{{ $receipt->payment_date->format('d-m-Y') }}</td>
+                                <td class="px-3 py-1.5">
+                                    <div class="font-medium">{{ $receipt->student?->student_name }}</div>
+                                    <div class="text-xs text-gray-500">{{ $receipt->student?->schoolClass?->name }} · <span class="ltr">{{ $receipt->student?->admission_no }}</span></div>
+                                </td>
+                                <td class="px-3 py-1.5 text-xs">
+                                    {{ $receipt->lines->map(fn ($l) => $l->fee_month->locale(app()->getLocale())->translatedFormat('M Y'))->implode('، ') }}
+                                </td>
+                                <td class="px-3 py-1.5 text-end font-semibold tabular-nums">{{ $money($receipt->amount_paid) }}</td>
+                                <td class="px-3 py-1.5">{{ $methodLabels[$receipt->payment_method] ?? $receipt->payment_method }}</td>
+                                <td class="px-3 py-1.5">{{ $receipt->collectedBy?->full_name }}</td>
+                                <td class="px-3 py-1.5">
+                                    <a href="{{ route('school.fees.receipt', $receipt->id) }}" target="_blank" rel="noopener" class="btn btn-default btn-xs">
+                                        <iconify-icon icon="lucide:printer" width="14" aria-hidden="true"></iconify-icon>
+                                        {{ bi('Receipt') }}
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="8" class="px-3 py-8 text-center text-gray-500">{{ bi('No records found.') }}</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-            @can('school_fee.collect')
-            <a href="{{ route('school.fees.create') }}" wire:navigate class="btn btn-primary">
-                <iconify-icon icon="lucide:plus"></iconify-icon> {{ bi('Collect Fee') }}
-            </a>
-            @endcan
-        </form>
-
-        <div class="overflow-x-auto">
-            <table class="w-full text-sm text-start">
-                <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
-                    <tr>
-                        <th class="px-3 py-1.5">{{ bi('Receipt No.') }}</th>
-                        <th class="px-3 py-1.5">{{ bi('Student') }}</th>
-                        <th class="px-3 py-1.5">{{ bi('Class') }}</th>
-                        <th class="px-3 py-1.5">{{ bi('Month') }}</th>
-                        <th class="px-3 py-1.5">{{ bi('Amount') }}</th>
-                        <th class="px-3 py-1.5">{{ bi('Status') }}</th>
-                        <th class="px-3 py-1.5">{{ bi('Date') }}</th>
-                        <th class="px-3 py-1.5">{{ bi('Actions') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($payments as $payment)
-                    @php
-                        $statusClass = match($payment->status) {
-                            'paid'    => 'badge-success',
-                            'partial' => 'badge-warning',
-                            'waived'  => 'badge-default',
-                            default   => 'badge-default',
-                        };
-                        $statusLabel = match($payment->status) {
-                            'paid'    => bi('Paid'),
-                            'partial' => bi('Partial'),
-                            'waived'  => bi('Waived'),
-                            default   => $payment->status,
-                        };
-                    @endphp
-                    <tr wire:key="fee-{{ $payment->id }}" class="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                        <td class="px-3 py-1.5 font-mono text-gray-500">{{ $payment->receipt_no }}</td>
-                        <td class="px-3 py-1.5 font-medium">{{ $payment->student?->student_name ?? '—' }}</td>
-                        <td class="px-3 py-1.5">{{ $payment->schoolClass?->name ?? '—' }}</td>
-                        <td class="px-3 py-1.5">{{ $payment->fee_month->format('F Y') }}</td>
-                        <td class="px-3 py-1.5">PKR {{ number_format((float) $payment->amount_paid, 0) }}</td>
-                        <td class="px-3 py-1.5"><span class="badge {{ $statusClass }}">{{ $statusLabel }}</span></td>
-                        <td class="px-3 py-1.5 text-gray-500">{{ $payment->payment_date->format('M d, Y') }}</td>
-                        <td class="px-3 py-1.5">
-                            <div class="flex items-center gap-2">
-                                <a href="{{ route('school.fees.show', $payment->id) }}" wire:navigate class="text-blue-600 hover:underline dark:text-blue-400">{{ bi('View') }}</a>
-                                <a href="{{ route('school.fees.show', ['feePayment' => $payment->id, 'print' => 1]) }}" target="_blank" class="text-gray-600 hover:underline dark:text-gray-400">{{ bi('Print') }}</a>
-                            </div>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr><td colspan="8" class="text-center py-8 text-gray-500">{{ bi('No payments found.') }}</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-
-        <div class="mt-4">
-            {{ $payments->links() }}
-        </div>
-    </x-card>
-
+            <div class="mt-3">{{ $receipts->links() }}</div>
+        </x-card>
+    </div>
 </x-layouts.backend-layout>

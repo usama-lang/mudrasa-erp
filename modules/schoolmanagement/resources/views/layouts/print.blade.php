@@ -45,6 +45,7 @@
 <body>
     <div class="toolbar">
         <button type="button" onclick="window.print()">{{ bi('Print') }}</button>
+        @yield('toolbar_extra')
     </div>
 
     <main class="sheet @yield('sheet_class')">

@@ -55,6 +55,31 @@ test('login page uses the split portal layout with the site name', function () {
         ->assertSee('Ilm aur amal ka markaz');
 });
 
+test('login visual panel shows the madrasa photo by default and the logo badge on top', function () {
+    $this->get(route('login'))
+        ->assertOk()
+        ->assertSee('has-photo', false)
+        ->assertSee('images/auth/login-bg.jpg', false)
+        ->assertSee('auth-logo-badge', false);
+
+    config(['settings.auth_login_background' => '/storage/custom-bg.jpg', 'settings.site_logo_lite' => '/storage/logo.png']);
+
+    $this->get(route('login'))
+        ->assertOk()
+        ->assertSee('/storage/custom-bg.jpg', false)
+        ->assertSee('/storage/logo.png', false);
+});
+
+test('sidebar renders labelled nav, icon boxes for sections and dots for nested links', function () {
+    $html = $this->actingAs($this->user)->get(route('admin.home'))->assertOk()->getContent();
+
+    expect($html)->toContain('<nav aria-label="' . __('Main') . '"')
+        ->toContain('class="menu-icon"')
+        ->toContain('class="menu-dot"')
+        ->toContain('aria-controls="access-control-submenu"')
+        ->toContain('menu-item-logout');
+});
+
 test('the menu is built once per request and reused', function () {
     $this->actingAs($this->user);
 

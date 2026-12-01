@@ -194,19 +194,6 @@
     color: #fff;
 }
 
-#appSidebar .menu-item {
-    font-weight: 500;
-}
-
-#appSidebar .menu-item-icon,
-#appSidebar .menu-item iconify-icon {
-    color: #e5e7eb;
-}
-
-#appSidebar .menu-item-active {
-    background-color: rgb(255 255 255 / 0.1) !important;
-    color: #fff !important;
-}
 
 /* ---------- Cards ---------- */
 .ld-card {
@@ -366,4 +353,183 @@ input[type="radio"]:not(.peer):not(.sr-only):focus-visible {
 
 .dark .auth-form-panel {
     background: #111114;
+}
+
+/* Login photo: show the madrasa picture clearly, darken only the bottom for the about text. */
+.auth-visual.has-photo {
+    background-color: #efe9df;
+    background-size: cover;
+    background-position: center top;
+}
+
+.auth-visual.has-photo::before {
+    background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(20 24 35 / 0.8) 100%);
+}
+
+/* Logo sits on a white badge so it stays readable on a light photo. */
+.auth-logo-badge {
+    background: rgb(255 255 255 / 0.92);
+    color: var(--pt-ink);
+    box-shadow: 0 6px 20px rgb(15 23 42 / 0.18);
+    backdrop-filter: blur(4px);
+}
+
+.auth-logo-badge:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Sidebar: clean, even rows
+|--------------------------------------------------------------------------
+*/
+#appSidebar .sidebar-nav {
+    padding: 0.75rem 0.75rem 1.5rem;
+}
+
+#appSidebar .menu-group-heading {
+    margin: 0.75rem 0.625rem 0.25rem;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    opacity: 0.45;
+}
+
+#appSidebar .menu-list {
+    gap: 2px;
+}
+
+#appSidebar .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    position: relative;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+#appSidebar .menu-item:hover {
+    background-color: rgb(255 255 255 / 0.06);
+}
+
+#appSidebar .menu-item:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.6);
+    outline-offset: 1px;
+}
+
+#appSidebar .menu-item-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Icon box */
+#appSidebar .menu-icon {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: rgb(255 255 255 / 0.07);
+    color: #e5e7eb;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+#appSidebar .menu-item:hover .menu-icon {
+    background: rgb(255 255 255 / 0.13);
+}
+
+#appSidebar .menu-item-active {
+    background-color: rgb(255 255 255 / 0.1) !important;
+    color: #fff !important;
+}
+
+#appSidebar .menu-item-active .menu-icon {
+    background: #fff;
+    color: var(--pt-sidebar);
+}
+
+#appSidebar .menu-item-arrow {
+    position: static;
+    transform-origin: center;
+    flex: none;
+    opacity: 0.5;
+}
+
+/* Nested items: a thin guide line and small dots instead of icons */
+#appSidebar .submenu {
+    margin-inline-start: 1.5rem;
+    padding-inline-start: 0.5rem;
+    border-inline-start: 1px solid rgb(255 255 255 / 0.1);
+}
+
+#appSidebar .submenu.submenu-expanded {
+    margin-top: 2px;
+    margin-bottom: 4px;
+}
+
+#appSidebar .submenu li .menu-item {
+    min-height: 2.125rem;
+    padding-inline-start: 0.5rem;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+#appSidebar .submenu li .menu-item:hover,
+#appSidebar .submenu li .menu-item-active {
+    opacity: 1;
+}
+
+#appSidebar .menu-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: currentColor;
+    opacity: 0.45;
+    margin-inline: 0.25rem;
+}
+
+#appSidebar .menu-item-active .menu-dot {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.15);
+}
+
+/* Logout sits apart at the bottom */
+#appSidebar .menu-item-html {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+#appSidebar .menu-item-logout:hover {
+    background-color: rgb(239 68 68 / 0.15);
+    color: #fecaca !important;
+}
+
+#appSidebar .menu-item-logout:hover .menu-icon {
+    background: rgb(239 68 68 / 0.25);
+}
+
+/* Minified (icon-only) sidebar on desktop */
+@media (min-width: 1024px) {
+    .app-sidebar-minified .sidebar-nav {
+        padding-inline: 0.5rem;
+    }
+
+    .app-sidebar-minified .menu-item {
+        justify-content: center;
+    }
 }

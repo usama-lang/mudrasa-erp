@@ -275,10 +275,10 @@ class AdminMenuService
             'priority' => 10000,
             'html' => '
                 <li>
-                    <form method="POST" action="' . route('admin.logout.submit') . '">
+                    <form method="POST" action="' . route('logout') . '">
                         ' . csrf_field() . '
-                        <button type="submit" :style="`color: ${textColor}`" class="menu-item group w-full text-left menu-item-inactive text-gray-700 dark:text-white hover:text-gray-700">
-                            <iconify-icon icon="lucide:log-out" class="menu-item-icon " width="16" height="16"></iconify-icon>
+                        <button type="submit" :style="`color: ${textColor}`" class="menu-item menu-item-logout group w-full text-start menu-item-inactive text-gray-700 dark:text-white hover:text-gray-700">
+                            <span class="menu-icon" aria-hidden="true"><iconify-icon icon="lucide:log-out" class="menu-item-icon" width="18" height="18"></iconify-icon></span>
                             <span class="menu-item-text">' . __('Logout') . '</span>
                         </button>
                     </form>

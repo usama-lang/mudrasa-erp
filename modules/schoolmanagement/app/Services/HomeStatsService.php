@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\SchoolManagement\Services;
 
-use Modules\SchoolManagement\Models\FeePayment;
+use Modules\SchoolManagement\Models\FeeReceipt;
 use Modules\SchoolManagement\Models\Student;
 use Modules\SchoolManagement\Models\Teacher;
 
@@ -64,7 +64,8 @@ class HomeStatsService
         }
 
         if ($user->can('school_fee.view')) {
-            $collected = FeePayment::query()
+            $collected = FeeReceipt::query()
+                ->active()
                 ->whereBetween('payment_date', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])
                 ->when($campusId, fn ($q) => $q->where('campus_id', $campusId))
                 ->sum('amount_paid');

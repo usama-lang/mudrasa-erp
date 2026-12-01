@@ -171,7 +171,7 @@
 }
 
 .submenu li .menu-item {
-    @apply pl-12;
+    @apply ps-3;
 }
 
 /* Deeper nesting (3rd level) gets extra indentation so it visually sits under its parent submenu item. */
@@ -180,7 +180,7 @@
 }
 
 .submenu .submenu .submenu li .menu-item {
-    @apply pl-20;
+    @apply ps-20;
 }
 
 /* .submenu .menu-item,

@@ -79,7 +79,7 @@ class FeeReportController extends SchoolManagementController
                 ->where('enrollment_status', 'enrolled')
                 ->count();
 
-            $payments = FeePayment::where('department_id', $department->id)
+            $payments = FeePayment::notCancelled()->where('department_id', $department->id)
                 ->whereDate('fee_month', $month->toDateString());
 
             $collected = (clone $payments)->sum('amount_paid');
@@ -126,7 +126,7 @@ class FeeReportController extends SchoolManagementController
                 ->where('enrollment_status', 'enrolled')
                 ->count();
 
-            $payments = FeePayment::where('class_id', $class->id)
+            $payments = FeePayment::notCancelled()->where('class_id', $class->id)
                 ->whereDate('fee_month', $month->toDateString());
 
             $collected = (clone $payments)->sum('amount_paid');

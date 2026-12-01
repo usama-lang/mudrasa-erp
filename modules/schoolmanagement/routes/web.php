@@ -50,6 +50,9 @@ Route::middleware(['auth', 'verified'])
             Route::get('/collect', [FeeController::class, 'create'])->name('create');
             Route::post('/collect', [FeeController::class, 'store'])->name('store');
             Route::get('/search-student', [FeeController::class, 'searchStudent'])->name('search-student');
+            Route::get('/students/{student}/dues', [FeeController::class, 'dues'])->name('dues');
+            Route::get('/receipts/{receipt}', [FeeController::class, 'receipt'])->name('receipt');
+            Route::post('/receipts/{receipt}/cancel', [FeeController::class, 'cancel'])->name('cancel');
 
             Route::prefix('reports')->name('reports.')->group(function () {
                 Route::get('/', [FeeReportController::class, 'index'])->name('index');

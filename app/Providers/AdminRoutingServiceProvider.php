@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -44,8 +45,9 @@ class AdminRoutingServiceProvider extends ServiceProvider
             Route::get('admin/password/reset/{token}', fn ($token) => redirect()->route('password.reset', ['token' => $token]))->name('admin.password.reset');
             Route::post('admin/password/reset', fn () => redirect()->route('password.request'))->name('admin.password.reset.submit');
 
-            // Redirect old admin logout route
-            Route::post('admin/logout/submit', fn () => redirect()->route('logout'))->name('admin.logout.submit');
+            // Old admin logout route: log out directly. A redirect would turn the
+            // POST into a GET, and /logout only accepts POST (405).
+            Route::post('admin/logout/submit', [LoginController::class, 'logout'])->name('admin.logout.submit');
         });
     }
 }

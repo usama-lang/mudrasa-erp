@@ -14,6 +14,7 @@ class FeePayment extends Model
     protected $table = 'school_fee_payments';
 
     protected $fillable = [
+        'receipt_id',
         'student_id',
         'campus_id',
         'department_id',
@@ -22,6 +23,7 @@ class FeePayment extends Model
         'fee_month',
         'monthly_fee',
         'food_charges',
+        'month_due',
         'amount_paid',
         'discount',
         'balance',
@@ -40,6 +42,7 @@ class FeePayment extends Model
             'payment_date' => 'date',
             'monthly_fee'  => 'decimal:2',
             'food_charges' => 'decimal:2',
+            'month_due'    => 'decimal:2',
             'amount_paid'  => 'decimal:2',
             'discount'     => 'decimal:2',
             'balance'      => 'decimal:2',
@@ -58,6 +61,11 @@ class FeePayment extends Model
     public function getTotalDueAttribute(): float
     {
         return (float) $this->monthly_fee + (float) $this->food_charges;
+    }
+
+    public function receipt(): BelongsTo
+    {
+        return $this->belongsTo(FeeReceipt::class, 'receipt_id');
     }
 
     public function student(): BelongsTo
@@ -88,6 +96,17 @@ class FeePayment extends Model
     public function collectedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'collected_by');
+    }
+
+    /**
+     * Lines that count: not part of a cancelled receipt.
+     */
+    public function scopeNotCancelled(Builder $query): Builder
+    {
+        return $query->where(function (Builder $q) {
+            $q->whereNull('receipt_id')
+                ->orWhereHas('receipt', fn (Builder $r) => $r->whereNull('cancelled_at'));
+        });
     }
 
     public function scopePaid(Builder $query): Builder
