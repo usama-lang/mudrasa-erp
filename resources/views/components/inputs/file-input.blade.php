@@ -123,7 +123,7 @@
                     x-show="hasNewSelection"
                     x-cloak
                     x-on:click.stop.prevent="clearSelection()"
-                    class="absolute -top-1 -right-1 z-10 inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-600 text-white shadow-md ring-2 ring-white dark:ring-gray-800 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
+                    class="absolute -top-1 -end-1 z-10 inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-600 text-white shadow-md ring-2 ring-white dark:ring-gray-800 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
                     aria-label="{{ __('Remove selected image') }}"
                     title="{{ __('Remove selected image') }}"
                 >
@@ -159,7 +159,7 @@
             @elseif($existingAttachment && $removeCheckboxLabel)
                 <label class="flex items-center">
                     <input type="checkbox" name="{{ $removeCheckboxName }}" id="{{ $removeCheckboxName }}"
-                        class="form-checkbox mr-2">
+                        class="form-checkbox me-2">
                     <span class="text-sm text-gray-700 dark:text-gray-300">{{ $removeCheckboxLabel }}</span>
                 </label>
             @endif
@@ -224,7 +224,7 @@
                     <div class="mt-2">
                         <label class="flex items-center">
                             <input type="checkbox" name="{{ $removeCheckboxName }}" id="{{ $removeCheckboxName }}"
-                                class="form-checkbox mr-2">
+                                class="form-checkbox me-2">
                             <span
                                 class="text-sm text-gray-700 dark:text-gray-300">{{ $removeCheckboxLabel }}</span>
                         </label>

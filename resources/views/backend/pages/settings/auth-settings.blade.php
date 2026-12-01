@@ -163,12 +163,12 @@
                 </div>
             </label>
             @if(!config('settings.custom_login_route'))
-            <p class="mt-1 ml-9 text-xs text-amber-600 dark:text-amber-400">
+            <p class="mt-1 ms-9 text-xs text-amber-600 dark:text-amber-400">
                 {{ __('Set a custom login URL above to enable this option.') }}
             </p>
             @endif
             @if(config('app.demo_mode', false))
-            <p class="mt-1 ml-9 text-xs text-gray-500 dark:text-gray-400">
+            <p class="mt-1 ms-9 text-xs text-gray-500 dark:text-gray-400">
                 {{ __('This option is disabled in demo mode.') }}
             </p>
             @endif
@@ -193,7 +193,7 @@
                 </div>
             </label>
             @if(config('app.demo_mode', false))
-            <p class="mt-1 ml-9 text-xs text-gray-500 dark:text-gray-400">
+            <p class="mt-1 ms-9 text-xs text-gray-500 dark:text-gray-400">
                 {{ __('This option is disabled in demo mode.') }}
             </p>
             @endif
@@ -204,7 +204,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div>
                     <strong class="text-gray-700 dark:text-gray-300">{{ __('Active Login URLs:') }}</strong>
-                    <ul class="mt-1 list-disc list-inside text-gray-600 dark:text-gray-400 ml-2">
+                    <ul class="mt-1 list-disc list-inside text-gray-600 dark:text-gray-400 ms-2">
                         @if(!config('settings.hide_default_login_url') || !config('settings.custom_login_route'))
                         <li>{{ url('login') }}</li>
                         @endif

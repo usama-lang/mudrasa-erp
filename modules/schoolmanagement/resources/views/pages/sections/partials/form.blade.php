@@ -25,7 +25,7 @@
             name="name"
             :label="bi('Section Name')"
             :value="old('name', $section?->name)"
-            :placeholder="__('e.g. Section A')"
+            :placeholder="bi('e.g. Section A')"
             required
         />
     </div>
@@ -36,7 +36,7 @@
             name="capacity"
             :label="bi('Capacity')"
             :value="old('capacity', $section?->capacity ?? 30)"
-            :placeholder="__('30')"
+            :placeholder="bi('30')"
         />
     </div>
 

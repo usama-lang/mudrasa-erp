@@ -4,7 +4,7 @@
     use App\Support\Facades\Hook;
 @endphp
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Services\LanguageService::isRtl() ? 'rtl' : 'ltr' }}">
 
 <head>
     <meta charset="UTF-8">
@@ -62,7 +62,7 @@ x-init="
 :class="{ 'dark bg-gray-900': darkMode === true }">
 
     <!-- Page Wrapper with smooth fade-in -->
-    <div class="auth-container flex h-screen overflow-hidden">
+    <div class="auth-container flex min-h-screen">
         <!-- Content Area -->
         <div class="relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto">
             <!-- Small Device Overlay -->
@@ -72,56 +72,64 @@ x-init="
 
             <!-- Main Content -->
             <main>
-                <div class="relative flex flex-col justify-center w-full h-screen dark:bg-gray-900 sm:p-0 lg:flex-row">
-                    <div class="flex flex-col flex-1 w-full lg:w-1/2">
-                        <div class="flex flex-col justify-center flex-1 w-full max-w-md mx-auto px-10">
-                            @yield('admin-content')
+                @php
+                    $authSiteName = config('settings.app_name') ?: config('app.name');
+                    $authLogo = config('settings.site_logo_dark') ?: config('settings.site_logo_lite');
+                    $authBackground = config('settings.auth_login_background');
+                    $authAbout = config('settings.site_tagline');
+                @endphp
+                <div class="relative flex w-full min-h-screen flex-col lg:flex-row">
+                    {{-- Visual panel (start side): photo or pattern, logo, about text. Hidden on phones. --}}
+                    <div class="auth-visual relative hidden overflow-hidden lg:flex lg:flex-1"
+                         @if ($authBackground) style="background-image: url('{{ $authBackground }}')" @endif>
+                        <div class="auth-visual-pattern absolute inset-0" aria-hidden="true"></div>
+                        <div class="relative z-1 flex w-full flex-col justify-between p-10 text-white">
+                            <div class="flex justify-end">
+                                <a href="{{ url('/') }}" class="flex flex-col items-center gap-2 text-center">
+                                    @if ($authLogo)
+                                        <img src="{{ $authLogo }}" alt="{{ $authSiteName }}" class="max-h-28">
+                                    @else
+                                        <iconify-icon icon="mdi:mosque" width="72" height="72" aria-hidden="true"></iconify-icon>
+                                        <span class="text-3xl font-bold leading-relaxed">{{ $authSiteName }}</span>
+                                    @endif
+                                </a>
+                            </div>
+                            @if ($authAbout)
+                                <div class="max-w-2xl">
+                                    <h2 class="mb-2 text-2xl font-bold">{{ $authSiteName }}</h2>
+                                    <p class="text-sm leading-loose text-white/85">{{ $authAbout }}</p>
+                                </div>
+                            @endif
                         </div>
                     </div>
 
-                    <div class="relative items-center hidden w-full h-full bg-brand-950 dark:bg-white/5 lg:grid lg:w-1/2">
-                        <div class="flex items-center justify-center z-1">
-                            <!-- ===== Common Grid Shape Start ===== -->
-                            <div class="absolute right-0 top-0 -z-1 w-full max-w-[250px] xl:max-w-[450px]">
-                                <img src="/images/shape/grid-01.svg" alt="grid">
-                            </div>
-                            <div class="absolute bottom-0 left-0 -z-1 w-full max-w-[250px] rotate-180 xl:max-w-[450px]">
-                                <img src="/images/shape/grid-01.svg" alt="grid">
-                            </div>
-
-                            <div class="flex flex-col items-center max-w-xs">
-                                <a href="{{ url('/') }}" class="block mb-4">
-                                    @php
-                                        $logoDark = config('settings.site_logo_dark');
-                                    @endphp
-                                    @if($logoDark)
-                                        <img src="{{ $logoDark }}" alt="{{ config('app.name') }}" class="h-10">
-                                    @else
-                                        <span class="text-2xl font-bold text-white">{{ config('app.name') }}</span>
-                                    @endif
-                                </a>
-                                @php
-                                    $siteTagline = config('settings.site_tagline');
-                                @endphp
-                                @if($siteTagline)
-                                <p class="text-center text-gray-400 dark:text-white/60">
-                                    {{ $siteTagline }}
-                                </p>
+                    {{-- Form panel --}}
+                    <div class="auth-form-panel flex w-full flex-col lg:w-[34rem] lg:shrink-0">
+                        <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-10 sm:px-10">
+                            <div class="mb-6 flex flex-col items-center gap-1 text-center lg:hidden">
+                                @if ($authLogo)
+                                    <img src="{{ $authLogo }}" alt="{{ $authSiteName }}" class="max-h-16">
+                                @else
+                                    <iconify-icon icon="mdi:mosque" width="44" height="44" class="text-gray-800 dark:text-white" aria-hidden="true"></iconify-icon>
                                 @endif
+                                <span class="text-lg font-bold text-gray-900 dark:text-white">{{ $authSiteName }}</span>
                             </div>
+                            @yield('admin-content')
                         </div>
                     </div>
                     
                     <!-- Toggler -->
-                    <div class="fixed z-50 hidden bottom-6 right-6 sm:flex gap-2 items-center justify-center">
+                    <div class="fixed z-50 hidden bottom-4 start-4 sm:flex gap-2 items-center justify-center">
+                        @if(auth()->user()?->isSuperadmin())
                         @include('backend.layouts.partials.locale-switcher', [
                             'buttonClass' => 'inline-flex items-center justify-center text-white transition-colors rounded-full size-14 bg-brand-500 hover:bg-brand-600',
                             'iconClass' => 'text-white',
                             'iconSize' => '24',
                             'openUpward' => true,
                         ])
+                        @endif
                         <button
-                            class="inline-flex items-center justify-center text-white transition-colors rounded-full size-14 bg-brand-500 hover:bg-brand-600 dark-mode-toggle"
+                            class="inline-flex items-center justify-center text-white transition-colors rounded-full size-10 bg-gray-900/70 hover:bg-gray-900 dark-mode-toggle"
                             @click.prevent="darkMode = !darkMode">
                             <svg class="hidden fill-current dark:block" width="20" height="20"
                                 viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">

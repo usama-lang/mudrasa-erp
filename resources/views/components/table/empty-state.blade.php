@@ -26,12 +26,12 @@
         <button type="button"
             onclick="if(typeof openDrawer === 'function'){ openDrawer('{{ $actionId }}'); } else { window.dispatchEvent(new CustomEvent('open-drawer-{{ $actionId }}')); } return false;"
             class="btn btn-primary flex items-center">
-            <iconify-icon icon="feather:plus" class="crm:mr-2 crm:mt-1"></iconify-icon>
+            <iconify-icon icon="feather:plus" class="crm:me-2 crm:mt-1"></iconify-icon>
             {{ $actionLabel }}
         </button>
     @elseif ($action)
         <a href="{{ $action }}" class="btn btn-primary flex items-center">
-            <iconify-icon icon="feather:plus" class="crm:mr-2 crm:mt-1"></iconify-icon>
+            <iconify-icon icon="feather:plus" class="crm:me-2 crm:mt-1"></iconify-icon>
             {{ $actionLabel }}
         </a>
     @endif

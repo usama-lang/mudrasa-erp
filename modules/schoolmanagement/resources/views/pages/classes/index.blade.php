@@ -29,14 +29,14 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table id="school-class-dt" class="w-full text-sm text-left">
+            <table id="school-class-dt" class="w-full text-sm text-start">
                 <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
                     <tr>
-                        <th class="px-4 py-3" data-sort="name">{{ bi('Name') }}</th>
-                        <th class="px-4 py-3">{{ bi('Campus') }}</th>
-                        <th class="px-4 py-3">{{ bi('Department') }}</th>
-                        <th class="px-4 py-3" data-sort="status">{{ bi('Status') }}</th>
-                        <th class="px-4 py-3">{{ bi('Actions') }}</th>
+                        <th class="px-3 py-1.5" data-sort="name">{{ bi('Name') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Campus') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Department') }}</th>
+                        <th class="px-3 py-1.5" data-sort="status">{{ bi('Status') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody id="school-class-dt-body">
@@ -75,11 +75,11 @@
                 @endcan
             });
             return `<tr class="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                <td class="px-4 py-3 font-medium">${item.name}</td>
-                <td class="px-4 py-3">${item.campus_name}</td>
-                <td class="px-4 py-3">${item.department_name}</td>
-                <td class="px-4 py-3">${badge}</td>
-                <td class="px-4 py-3">${actions}</td>
+                <td class="px-3 py-1.5 font-medium">${item.name}</td>
+                <td class="px-3 py-1.5">${item.campus_name}</td>
+                <td class="px-3 py-1.5">${item.department_name}</td>
+                <td class="px-3 py-1.5">${badge}</td>
+                <td class="px-3 py-1.5">${actions}</td>
             </tr>`;
         },
     });

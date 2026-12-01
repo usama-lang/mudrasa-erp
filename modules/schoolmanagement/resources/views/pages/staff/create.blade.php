@@ -71,7 +71,7 @@
             <div>
                 <h3 class="text-base font-semibold text-gray-900 dark:text-white pb-2 border-b border-gray-200 dark:border-gray-700 mb-4">
                     {{ bi('Permissions') }}
-                    <span class="text-xs font-normal text-gray-500 ml-2">{{ bi('Select permissions to delegate') }}</span>
+                    <span class="text-xs font-normal text-gray-500 ms-2">{{ bi('Select permissions to delegate') }}</span>
                 </h3>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
                     @foreach($grantablePermissions as $perm)

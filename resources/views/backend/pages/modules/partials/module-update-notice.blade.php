@@ -13,14 +13,14 @@
     x-data="{ updateModalOpen: false, licenseModalOpen: false }"
     x-on:open-update-modal-{{ $module->name }}.window="updateModalOpen = true"
     x-on:open-license-modal-{{ $moduleSlug }}.window="licenseModalOpen = true"
-    class="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-400 dark:border-amber-500 px-4 py-3 md:mx-10 mb-3"
+    class="bg-amber-50 dark:bg-amber-900/20 border-s-4 border-amber-400 dark:border-amber-500 px-4 py-3 md:mx-10 mb-3"
 >
     <div class="flex items-center gap-3">
         <iconify-icon icon="lucide:alert-circle" class="text-amber-600 dark:text-amber-400 text-lg shrink-0"></iconify-icon>
         <p class="text-sm text-amber-800 dark:text-amber-200">
             {{ __('There is a new version of :name available.', ['name' => $module->title]) }}
             @if($requiresLicense)
-                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-800/30 dark:text-purple-300 ml-1">
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-800/30 dark:text-purple-300 ms-1">
                     {{ __('Pro') }}
                 </span>
             @endif

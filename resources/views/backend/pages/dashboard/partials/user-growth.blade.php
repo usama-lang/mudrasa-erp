@@ -21,48 +21,48 @@
                     <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                 </button>
                 <div x-show="open" @click.outside="open = false" x-transition
-                     class="absolute right-0 mt-2 w-44 rounded-md shadow-sm bg-white dark:bg-gray-700 z-10">
+                     class="absolute end-0 mt-2 w-44 rounded-md shadow-sm bg-white dark:bg-gray-700 z-10">
                     <ul class="py-2 text-sm text-gray-700 dark:text-gray-200">
                         <li>
                             <a href="{{ route('admin.dashboard') }}?chart_filter_period=last_6_months"
                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white {{ $currentFilter === 'last_6_months' ? 'dark:bg-gray-600' : '' }}" style="{{ $currentFilter === 'last_6_months' ? 'background-color: var(--color-brand-100);' : '' }}">
-                                <span class="ml-2"> {{ __('Last 6 months') }}</span>
+                                <span class="ms-2"> {{ __('Last 6 months') }}</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('admin.dashboard') }}?chart_filter_period=last_12_months"
                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white {{ $currentFilter === 'last_12_months' ? 'dark:bg-gray-600' : '' }}" style="{{ $currentFilter === 'last_12_months' ? 'background-color: var(--color-brand-100);' : '' }}">
-                                <span class="ml-2"> {{ __('Last 12 months') }}</span>
+                                <span class="ms-2"> {{ __('Last 12 months') }}</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('admin.dashboard') }}?chart_filter_period=this_year"
                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white {{ $currentFilter === 'this_year' ? 'dark:bg-gray-600' : '' }}" style="{{ $currentFilter === 'this_year' ? 'background-color: var(--color-brand-100);' : '' }}">
-                                <span class="ml-2"> {{ __('This year') }}</span>
+                                <span class="ms-2"> {{ __('This year') }}</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('admin.dashboard') }}?chart_filter_period=last_year"
                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white {{ $currentFilter === 'last_year' ? 'dark:bg-gray-600' : '' }}" style="{{ $currentFilter === 'last_year' ? 'background-color: var(--color-brand-100);' : '' }}">
-                                <span class="ml-2"> {{ __('Last year') }}</span>
+                                <span class="ms-2"> {{ __('Last year') }}</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('admin.dashboard') }}?chart_filter_period=last_30_days"
                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white {{ $currentFilter === 'last_30_days' ? 'dark:bg-gray-600' : '' }}" style="{{ $currentFilter === 'last_30_days' ? 'background-color: var(--color-brand-100);' : '' }}">
-                                <span class="ml-2"> {{ __('Last 30 days') }}</span>
+                                <span class="ms-2"> {{ __('Last 30 days') }}</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('admin.dashboard') }}?chart_filter_period=last_7_days"
                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white {{ $currentFilter === 'last_7_days' ? 'dark:bg-gray-600' : '' }}" style="{{ $currentFilter === 'last_7_days' ? 'background-color: var(--color-brand-100);' : '' }}">
-                                <span class="ml-2"> {{ __('Last 7 days') }}</span>
+                                <span class="ms-2"> {{ __('Last 7 days') }}</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('admin.dashboard') }}?chart_filter_period=this_month"
                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white {{ $currentFilter === 'this_month' ? 'dark:bg-gray-600' : '' }}" style="{{ $currentFilter === 'this_month' ? 'background-color: var(--color-brand-100);' : '' }}">
-                                <span class="ml-2"> {{ __('This month') }}</span>
+                                <span class="ms-2"> {{ __('This month') }}</span>
                             </a>
                         </li>
                     </ul>

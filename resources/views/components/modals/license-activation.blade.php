@@ -224,7 +224,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center gap-2">
                             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
-                                <iconify-icon icon="lucide:check-circle" width="14" class="mr-1"></iconify-icon>
+                                <iconify-icon icon="lucide:check-circle" width="14" class="me-1"></iconify-icon>
                                 {{ __('Active') }}
                             </span>
                         </div>
@@ -252,7 +252,7 @@
                                 :disabled="isLoading"
                                 class="inline-flex items-center px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-50"
                             >
-                                <iconify-icon icon="lucide:x-circle" width="16" class="mr-2"></iconify-icon>
+                                <iconify-icon icon="lucide:x-circle" width="16" class="me-2"></iconify-icon>
                                 <span x-show="!isLoading">{{ __('Deactivate License') }}</span>
                                 <span x-show="isLoading">{{ __('Deactivating...') }}</span>
                             </button>
@@ -324,7 +324,7 @@
                                 :disabled="isLoading || !licenseKey"
                                 class="btn-primary disabled:opacity-50"
                             >
-                                <iconify-icon icon="lucide:key" width="16" class="mr-2"></iconify-icon>
+                                <iconify-icon icon="lucide:key" width="16" class="me-2"></iconify-icon>
                                 <span x-show="!isLoading">{{ __('Activate License') }}</span>
                                 <span x-show="isLoading">{{ __('Activating...') }}</span>
                             </button>

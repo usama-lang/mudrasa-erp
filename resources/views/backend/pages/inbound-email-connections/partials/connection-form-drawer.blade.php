@@ -208,7 +208,7 @@
                     {{ __('Cancel') }}
                 </button>
                 <button type="submit" class="btn btn-primary" :disabled="isLoading">
-                    <span x-show="isLoading" class="mr-2">
+                    <span x-show="isLoading" class="me-2">
                         <iconify-icon icon="lucide:loader-2" class="animate-spin"></iconify-icon>
                     </span>
                     <span x-text="isEditing ? '{{ __('Update Connection') }}' : '{{ __('Create Connection') }}'"></span>

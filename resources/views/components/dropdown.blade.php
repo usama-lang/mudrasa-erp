@@ -41,11 +41,11 @@
     </button>
 
     <!-- Dropdown Menu -->
-    <div x-cloak x-show="isOpen || openedWithKeyboard" x-transition x-trap="openedWithKeyboard" x-on:click.outside="isOpen = false; openedWithKeyboard = false" x-on:keydown.down.prevent="$focus.wrap().next()" x-on:keydown.up.prevent="$focus.wrap().previous()" class="absolute top-18 left-0 flex w-fit min-w-48 flex-col overflow-hidden rounded-md border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-lg z-20" role="menu">
+    <div x-cloak x-show="isOpen || openedWithKeyboard" x-transition x-trap="openedWithKeyboard" x-on:click.outside="isOpen = false; openedWithKeyboard = false" x-on:keydown.down.prevent="$focus.wrap().next()" x-on:keydown.up.prevent="$focus.wrap().previous()" class="absolute top-18 start-0 flex w-fit min-w-48 flex-col overflow-hidden rounded-md border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-lg z-20" role="menu">
         @if($slot->isEmpty())
             <template x-for="option in options" :key="option.value">
                 <button type="button"
-                    class="px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 w-full text-left focus-visible:bg-gray-100 dark:focus-visible:bg-gray-800 focus-visible:outline-none"
+                    class="px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 w-full text-start focus-visible:bg-gray-100 dark:focus-visible:bg-gray-800 focus-visible:outline-none"
                     role="menuitem"
                     :class="selected === option.value ? 'font-bold bg-gray-100 dark:bg-gray-800' : ''"
                     x-on:click="selected = option.value; isOpen = false; openedWithKeyboard = false"

@@ -20,14 +20,14 @@
 
     <x-card>
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+            <table class="w-full text-sm text-start">
                 <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
                     <tr>
-                        <th class="px-4 py-3">{{ bi('Department') }}</th>
-                        <th class="px-4 py-3">{{ bi('Total Students') }}</th>
-                        <th class="px-4 py-3">{{ bi('Total Due') }}</th>
-                        <th class="px-4 py-3">{{ bi('Total Collected') }}</th>
-                        <th class="px-4 py-3">{{ bi('Total Pending') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Department') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Total Students') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Total Due') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Total Collected') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Total Pending') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,11 +48,11 @@
                 @if(count($rows))
                 <tfoot class="font-semibold border-t-2 border-gray-200 dark:border-gray-600">
                     <tr>
-                        <td class="px-4 py-3">{{ bi('Total') }}</td>
-                        <td class="px-4 py-3">{{ $tStu }}</td>
-                        <td class="px-4 py-3">PKR {{ number_format($tDue, 0) }}</td>
-                        <td class="px-4 py-3 text-green-600">PKR {{ number_format($tCol, 0) }}</td>
-                        <td class="px-4 py-3 text-red-600">PKR {{ number_format($tPen, 0) }}</td>
+                        <td class="px-3 py-1.5">{{ bi('Total') }}</td>
+                        <td class="px-3 py-1.5">{{ $tStu }}</td>
+                        <td class="px-3 py-1.5">PKR {{ number_format($tDue, 0) }}</td>
+                        <td class="px-3 py-1.5 text-green-600">PKR {{ number_format($tCol, 0) }}</td>
+                        <td class="px-3 py-1.5 text-red-600">PKR {{ number_format($tPen, 0) }}</td>
                     </tr>
                 </tfoot>
                 @endif

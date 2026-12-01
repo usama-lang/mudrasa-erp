@@ -59,7 +59,7 @@
 }
 
 @utility menu-item-arrow {
-    @apply absolute top-1/2 right-2.5 -translate-y-1/2;
+    @apply absolute top-1/2 end-2.5 -translate-y-1/2;
 }
 
 @utility menu-item-arrow-active {
@@ -176,7 +176,7 @@
 
 /* Deeper nesting (3rd level) gets extra indentation so it visually sits under its parent submenu item. */
 .submenu .submenu li .menu-item {
-    @apply pl-16 text-[13px];
+    @apply ps-16 text-[13px];
 }
 
 .submenu .submenu .submenu li .menu-item {
@@ -232,7 +232,7 @@
     }
 }
 .sidebar:hover {
-    width: 290px;
+    width: 240px;
 }
 .sidebar:hover .logo {
     display: block;

@@ -47,7 +47,7 @@
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ __('Permissions') }}</h3>
                     <p class="text-sm text-gray-500 dark:text-gray-400 font-normal">
                         {{ __('Select what this role can access') }}
-                        <span id="permissionCounter" class="ml-1 font-medium text-primary"></span>
+                        <span id="permissionCounter" class="ms-1 font-medium text-primary"></span>
                     </p>
                 </div>
             </div>
@@ -57,7 +57,7 @@
                 class="relative flex items-center justify-center min-w-full md:min-w-[280px]"
                 x-data="{ searchValue: '' }"
             >
-                <span class="pointer-events-none absolute left-4 flex">
+                <span class="pointer-events-none absolute start-4 flex">
                     <iconify-icon icon="lucide:search" class="text-gray-500 dark:text-gray-400" width="20" height="20"></iconify-icon>
                 </span>
                 <input
@@ -65,7 +65,7 @@
                     id="permissionSearch"
                     x-model="searchValue"
                     placeholder="{{ __('Search permissions...') }}"
-                    class="form-control !pl-12 !pr-10 font-normal"
+                    class="form-control !ps-12 !pe-10 font-normal"
                     autocomplete="off"
                 />
                 <button
@@ -73,7 +73,7 @@
                     x-cloak
                     @click="searchValue = ''; $dispatch('clear-search')"
                     id="clearSearch"
-                    class="absolute right-2.5 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-700 dark:hover:text-gray-300"
+                    class="absolute end-2.5 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-700 dark:hover:text-gray-300"
                     aria-label="{{ __('Clear search') }}"
                     type="button"
                 >
@@ -147,7 +147,7 @@
                                 <span class="font-medium text-gray-900 dark:text-white">
                                     {{ $formattedGroupName }}
                                 </span>
-                                <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 permission-count">
+                                <span class="ms-2 text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 permission-count">
                                     {{ $permissions->count() }} {{ trans_choice('permission|permissions', $permissions->count()) }}
                                 </span>
                             </div>

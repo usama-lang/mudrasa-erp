@@ -5,7 +5,7 @@
             <h3 class="crm:text-lg crm:leading-6 crm:font-medium crm:text-gray-900 dark:text-white">{{ __('Duplicate Template') }}</h3>
             <div class="crm:mt-2 crm:px-7 crm:py-3">
                 
-                <form id="duplicate-form" action="" method="POST" class="crm:mt-4 crm:text-left">
+                <form id="duplicate-form" action="" method="POST" class="crm:mt-4 crm:text-start">
                     @csrf
                     <div class="crm:mb-4">
                         <label for="duplicate-name" class="crm:block crm:text-sm crm:font-medium crm:text-gray-700 dark:text-gray-300 crm:mb-1">

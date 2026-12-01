@@ -1,15 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\SchoolManagement\Http\Controllers\AttendanceController;
 use Modules\SchoolManagement\Http\Controllers\CampusController;
 use Modules\SchoolManagement\Http\Controllers\DashboardController;
 use Modules\SchoolManagement\Http\Controllers\DepartmentController;
+use Modules\SchoolManagement\Http\Controllers\ExamController;
 use Modules\SchoolManagement\Http\Controllers\FeeController;
 use Modules\SchoolManagement\Http\Controllers\FeeReportController;
+use Modules\SchoolManagement\Http\Controllers\HifzController;
+use Modules\SchoolManagement\Http\Controllers\SalaryController;
 use Modules\SchoolManagement\Http\Controllers\SchoolClassController;
 use Modules\SchoolManagement\Http\Controllers\SchoolStaffController;
 use Modules\SchoolManagement\Http\Controllers\SectionController;
 use Modules\SchoolManagement\Http\Controllers\StudentController;
+use Modules\SchoolManagement\Http\Controllers\SubjectController;
 use Modules\SchoolManagement\Http\Controllers\TeacherController;
 
 Route::middleware(['auth', 'verified'])
@@ -27,6 +32,9 @@ Route::middleware(['auth', 'verified'])
         Route::get('teachers/data', [TeacherController::class,      'data'])->name('teachers.data');
         Route::get('students/data', [StudentController::class,      'data'])->name('students.data');
         Route::patch('students/{student}/para-quantity', [StudentController::class, 'updateParaQuantity'])->name('students.para-quantity.update');
+        Route::get('students/former', [StudentController::class, 'former'])->name('students.former');
+        Route::patch('students/{student}/leave', [StudentController::class, 'recordLeaving'])->name('students.leave');
+        Route::patch('students/{student}/readmit', [StudentController::class, 'readmit'])->name('students.readmit');
 
         Route::resource('campuses', CampusController::class);
         Route::resource('departments', DepartmentController::class);
@@ -51,4 +59,36 @@ Route::middleware(['auth', 'verified'])
 
             Route::get('/{feePayment}', [FeeController::class, 'show'])->name('show');
         });
+
+        // Attendance
+        Route::get('attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+        Route::post('attendance', [AttendanceController::class, 'store'])->name('attendance.store');
+        Route::get('attendance/report', [AttendanceController::class, 'report'])->name('attendance.report');
+
+        // Hifz & Nazra
+        Route::get('hifz', [HifzController::class, 'index'])->name('hifz.index');
+        Route::post('hifz', [HifzController::class, 'store'])->name('hifz.store');
+        Route::get('hifz/students/{student}', [HifzController::class, 'student'])->name('hifz.student');
+
+        // Exams & results
+        Route::get('subjects', [SubjectController::class, 'index'])->name('subjects.index');
+        Route::post('subjects', [SubjectController::class, 'store'])->name('subjects.store');
+        Route::put('subjects/{subject}', [SubjectController::class, 'update'])->name('subjects.update');
+        Route::delete('subjects/{subject}', [SubjectController::class, 'destroy'])->name('subjects.destroy');
+
+        Route::get('exams', [ExamController::class, 'index'])->name('exams.index');
+        Route::post('exams', [ExamController::class, 'store'])->name('exams.store');
+        Route::put('exams/{exam}', [ExamController::class, 'update'])->name('exams.update');
+        Route::delete('exams/{exam}', [ExamController::class, 'destroy'])->name('exams.destroy');
+        Route::get('exams/{exam}/marks', [ExamController::class, 'marks'])->name('exams.marks');
+        Route::post('exams/{exam}/marks', [ExamController::class, 'saveMarks'])->name('exams.marks.save');
+        Route::get('exams/{exam}/results', [ExamController::class, 'results'])->name('exams.results');
+        Route::get('exams/{exam}/card', [ExamController::class, 'card'])->name('exams.card');
+
+        // Salaries
+        Route::get('salaries', [SalaryController::class, 'index'])->name('salaries.index');
+        Route::get('salaries/history', [SalaryController::class, 'history'])->name('salaries.history');
+        Route::post('salaries/teachers/{teacher}/pay', [SalaryController::class, 'pay'])->name('salaries.pay');
+        Route::get('salaries/{payment}/slip', [SalaryController::class, 'slip'])->name('salaries.slip');
+        Route::delete('salaries/{payment}', [SalaryController::class, 'destroy'])->name('salaries.destroy');
     });

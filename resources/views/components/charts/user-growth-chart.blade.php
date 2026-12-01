@@ -12,10 +12,10 @@
     </div>
 
     <div class="max-w-full overflow-x-auto custom-scrollbar">
-        <div class="ml-5 min-w-[650px] pl-2 xl:min-w-full">
+        <div class="ms-5 min-w-[650px] ps-2 xl:min-w-full">
             <div
                 id="user-growth-chart"
-                class="-ml-5 h-full min-w-[650px] pl-2 xl:min-w-full"
+                class="-ms-5 h-full min-w-[650px] ps-2 xl:min-w-full"
             ></div>
         </div>
     </div>

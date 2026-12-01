@@ -7,7 +7,7 @@
                 <x-module-logo :module="$module" size="sm" />
             </x-slot>
             <x-slot name="title_after">
-                <span class="text-sm text-gray-500 dark:text-gray-400 ml-2">v{{ $module->version }}</span>
+                <span class="text-sm text-gray-500 dark:text-gray-400 ms-2">v{{ $module->version }}</span>
             </x-slot>
             <x-slot name="actions_after">
                 <div class="flex gap-2" x-data="{ isToggling: false, isMigrating: false }">
@@ -18,7 +18,7 @@
                             rel="noopener"
                             class="btn-default"
                         >
-                            <iconify-icon icon="lucide:book-open" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:book-open" class="me-2"></iconify-icon>
                             {{ __('Documentation') }}
                         </a>
                     @endif
@@ -55,8 +55,8 @@
                         class="btn-default"
                         title="{{ __('Run database migrations for this module') }}"
                     >
-                        <iconify-icon x-show="!isMigrating" icon="lucide:database" class="mr-2"></iconify-icon>
-                        <iconify-icon x-show="isMigrating" icon="lucide:loader-2" class="mr-2 animate-spin"></iconify-icon>
+                        <iconify-icon x-show="!isMigrating" icon="lucide:database" class="me-2"></iconify-icon>
+                        <iconify-icon x-show="isMigrating" icon="lucide:loader-2" class="me-2 animate-spin"></iconify-icon>
                         <span x-text="isMigrating ? '{{ __('Running...') }}' : '{{ __('Run Migrations') }}'"></span>
                     </button>
 
@@ -91,8 +91,8 @@
                         :disabled="isToggling"
                         class="{{ $module->status ? 'btn-warning' : 'btn-success' }}"
                     >
-                        <iconify-icon x-show="!isToggling" icon="{{ $module->status ? 'lucide:power-off' : 'lucide:power' }}" class="mr-2"></iconify-icon>
-                        <iconify-icon x-show="isToggling" icon="lucide:loader-2" class="mr-2 animate-spin"></iconify-icon>
+                        <iconify-icon x-show="!isToggling" icon="{{ $module->status ? 'lucide:power-off' : 'lucide:power' }}" class="me-2"></iconify-icon>
+                        <iconify-icon x-show="isToggling" icon="lucide:loader-2" class="me-2 animate-spin"></iconify-icon>
                         <span x-text="isToggling ? '{{ __('Processing...') }}' : '{{ $module->status ? __('Disable') : __('Enable') }}'"></span>
                     </button>
                 </div>
@@ -185,12 +185,12 @@
                         <div class="mt-1">
                             @if($module->status)
                                 <span class="badge badge-success">
-                                    <iconify-icon icon="lucide:check-circle" class="mr-1"></iconify-icon>
+                                    <iconify-icon icon="lucide:check-circle" class="me-1"></iconify-icon>
                                     {{ __('Enabled') }}
                                 </span>
                             @else
                                 <span class="badge badge-danger">
-                                    <iconify-icon icon="lucide:x-circle" class="mr-1"></iconify-icon>
+                                    <iconify-icon icon="lucide:x-circle" class="me-1"></iconify-icon>
                                     {{ __('Disabled') }}
                                 </span>
                             @endif
@@ -252,7 +252,7 @@
                             type="button"
                             class="btn-danger"
                         >
-                            <iconify-icon icon="lucide:trash-2" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:trash-2" class="me-2"></iconify-icon>
                             {{ __('Delete Module') }}
                         </button>
 

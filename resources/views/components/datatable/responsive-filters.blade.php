@@ -55,7 +55,7 @@
                     x-show="open"
                     @click.outside="open = false"
                     x-transition
-                    class="absolute top-10 right-0 mt-2 w-56 rounded-md shadow bg-white dark:bg-gray-700 z-20 p-3 overflow-y-auto max-h-80"
+                    class="absolute top-10 end-0 mt-2 w-56 rounded-md shadow bg-white dark:bg-gray-700 z-20 p-3 overflow-y-auto max-h-80"
                 >
                     <ul class="space-y-2">
                         <li
@@ -111,7 +111,7 @@
                     x-show="moreOpen"
                     @click.outside="moreOpen = false"
                     x-transition
-                    class="absolute top-10 right-0 mt-2 w-80 rounded-md shadow-lg bg-white dark:bg-gray-700 z-30 p-4 max-h-[70vh] overflow-y-auto"
+                    class="absolute top-10 end-0 mt-2 w-80 rounded-md shadow-lg bg-white dark:bg-gray-700 z-30 p-4 max-h-[70vh] overflow-y-auto"
                 >
                     <div class="space-y-4">
                         @foreach($hiddenFilters as $filter)

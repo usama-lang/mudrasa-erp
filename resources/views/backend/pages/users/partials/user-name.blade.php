@@ -7,7 +7,7 @@
         <img
             src="{{ $user->avatar_url }}"
             alt="{{ $user->full_name }}"
-            class="w-10 h-10 rounded-full mr-3"
+            class="w-10 h-10 rounded-full me-3"
         />
         <div class="flex flex-col gap-2 flex-1 min-w-0">
             <span>{{ $user->full_name }}</span>

@@ -56,9 +56,9 @@
                     <table class="w-full text-sm">
                         <thead>
                             <tr class="bg-gray-50 dark:bg-gray-700/50">
-                                <th class="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400"></th>
-                                <th class="px-4 py-3 text-left font-medium text-gray-900 dark:text-white">{{ __('Current') }}</th>
-                                <th class="px-4 py-3 text-left font-medium text-gray-900 dark:text-white">{{ __('Uploaded') }}</th>
+                                <th class="px-4 py-3 text-start font-medium text-gray-500 dark:text-gray-400"></th>
+                                <th class="px-4 py-3 text-start font-medium text-gray-900 dark:text-white">{{ __('Current') }}</th>
+                                <th class="px-4 py-3 text-start font-medium text-gray-900 dark:text-white">{{ __('Uploaded') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -104,8 +104,8 @@
                     :disabled="{{ $isReplacingVar }}"
                     class="btn-primary"
                 >
-                    <iconify-icon x-show="{{ $isReplacingVar }}" icon="lucide:loader-2" class="mr-1 animate-spin"></iconify-icon>
-                    <iconify-icon x-show="!{{ $isReplacingVar }}" icon="lucide:refresh-cw" class="mr-1"></iconify-icon>
+                    <iconify-icon x-show="{{ $isReplacingVar }}" icon="lucide:loader-2" class="me-1 animate-spin"></iconify-icon>
+                    <iconify-icon x-show="!{{ $isReplacingVar }}" icon="lucide:refresh-cw" class="me-1"></iconify-icon>
                     <span x-text="{{ $isReplacingVar }} ? '{{ __('Replacing...') }}' : '{{ __('Replace current with uploaded') }}'"></span>
                 </button>
             </div>

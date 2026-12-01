@@ -21,7 +21,7 @@
          x-transition:leave-start="translate-x-0"
          x-transition:leave-end="translate-x-full"
          @click.stop
-         class="fixed top-0 right-0 bottom-0 w-full sm:w-[400px] max-w-full z-50 flex flex-col bg-white dark:bg-gray-800 shadow-xl border-l border-gray-200 dark:border-gray-700"
+         class="fixed top-0 end-0 bottom-0 w-full sm:w-[400px] max-w-full z-50 flex flex-col bg-white dark:bg-gray-800 shadow-xl border-s border-gray-200 dark:border-gray-700"
          style="display: none;">
 
         <!-- Header -->
@@ -80,7 +80,7 @@
                     {{ __('Cancel') }}
                 </button>
                 <button type="button" class="btn-primary" @click="document.getElementById('add-language-form').submit()">
-                    <iconify-icon icon="lucide:plus-circle" class="mr-2"></iconify-icon>{{ __('Add Language') }}
+                    <iconify-icon icon="lucide:plus-circle" class="me-2"></iconify-icon>{{ __('Add Language') }}
                 </button>
             </div>
         </div>

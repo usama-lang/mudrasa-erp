@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Services\LanguageService::isRtl() ? 'rtl' : 'ltr' }}">
 
 <head>
     <meta charset="UTF-8">
@@ -94,19 +94,21 @@ class="bg-gray-50 dark:bg-gray-900 min-h-screen">
             {{-- Footer Links --}}
             <div class="mt-3 text-center">
                 <a href="{{ url('/') }}" class="text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                    <iconify-icon icon="lucide:arrow-left" class="mr-1"></iconify-icon>
+                    <iconify-icon icon="lucide:arrow-left" class="me-1"></iconify-icon>
                     {{ __('Back to Home') }}
                 </a>
             </div>
         </div>
 
         {{-- Dark Mode Toggle --}}
-        <div class="fixed bottom-4 right-4 flex gap-2 items-center">
+        <div class="fixed bottom-4 end-4 flex gap-2 items-center">
+            @if(auth()->user()?->isSuperadmin())
             @include('backend.layouts.partials.locale-switcher', [
                 'buttonClass' => 'inline-flex items-center justify-center text-gray-600 dark:text-gray-300 transition-colors rounded-full size-8 bg-white dark:bg-gray-800 shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700',
                 'iconClass' => 'text-gray-600 dark:text-gray-300',
                 'iconSize' => '16',
             ])
+            @endif
             <button
                 class="inline-flex items-center justify-center text-gray-600 dark:text-gray-300 transition-colors rounded-full size-8 bg-white dark:bg-gray-800 shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700"
                 @click.prevent="darkMode = !darkMode">

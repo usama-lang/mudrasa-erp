@@ -69,8 +69,8 @@
                             placeholder="4096"
                             min="100"
                             max="16384"
-                            class="form-control pr-24">
-                        <span id="ai_max_tokens_limit" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 dark:text-gray-500 font-mono">
+                            class="form-control pe-24">
+                        <span id="ai_max_tokens_limit" class="absolute end-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 dark:text-gray-500 font-mono">
                             / 16384
                         </span>
                     </div>
@@ -86,7 +86,7 @@
 
             <!-- OpenAI Card -->
             <div class="relative p-4 border border-gray-200 rounded-xl dark:border-gray-700 bg-gradient-to-br from-emerald-50/50 to-teal-50/30 dark:from-emerald-950/20 dark:to-teal-950/10 overflow-hidden group hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-emerald-500/10 to-transparent rounded-bl-full"></div>
+                <div class="absolute top-0 end-0 w-32 h-32 bg-gradient-to-bl from-emerald-500/10 to-transparent rounded-es-full"></div>
                 <div class="relative">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
@@ -129,8 +129,8 @@
                                     value="{{ config('settings.ai_openai_api_key') ?? '' }}"
                                     placeholder="{{ $openaiMaskedEnv ? $openaiMaskedEnv . ' (' . __('from .env') . ')' : 'sk-...' }}"
                                     data-env-fallback="{{ $openaiEnvKey ?? '' }}"
-                                    class="form-control pr-20 text-sm font-mono">
-                                <div class="absolute flex items-center gap-1 -translate-y-1/2 right-2 top-1/2">
+                                    class="form-control pe-20 text-sm font-mono">
+                                <div class="absolute flex items-center gap-1 -translate-y-1/2 end-2 top-1/2">
                                     <button type="button"
                                         onclick="togglePasswordVisibility('ai_openai_api_key', this)"
                                         class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded">
@@ -168,7 +168,7 @@
 
             <!-- Claude Card -->
             <div class="relative p-4 border border-gray-200 rounded-xl dark:border-gray-700 bg-gradient-to-br from-orange-50/50 to-amber-50/30 dark:from-orange-950/20 dark:to-amber-950/10 overflow-hidden group hover:border-orange-300 dark:hover:border-orange-700 transition-colors">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-orange-500/10 to-transparent rounded-bl-full"></div>
+                <div class="absolute top-0 end-0 w-32 h-32 bg-gradient-to-bl from-orange-500/10 to-transparent rounded-es-full"></div>
                 <div class="relative">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
@@ -211,8 +211,8 @@
                                     value="{{ config('settings.ai_claude_api_key') ?? '' }}"
                                     placeholder="{{ $claudeMaskedEnv ? $claudeMaskedEnv . ' (' . __('from .env') . ')' : 'sk-ant-...' }}"
                                     data-env-fallback="{{ $claudeEnvKey ?? '' }}"
-                                    class="form-control pr-20 text-sm font-mono">
-                                <div class="absolute flex items-center gap-1 -translate-y-1/2 right-2 top-1/2">
+                                    class="form-control pe-20 text-sm font-mono">
+                                <div class="absolute flex items-center gap-1 -translate-y-1/2 end-2 top-1/2">
                                     <button type="button"
                                         onclick="togglePasswordVisibility('ai_claude_api_key', this)"
                                         class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded">
@@ -249,7 +249,7 @@
 
             <!-- Gemini Card -->
             <div class="relative p-4 border border-gray-200 rounded-xl dark:border-gray-700 bg-gradient-to-br from-blue-50/50 to-indigo-50/30 dark:from-blue-950/20 dark:to-indigo-950/10 overflow-hidden group hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-blue-500/10 to-transparent rounded-bl-full"></div>
+                <div class="absolute top-0 end-0 w-32 h-32 bg-gradient-to-bl from-blue-500/10 to-transparent rounded-es-full"></div>
                 <div class="relative">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
@@ -292,8 +292,8 @@
                                     value="{{ config('settings.ai_gemini_api_key') ?? '' }}"
                                     placeholder="{{ $geminiMaskedEnv ? $geminiMaskedEnv . ' (' . __('from .env') . ')' : 'AIza...' }}"
                                     data-env-fallback="{{ $geminiEnvKey ?? '' }}"
-                                    class="form-control pr-20 text-sm font-mono">
-                                <div class="absolute flex items-center gap-1 -translate-y-1/2 right-2 top-1/2">
+                                    class="form-control pe-20 text-sm font-mono">
+                                <div class="absolute flex items-center gap-1 -translate-y-1/2 end-2 top-1/2">
                                     <button type="button"
                                         onclick="togglePasswordVisibility('ai_gemini_api_key', this)"
                                         class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded">
@@ -331,7 +331,7 @@
 
             <!-- Ollama Card -->
             <div class="relative p-4 border border-gray-200 rounded-xl dark:border-gray-700 bg-gradient-to-br from-purple-50/50 to-pink-50/30 dark:from-purple-950/20 dark:to-pink-950/10 overflow-hidden group hover:border-purple-300 dark:hover:border-purple-700 transition-colors">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-purple-500/10 to-transparent rounded-bl-full"></div>
+                <div class="absolute top-0 end-0 w-32 h-32 bg-gradient-to-bl from-purple-500/10 to-transparent rounded-es-full"></div>
                 <div class="relative">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">

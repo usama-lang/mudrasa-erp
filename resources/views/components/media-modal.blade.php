@@ -14,7 +14,7 @@
     class="{{ $buttonClass }}"
     onclick="openMediaModal('{{ $id }}', {{ $multiple ? 'true' : 'false' }}, '{{ $allowedTypes }}', {{ $onSelect ? "'{$onSelect}'" : 'null' }})"
 >
-    <iconify-icon icon="lucide:image" class="mr-2"></iconify-icon>
+    <iconify-icon icon="lucide:image" class="me-2"></iconify-icon>
     {{ $buttonText }}
 </button>
 
@@ -36,7 +36,7 @@
         <!-- Modal Content -->
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
             <!-- Left Sidebar - Filters -->
-            <div class="w-full lg:w-64 bg-gray-50 dark:bg-gray-900 border-b lg:border-b-0 lg:border-r border-gray-200 dark:border-gray-700 p-4 shrink-0">
+            <div class="w-full lg:w-64 bg-gray-50 dark:bg-gray-900 border-b lg:border-b-0 lg:border-e border-gray-200 dark:border-gray-700 p-4 shrink-0">
                 <!-- Mobile/Desktop Layout -->
                 <div class="flex flex-col sm:flex-row lg:flex-col gap-3 lg:gap-0">
                     <!-- Upload Section -->
@@ -145,7 +145,7 @@
             </div>
 
             <!-- Right Sidebar - Media Details -->
-            <div class="hidden lg:flex w-64 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 flex-col shrink-0">
+            <div class="hidden lg:flex w-64 bg-white dark:bg-gray-800 border-s border-gray-200 dark:border-gray-700 flex-col shrink-0">
                 <!-- No Selection State -->
                 <div id="{{ $id }}_noSelection" class="flex-1 flex items-center justify-center p-6">
                     <div class="text-center">
@@ -233,8 +233,8 @@
         <div class="flex flex-col sm:flex-row items-center justify-between p-4 lg:p-6 border-t border-gray-200 dark:border-gray-700 gap-3 shrink-0">
             <div class="text-sm text-gray-500 dark:text-gray-400 order-2 sm:order-1">
                 <span id="{{ $id }}_totalFiles">0</span> {{ __('files') }}
-                <span id="{{ $id }}_filterInfo" class="ml-1 hidden sm:inline"></span>
-                <span id="{{ $id }}_paginationInfo" class="ml-2 text-xs hidden sm:inline"></span>
+                <span id="{{ $id }}_filterInfo" class="ms-1 hidden sm:inline"></span>
+                <span id="{{ $id }}_paginationInfo" class="ms-2 text-xs hidden sm:inline"></span>
             </div>
             <div class="flex gap-3 w-full sm:w-auto order-1 sm:order-2">
                 <button
@@ -264,7 +264,7 @@
     <div class="max-w-4xl max-h-[90vh] p-4" onclick="event.stopPropagation()">
         <img id="modalImage" src="" alt="" class="max-w-full max-h-full object-contain">
     </div>
-    <button type="button" onclick="closeImageModal()" class="absolute top-4 right-4 text-white hover:text-gray-300">
+    <button type="button" onclick="closeImageModal()" class="absolute top-4 end-4 text-white hover:text-gray-300">
         <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
     </button>
 </div>
@@ -282,7 +282,7 @@
             <!-- Source will be set dynamically -->
         </video>
     </div>
-    <button type="button" onclick="closeVideoModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+    <button type="button" onclick="closeVideoModal()" class="absolute top-4 end-4 text-white hover:text-gray-300 z-10">
         <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
     </button>
 </div>
@@ -317,7 +317,7 @@
             </div>
         </div>
     </div>
-    <button type="button" onclick="closeAudioModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+    <button type="button" onclick="closeAudioModal()" class="absolute top-4 end-4 text-white hover:text-gray-300 z-10">
         <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
     </button>
 </div>
@@ -562,7 +562,7 @@ function createMediaItem(modalId, file) {
             </p>
         </div>
         ${modalData.multiple ? `
-            <div class="absolute top-2 left-2">
+            <div class="absolute top-2 start-2">
                 <input type="checkbox"
                        class="form-checkbox media-checkbox w-4 h-4 text-blue-600 bg-white border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                        data-file-id="${file.id}"

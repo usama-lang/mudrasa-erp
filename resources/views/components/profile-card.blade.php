@@ -59,7 +59,7 @@
         <a data-tooltip-target="{{ $tooltipId }}"
            href="{{ $link ?? '#' }}"
            {{ $attributes->merge(['class' => 'flex items-center']) }}>
-            <div class="flex-shrink-0 {{ $sizeClasses['avatar'] }} mr-3">
+            <div class="flex-shrink-0 {{ $sizeClasses['avatar'] }} me-3">
                 @if ($imageUrl)
                     <img src="{{ $imageUrl }}" alt="{{ $name }}" class="{{ $sizeClasses['avatar'] }} rounded-full object-cover">
                 @else
@@ -95,7 +95,7 @@
     </x-tooltip>
 @else
     <div {{ $attributes->merge(['class' => 'flex items-center']) }}>
-        <div class="flex-shrink-0 {{ $sizeClasses['avatar'] }} mr-3">
+        <div class="flex-shrink-0 {{ $sizeClasses['avatar'] }} me-3">
             @if ($imageUrl)
                 <img src="{{ $imageUrl }}" alt="{{ $name }}" class="{{ $sizeClasses['avatar'] }} rounded-full object-cover">
             @else

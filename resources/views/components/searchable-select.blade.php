@@ -33,7 +33,7 @@
         <!-- Main select button -->
         <button
             type="button"
-            class="form-control flex items-center justify-between w-full text-left {{ $disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer' }}"
+            class="form-control flex items-center justify-between w-full text-start {{ $disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer' }}"
             @click="toggleDropdown"
             :disabled="{{ $disabled ? 'true' : 'false' }}"
             :class="{ 'ring-2 ring-brand-500': isOpen }"
@@ -76,7 +76,7 @@
                 <template x-for="option in filteredOptions" :key="option.key">
                     <button
                         type="button"
-                        class="w-full px-3 py-2 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700 transition-colors duration-150"
+                        class="w-full px-3 py-2 text-sm text-start hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700 transition-colors duration-150"
                         :class="{ 'bg-brand-50 text-brand-700 dark:bg-brand-900 dark:text-brand-200': selectedValue === option.key }"
                         @click="selectOption(option)"
                         x-text="option.value"

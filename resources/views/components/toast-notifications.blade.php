@@ -47,7 +47,7 @@
         title: $event?.detail?.[0]?.title || $event?.detail?.title || 'Notification',
         message: $event?.detail?.[0]?.message || $event?.detail?.message || '',
     })"
-    class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex max-w-full flex-col gap-3 md:right-4 md:left-auto md:max-w-sm"
+    class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex max-w-full flex-col gap-3 md:end-4 md:start-auto md:max-w-sm"
     x-on:mouseenter="$dispatch('pause-auto-dismiss')"
     x-on:mouseleave="$dispatch('resume-auto-dismiss')">
 
@@ -67,7 +67,7 @@
                      x-transition:enter-end="translate-y-0 opacity-100"
                      x-transition:enter-start="translate-y-2 opacity-0"
                      x-transition:leave="transition duration-300 ease-in"
-                     x-transition:leave-end="translate-x-full opacity-0"
+                     x-transition:leave-end="translate-x-full rtl:-translate-x-full opacity-0"
                      x-transition:leave-start="translate-x-0 opacity-100">
                     <div class="flex w-full items-center gap-3 bg-success-50 dark:bg-success-900/20 rounded-md p-4">
                         <!-- Icon -->
@@ -85,7 +85,7 @@
 
                         <!-- Dismiss Button -->
                         <button type="button"
-                                class="ml-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+                                class="ms-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                                 aria-label="dismiss notification"
                                 x-on:click="(isVisible = false), removeNotification(notification.id)">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" class="w-5 h-5">
@@ -110,7 +110,7 @@
                      x-transition:enter-end="translate-y-0 opacity-100"
                      x-transition:enter-start="translate-y-2 opacity-0"
                      x-transition:leave="transition duration-300 ease-in"
-                     x-transition:leave-end="translate-x-full opacity-0"
+                     x-transition:leave-end="translate-x-full rtl:-translate-x-full opacity-0"
                      x-transition:leave-start="translate-x-0 opacity-100">
                     <div class="flex w-full items-center gap-3 bg-error-50 dark:bg-error-900/20 rounded-md p-4">
                         <!-- Icon -->
@@ -128,7 +128,7 @@
 
                         <!-- Dismiss Button -->
                         <button type="button"
-                                class="ml-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+                                class="ms-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                                 aria-label="dismiss notification"
                                 x-on:click="(isVisible = false), removeNotification(notification.id)">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" class="w-5 h-5">
@@ -153,7 +153,7 @@
                      x-transition:enter-end="translate-y-0 opacity-100"
                      x-transition:enter-start="translate-y-2 opacity-0"
                      x-transition:leave="transition duration-300 ease-in"
-                     x-transition:leave-end="translate-x-full opacity-0"
+                     x-transition:leave-end="translate-x-full rtl:-translate-x-full opacity-0"
                      x-transition:leave-start="translate-x-0 opacity-100">
                     <div class="flex w-full items-center gap-3 bg-warning-50 dark:bg-warning-900/20 rounded-md p-4">
                         <!-- Icon -->
@@ -171,7 +171,7 @@
 
                         <!-- Dismiss Button -->
                         <button type="button"
-                                class="ml-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+                                class="ms-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                                 aria-label="dismiss notification"
                                 x-on:click="(isVisible = false), removeNotification(notification.id)">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" class="w-5 h-5">
@@ -196,7 +196,7 @@
                      x-transition:enter-end="translate-y-0 opacity-100"
                      x-transition:enter-start="translate-y-2 opacity-0"
                      x-transition:leave="transition duration-300 ease-in"
-                     x-transition:leave-end="translate-x-full opacity-0"
+                     x-transition:leave-end="translate-x-full rtl:-translate-x-full opacity-0"
                      x-transition:leave-start="translate-x-0 opacity-100">
                     <div class="flex w-full items-center gap-3 bg-blue-light-50 dark:bg-blue-light-900/20 rounded-md p-4">
                         <!-- Icon -->
@@ -214,7 +214,7 @@
 
                         <!-- Dismiss Button -->
                         <button type="button"
-                                class="ml-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+                                class="ms-auto text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                                 aria-label="dismiss notification"
                                 x-on:click="(isVisible = false), removeNotification(notification.id)">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" class="w-5 h-5">

@@ -1,6 +1,6 @@
 @php
     $menuService = app(\App\Services\MenuService\AdminMenuService::class);
-    $menuGroups = $menuService->getMenu();
+    $menuGroups = $menuService->getMenuOnce();
 @endphp
 
 <nav

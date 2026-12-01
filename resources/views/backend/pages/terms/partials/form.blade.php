@@ -28,7 +28,7 @@
                     <label for="slug" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                         {{ __('Slug') }}
                         <button type="button" @click="toggleSlugEdit"
-                            class="ml-2 text-xs text-gray-500 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400">
+                            class="ms-2 text-xs text-gray-500 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400">
                             <span x-show="!showSlugEdit">{{ __('Edit') }}</span>
                             <span x-show="showSlugEdit">{{ __('Hide') }}</span>
                         </button>
@@ -38,7 +38,7 @@
                             class="form-control" placeholder="{{ __('Leave empty to auto-generate') }}"
                             x-bind:class="{ 'bg-gray-50 dark:bg-gray-800': !showSlugEdit }">
                         <button type="button" @click="generateSlug" x-show="showSlugEdit"
-                            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+                            class="absolute end-2 top-1/2 -translate-y-1/2 rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
                             {{ __('Generate') }}
                         </button>
                     </div>

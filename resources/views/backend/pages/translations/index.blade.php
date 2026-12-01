@@ -6,7 +6,7 @@
             <div class="flex flex-col sm:flex-row mb-6 gap-4 justify-between">
                 <div class="flex items-start sm:items-center gap-4">
                     <div class="flex items-center">
-                        <label for="language-select" class="mr-4 text-sm font-medium text-gray-700 dark:text-gray-300">
+                        <label for="language-select" class="me-4 text-sm font-medium text-gray-700 dark:text-gray-300">
                             {{ __('Language:') }}
                         </label>
                         <select id="language-select"
@@ -19,7 +19,7 @@
                     </div>
 
                     <div class="flex items-center">
-                        <label for="group-select" class="mr-4 text-sm font-medium text-gray-700 dark:text-gray-300">
+                        <label for="group-select" class="me-4 text-sm font-medium text-gray-700 dark:text-gray-300">
                             {{ __('Translation Group') }}:
                         </label>
                         <select id="group-select"
@@ -93,7 +93,7 @@
                 >
                     <div class="mb-4 flex justify-end">
                         <button type="submit" class="btn-primary" id="save-translations-btn">
-                            <iconify-icon icon="lucide:save" class="mr-2"></iconify-icon> {{ __('Save Translations') }}
+                            <iconify-icon icon="lucide:save" class="me-2"></iconify-icon> {{ __('Save Translations') }}
                         </button>
                     </div>
 
@@ -137,7 +137,7 @@
                                         @foreach($value as $nestedKey => $nestedValue)
                                             @if(!is_array($nestedValue))
                                                 <tr class="{{ !isset($translations[$key][$nestedKey]) ? 'bg-yellow-50 dark:bg-yellow-900/20' : '' }}">
-                                                    <td class="table-td font-medium text-gray-700 dark:text-white pl-12">
+                                                    <td class="table-td font-medium text-gray-700 dark:text-white ps-12">
                                                         {{ $nestedKey }}
                                                     </td>
                                                     <td class="table-td text-gray-500 dark:text-gray-300">
@@ -151,13 +151,13 @@
                                                 </tr>
                                             @else
                                                 <tr class="bg-gray-50 dark:bg-gray-700">
-                                                    <td colspan="3" class="table-td font-medium text-gray-700 dark:text-white pl-12">
+                                                    <td colspan="3" class="table-td font-medium text-gray-700 dark:text-white ps-12">
                                                         <strong>{{ $key }}.{{ $nestedKey }}</strong>
                                                     </td>
                                                 </tr>
                                                 @foreach($nestedValue as $deepKey => $deepValue)
                                                     <tr class="{{ !isset($translations[$key][$nestedKey][$deepKey]) ? 'bg-yellow-50 dark:bg-yellow-900/20' : '' }}">
-                                                        <td class="table-td font-medium text-gray-700 dark:text-white pl-16">
+                                                        <td class="table-td font-medium text-gray-700 dark:text-white ps-16">
                                                             {{ $deepKey }}
                                                         </td>
                                                         <td class="table-td text-gray-500 dark:text-gray-300">
@@ -205,13 +205,13 @@
                             </div>
 
                             <button type="submit" class="btn-primary">
-                                <iconify-icon icon="lucide:save" class="mr-2"></iconify-icon> {{ __('Save Translations') }}
+                                <iconify-icon icon="lucide:save" class="me-2"></iconify-icon> {{ __('Save Translations') }}
                             </button>
                         </div>
                     @else
                         <div class="mt-6 flex justify-end">
                             <button type="submit" class="btn-primary">
-                                <iconify-icon icon="lucide:save" class="mr-2"></iconify-icon> {{ __('Save Translations') }}
+                                <iconify-icon icon="lucide:save" class="me-2"></iconify-icon> {{ __('Save Translations') }}
                             </button>
                         </div>
                     @endif
@@ -222,7 +222,7 @@
                         <div class="flex-shrink-0">
                             <iconify-icon icon="lucide:info" class="text-primary"></iconify-icon>
                         </div>
-                        <div class="ml-3">
+                        <div class="ms-3">
                             <p class="text-sm text-blue-700 dark:text-primary">
                                 {{ __('The base JSON translations for English cannot be edited. Please select another language or group to translate.') }}
                             </p>
@@ -304,7 +304,7 @@
 
                 btn.disabled = true;
                 const originalText = btn.innerHTML;
-                btn.innerHTML = '<iconify-icon icon="lucide:loader" class="mr-2 animate-spin"></iconify-icon> {{ __("Saving") }}...';
+                btn.innerHTML = '<iconify-icon icon="lucide:loader" class="me-2 animate-spin"></iconify-icon> {{ __("Saving") }}...';
 
                 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
                     || '{{ csrf_token() }}';

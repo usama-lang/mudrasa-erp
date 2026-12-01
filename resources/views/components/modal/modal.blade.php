@@ -26,7 +26,7 @@
 
             <!-- If no header, still need to show a close button -->
             @if(!isset($header))
-                <button type="button" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" @click="open=false" title="{{ __('Close') }}">
+                <button type="button" class="absolute end-3 top-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" @click="open=false" title="{{ __('Close') }}">
                     <iconify-icon icon="mdi:close" class="w-5 h-5" />
                 </button>
             @endif

@@ -59,14 +59,14 @@
                     <button type="submit" class="btn-primary w-full" :disabled="loading">
                         <span x-show="!loading">{{ __('Reset Password') }}</span>
                         <iconify-icon x-show="loading" icon="lucide:loader-circle" class="animate-spin"></iconify-icon>
-                        <iconify-icon x-show="!loading" icon="lucide:check" class="ml-2"></iconify-icon>
+                        <iconify-icon x-show="!loading" icon="lucide:check" class="ms-2"></iconify-icon>
                     </button>
                 </div>
             </div>
         </form>
         <div class="flex justify-center items-center mt-5 text-sm font-normal text-center text-gray-700 dark:text-gray-300 sm:text-start">
             <a href="{{ route('login') }}" class="btn text-primary">
-                <iconify-icon icon="lucide:chevron-left" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:chevron-left" class="me-2"></iconify-icon>
                 {{ __('Back to Login') }}
             </a>
         </div>

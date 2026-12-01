@@ -9,16 +9,18 @@
     <livewire:components.core-upgrade-notification />
 
     {!! Hook::applyFilters(AdminFilterHook::HEADER_BEFORE_LOCALE_SWITCHER, '') !!}
+    @if(auth()->user()?->isSuperadmin())
     <x-tooltip title="{{ __('Change locale') }}" position="bottom">
         @include('backend.layouts.partials.locale-switcher')
     </x-tooltip>
+    @endif
     {!! Hook::applyFilters(AdminFilterHook::HEADER_AFTER_LOCALE_SWITCHER, '') !!}
 
     {!! Hook::applyFilters(AdminFilterHook::DARK_MODE_TOGGLER_BEFORE_BUTTON, '') !!}
 
     <x-tooltip title="{{ __('Toggle theme mode') }}" position="bottom">
         <button id="darkModeToggle"
-            class="hover:text-dark-900 relative flex items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white p-2 dark-mode-toggle"
+            class="header-icon-btn hover:text-dark-900 relative flex items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white p-2 dark-mode-toggle"
             @click.prevent="darkMode = !darkMode" @click="menuToggle = true">
             <iconify-icon icon="lucide:moon" width="24" height="24" class="hidden dark:block"></iconify-icon>
             <iconify-icon icon="lucide:sun" width="24" height="24" class="dark:hidden"></iconify-icon>
@@ -28,7 +30,7 @@
 
     @if (config('app.show_demo_component_preview', false))
         <x-tooltip title="{{ __('Preview demo components') }}" position="bottom">
-            <a href="{{ route('demo.preview') }}" class="hover:text-dark-900 relative flex p-2 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white">
+            <a href="{{ route('demo.preview') }}" class="header-icon-btn hover:text-dark-900 relative flex p-2 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white">
                 <iconify-icon icon="lucide:view" width="22" height="22"></iconify-icon>
             </a>
         </x-tooltip>
@@ -37,7 +39,7 @@
     @if (env('GITHUB_LINK'))
         <x-tooltip title="{{ __('Go to Github') }}" position="bottom">
             <a href="{{ env('GITHUB_LINK') }}" target="_blank"
-                class="hover:text-dark-900 relative flex p-2 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white">
+                class="header-icon-btn hover:text-dark-900 relative flex p-2 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white">
                 <iconify-icon icon="lucide:github" width="22" height="22"
                     class=""></iconify-icon>
             </a>
@@ -50,15 +52,15 @@
 {!! Hook::applyFilters(AdminFilterHook::USER_DROPDOWN_BEFORE, '') !!}
 
 <div class="relative" x-data="{ dropdownOpen: false }" @click.outside="dropdownOpen = false">
-    <a class="flex items-center text-gray-700 dark:text-gray-300" href="#"
+    <a class="header-icon-btn flex items-center text-gray-700 dark:text-gray-300" href="#"
         @click.prevent="dropdownOpen = ! dropdownOpen">
-        <span class="mr-3 h-8 w-8 overflow-hidden rounded-full">
+        <span class="me-3 h-8 w-8 overflow-hidden rounded-full">
             <img src="{{ auth()->user()->avatar_url ? auth()->user()->avatar_url : auth()->user()->getGravatarUrl() }}" alt="User" />
         </span>
     </a>
 
     <div x-show="dropdownOpen"
-        class="absolute right-0 mt-[17px] flex w-[220px] flex-col rounded-md border bg-white dark:bg-gray-700 border-gray-200  p-3 shadow-theme-lg dark:border-gray-800 z-100"
+        class="absolute end-0 mt-[17px] flex w-[220px] flex-col rounded-md border bg-white dark:bg-gray-700 border-gray-200  p-3 shadow-theme-lg dark:border-gray-800 z-100"
         style="display: none">
         <div class="border-b border-gray-200 pb-2 dark:border-gray-800 mb-2">
             <span class="block font-medium text-gray-700 dark:text-gray-300">
@@ -127,7 +129,7 @@
                     @csrf
                     <button type="submit"
                         class="group flex items-center gap-3 rounded-md px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300 mt-1 w-full">
-                        <iconify-icon icon="lucide:arrow-left" width="16" height="16"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-left" width="16" height="16" class="rtl:rotate-180"></iconify-icon>
                         {{ __('Switch back to') }} {{ $originalUser->full_name }}
                     </button>
                 </form>

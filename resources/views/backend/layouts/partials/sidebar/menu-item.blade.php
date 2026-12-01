@@ -11,7 +11,7 @@
         $submenuId = $item->id ?? \Str::slug($item->label) . '-submenu';
         $isActive = $item->active ? 'menu-item-active' : '';
         $showSubmenu = app(\App\Services\MenuService\AdminMenuService::class)->shouldExpandSubmenu($item);
-        $chevronIcon = $showSubmenu ? 'lucide:chevron-up' : 'lucide:chevron-right';
+        $chevronIcon = $showSubmenu ? 'lucide:chevron-up' : (\App\Services\LanguageService::isRtl() ?'lucide:chevron-left' : 'lucide:chevron-right');
         $firstChildRoute = !empty($item->children) && isset($item->children[0]->route) ? $item->children[0]->route : null;
         
         // Check if current URL matches any child route to prevent unnecessary redirects.
@@ -28,7 +28,7 @@
     @endphp
 
     <li class="menu-item-{{ $item->id }}" style="{!! $item->itemStyles !!}">
-        <button :style="`color: ${textColor}`" class="menu-item group w-full text-left {{ $isActive }}" type="button" 
+        <button :style="`color: ${textColor}`" class="menu-item group w-full text-start {{ $isActive }}" type="button" 
                 onclick="handleMenuItemClick(this, '{{ $submenuId }}', '{{ $firstChildRoute }}', {{ $showSubmenu ? 'true' : 'false' }}, {{ $isOnChildPage ? 'true' : 'false' }})">
             @if (!empty($item->iconImage))
                 <img src="{{ $item->iconImage }}" alt="" class="menu-item-icon w-[18px] h-[18px] object-contain shrink-0" aria-hidden="true">

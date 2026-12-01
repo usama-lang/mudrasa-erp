@@ -135,7 +135,7 @@
     }
 
     .form-control-file {
-        @apply cursor-pointer border-0 file:border-0 focus:file:ring-primary ring-1 ring-gray-200 h-10 w-full overflow-hidden rounded-md bg-transparent text-sm text-gray-500 transition-colors file:mr-5 file:-mt-0.5 file:border-collapse file:cursor-pointer dark:ring-gray-700 file:rounded-l-lg file:py-3 file:px-4 file:text-sm file:text-gray-700 placeholder:text-gray-400 file:bg-gray-100 hover:file:bg-gray-100 dark:bg-gray-900 dark:text-gray-300 dark:file:bg-white/[0.03] dark:file:text-gray-400 focus:ring-2 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary;
+        @apply cursor-pointer border-0 file:border-0 focus:file:ring-primary ring-1 ring-gray-200 h-10 w-full overflow-hidden rounded-md bg-transparent text-sm text-gray-500 transition-colors file:me-5 file:-mt-0.5 file:border-collapse file:cursor-pointer dark:ring-gray-700 file:rounded-s-lg file:py-3 file:px-4 file:text-sm file:text-gray-700 placeholder:text-gray-400 file:bg-gray-100 hover:file:bg-gray-100 dark:bg-gray-900 dark:text-gray-300 dark:file:bg-white/[0.03] dark:file:text-gray-400 focus:ring-2 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary;
     }
 
     .form-control-textarea {
@@ -237,7 +237,7 @@
     }
 
     .table-thead-th {
-        @apply p-2 bg-gray-50 dark:bg-gray-800 dark:text-white text-left px-5;
+        @apply p-2 bg-gray-50 dark:bg-gray-800 dark:text-white text-start px-5;
     }
 
     .table-thead-th-last {
@@ -355,11 +355,11 @@
     }
 
     .prose ul {
-        @apply my-4 pl-6 space-y-2 list-disc;
+        @apply my-4 ps-6 space-y-2 list-disc;
     }
 
     .prose ol {
-        @apply my-4 pl-6 space-y-2 list-decimal;
+        @apply my-4 ps-6 space-y-2 list-decimal;
     }
 
     .prose li {
@@ -383,7 +383,7 @@
     }
 
     .prose blockquote {
-        @apply pl-4 border-l-4 border-gray-200 dark:border-gray-600 italic text-gray-600 dark:text-gray-400 my-4;
+        @apply ps-4 border-s-4 border-gray-200 dark:border-gray-600 italic text-gray-600 dark:text-gray-400 my-4;
     }
 
     .prose code {
@@ -434,7 +434,7 @@
     }
 
     .prose th {
-        @apply px-4 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700;
+        @apply px-4 py-2 text-start font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700;
     }
 
     .prose td {

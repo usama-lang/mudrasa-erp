@@ -28,7 +28,7 @@
 
                     <!-- Compact Slug UI -->
                     <div class="mt-2 flex items-center text-sm text-gray-500 dark:text-gray-300">
-                        <span class="mr-1">{{ __('Permalink') }}:</span>
+                        <span class="me-1">{{ __('Permalink') }}:</span>
                         <span class="flex-1 truncate" x-show="!showSlugEdit">
                             @if(isset($frontendUrl) && $frontendUrl)
                                 <a href="{{ $frontendUrl }}" target="_blank" class="text-primary hover:underline font-medium truncate">
@@ -44,7 +44,7 @@
                                 class="h-7 w-full rounded border border-gray-300 bg-transparent px-2 py-1 text-xs text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
                                 placeholder="{{ __('Leave empty to auto-generate') }}">
                         </div>
-                        <div class="ml-2 flex space-x-1">
+                        <div class="ms-2 flex space-x-1">
                             <!-- Edit/Save Button -->
                             <button type="button" @click="toggleSlugEdit()"
                                 class="text-xs text-primary hover:underline">
@@ -53,7 +53,7 @@
                             </button>
                             <!-- Generate Button -->
                             <button type="button" @click="generateSlug()"
-                                class="text-xs text-primary hover:underline ml-2">
+                                class="text-xs text-primary hover:underline ms-2">
                                 {{ __('Generate') }}
                             </button>
                         </div>
@@ -135,7 +135,7 @@
                     <div class="mb-2">
                         <input type="checkbox" id="schedule_post" name="schedule_post" x-model="showSchedule"
                             x-on:change="if(showSchedule && status !== 'scheduled') status = 'scheduled'; $dispatch('input', status)"
-                            class="form-checkbox mr-2">
+                            class="form-checkbox me-2">
                         <label for="schedule_post"
                             class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Schedule this post') }}</label>
                     </div>

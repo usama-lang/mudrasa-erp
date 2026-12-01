@@ -10,11 +10,11 @@
             </x-slot>
             <x-slot name="actions_before">
                 <button @click="openTestEmailModal({{ $notification->id }}, 'notification')" class="btn-default">
-                    <iconify-icon icon="lucide:mail" class="mr-2"></iconify-icon>
+                    <iconify-icon icon="lucide:mail" class="me-2"></iconify-icon>
                     {{ __('Send Test') }}
                 </button>
                 <a href="{{ route('admin.notifications.edit', $notification->id) }}" class="btn-primary">
-                    <iconify-icon icon="feather:edit-2" class="mr-2"></iconify-icon>
+                    <iconify-icon icon="feather:edit-2" class="me-2"></iconify-icon>
                     {{ __('Edit') }}
                 </a>
                 @if($notification->is_deleteable)
@@ -22,7 +22,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn-danger">
-                        <iconify-icon icon="lucide:trash-2" class="mr-2"></iconify-icon>
+                        <iconify-icon icon="lucide:trash-2" class="me-2"></iconify-icon>
                         {{ __('Delete') }}
                     </button>
                 </form>
@@ -57,7 +57,7 @@
                                 <a href="{{ route('admin.email-templates.edit', $notification->email_template_id) }}"
                                     class="btn-primary text-sm"
                                     target="_blank">
-                                    <iconify-icon icon="feather:edit-2" class="mr-1.5"></iconify-icon>
+                                    <iconify-icon icon="feather:edit-2" class="me-1.5"></iconify-icon>
                                     {{ __('Edit Template') }}
                                 </a>
                             </div>
@@ -149,7 +149,7 @@
                                 <td class="w-1/2 font-medium text-gray-700 dark:text-white/90 py-2">{{ __('Notification Type:') }}</td>
                                 <td class="text-gray-700 dark:text-gray-300 py-2">
                                     <div class="inline-flex items-center gap-2">
-                                        <iconify-icon icon="{{ $notification->getNotificationTypeIcon() }}" class="mr-2 text-primary"></iconify-icon>
+                                        <iconify-icon icon="{{ $notification->getNotificationTypeIcon() }}" class="me-2 text-primary"></iconify-icon>
                                         <span class="text-base text-gray-900 dark:text-white">{{ $notification->getNotificationTypeLabel() }}</span>
                                     </div>
                                 </td>

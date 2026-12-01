@@ -69,6 +69,40 @@ class StudentService extends BaseService
         });
     }
 
+    /**
+     * Move a student to the former-students list (left, expelled or graduated).
+     *
+     * @param  array{enrollment_status: string, leaving_date: string, status_remarks: string}  $data
+     */
+    public function recordLeaving(int $studentId, array $data): Student
+    {
+        /** @var Student $student */
+        $student = Student::findOrFail($studentId);
+        $student->update([
+            'enrollment_status' => $data['enrollment_status'],
+            'leaving_date' => $data['leaving_date'],
+            'status_remarks' => $data['status_remarks'],
+        ]);
+
+        return $student->fresh();
+    }
+
+    /**
+     * Bring a former student back onto the enrolled list.
+     */
+    public function readmit(int $studentId): Student
+    {
+        /** @var Student $student */
+        $student = Student::findOrFail($studentId);
+        $student->update([
+            'enrollment_status' => 'enrolled',
+            'leaving_date' => null,
+            'status_remarks' => null,
+        ]);
+
+        return $student->fresh();
+    }
+
     public function updateParaQuantity(int $studentId, float $paraQuantity): Student
     {
         /** @var Student $student */

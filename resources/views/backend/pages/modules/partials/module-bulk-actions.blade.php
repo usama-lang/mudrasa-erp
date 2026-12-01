@@ -15,7 +15,7 @@
             x-show="bulkOpen"
             @click.outside="bulkOpen = false"
             x-transition
-            class="absolute right-0 top-10 mt-2 w-56 rounded-md shadow bg-white dark:bg-gray-700 z-10 p-2"
+            class="absolute end-0 top-10 mt-2 w-56 rounded-md shadow bg-white dark:bg-gray-700 z-10 p-2"
         >
             <ul class="space-y-1">
                 {{-- Activate Selected --}}

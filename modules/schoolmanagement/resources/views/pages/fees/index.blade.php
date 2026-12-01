@@ -77,17 +77,17 @@
         </form>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+            <table class="w-full text-sm text-start">
                 <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
                     <tr>
-                        <th class="px-4 py-3">{{ bi('Receipt No.') }}</th>
-                        <th class="px-4 py-3">{{ bi('Student') }}</th>
-                        <th class="px-4 py-3">{{ bi('Class') }}</th>
-                        <th class="px-4 py-3">{{ bi('Month') }}</th>
-                        <th class="px-4 py-3">{{ bi('Amount') }}</th>
-                        <th class="px-4 py-3">{{ bi('Status') }}</th>
-                        <th class="px-4 py-3">{{ bi('Date') }}</th>
-                        <th class="px-4 py-3">{{ bi('Actions') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Receipt No.') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Student') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Class') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Month') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Amount') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Status') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Date') }}</th>
+                        <th class="px-3 py-1.5">{{ bi('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -107,14 +107,14 @@
                         };
                     @endphp
                     <tr wire:key="fee-{{ $payment->id }}" class="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                        <td class="px-4 py-3 font-mono text-gray-500">{{ $payment->receipt_no }}</td>
-                        <td class="px-4 py-3 font-medium">{{ $payment->student?->student_name ?? '—' }}</td>
-                        <td class="px-4 py-3">{{ $payment->schoolClass?->name ?? '—' }}</td>
-                        <td class="px-4 py-3">{{ $payment->fee_month->format('F Y') }}</td>
-                        <td class="px-4 py-3">PKR {{ number_format((float) $payment->amount_paid, 0) }}</td>
-                        <td class="px-4 py-3"><span class="badge {{ $statusClass }}">{{ $statusLabel }}</span></td>
-                        <td class="px-4 py-3 text-gray-500">{{ $payment->payment_date->format('M d, Y') }}</td>
-                        <td class="px-4 py-3">
+                        <td class="px-3 py-1.5 font-mono text-gray-500">{{ $payment->receipt_no }}</td>
+                        <td class="px-3 py-1.5 font-medium">{{ $payment->student?->student_name ?? '—' }}</td>
+                        <td class="px-3 py-1.5">{{ $payment->schoolClass?->name ?? '—' }}</td>
+                        <td class="px-3 py-1.5">{{ $payment->fee_month->format('F Y') }}</td>
+                        <td class="px-3 py-1.5">PKR {{ number_format((float) $payment->amount_paid, 0) }}</td>
+                        <td class="px-3 py-1.5"><span class="badge {{ $statusClass }}">{{ $statusLabel }}</span></td>
+                        <td class="px-3 py-1.5 text-gray-500">{{ $payment->payment_date->format('M d, Y') }}</td>
+                        <td class="px-3 py-1.5">
                             <div class="flex items-center gap-2">
                                 <a href="{{ route('school.fees.show', $payment->id) }}" wire:navigate class="text-blue-600 hover:underline dark:text-blue-400">{{ bi('View') }}</a>
                                 <a href="{{ route('school.fees.show', ['feePayment' => $payment->id, 'print' => 1]) }}" target="_blank" class="text-gray-600 hover:underline dark:text-gray-400">{{ bi('Print') }}</a>

@@ -10,7 +10,7 @@
     {{ $attributes->merge(['class' => $class]) }}
 >
     @if($icon)
-        <iconify-icon icon="{{ $icon }}" class="mr-1"></iconify-icon>
+        <iconify-icon icon="{{ $icon }}" class="me-1"></iconify-icon>
     @endif
     {{ $text }}
 </button>

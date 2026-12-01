@@ -19,13 +19,13 @@
         x-transition:leave="transition ease-in duration-75"
         x-transition:leave-start="transform opacity-100 scale-100"
         x-transition:leave-end="transform opacity-0 scale-95"
-        class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white dark:bg-gray-700 ring-1 ring-gray-200 ring-opacity-5 z-50"
+        class="absolute end-0 mt-2 w-48 rounded-md shadow-lg bg-white dark:bg-gray-700 ring-1 ring-gray-200 ring-opacity-5 z-50"
     >
         <div class="py-1">
             <button
                 @click="open = false; showConfirm = true"
                 type="button"
-                class="w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2"
+                class="w-full text-start px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2"
             >
                 <iconify-icon icon="lucide:trash-2"></iconify-icon>
                 {{ __('Clean All Logs') }}

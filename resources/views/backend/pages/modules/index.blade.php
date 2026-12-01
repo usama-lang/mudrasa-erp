@@ -25,7 +25,7 @@
                         class="flex justify-center items-center p-4 border-b-2 rounded-t-lg"
                         type="button"
                         role="tab">
-                        <iconify-icon icon="lucide:hard-drive" class="mr-2"></iconify-icon>
+                        <iconify-icon icon="lucide:hard-drive" class="me-2"></iconify-icon>
                         {{ __('Installed Modules') }}
                     </button>
                 </li>
@@ -39,7 +39,7 @@
                         class="flex justify-center items-center p-4 border-b-2 rounded-t-lg"
                         type="button"
                         role="tab">
-                        <iconify-icon icon="lucide:store" class="mr-2"></iconify-icon>
+                        <iconify-icon icon="lucide:store" class="me-2"></iconify-icon>
                         {{ __('Marketplace') }}
                     </button>
                 </li>

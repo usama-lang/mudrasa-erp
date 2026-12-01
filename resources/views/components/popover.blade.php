@@ -30,8 +30,8 @@
         class="absolute z-50 {{ $width }} bg-white dark:bg-gray-800 rounded-md shadow-xl border border-gray-200 dark:border-gray-700 p-0 text-sm text-gray-700 dark:text-gray-300
             {{ $position === 'top' ? 'bottom-full mb-2' : '' }}
             {{ $position === 'bottom' ? 'top-full mt-2' : '' }}
-            {{ $position === 'left' ? 'right-full mr-2' : '' }}
-            {{ $position === 'right' ? 'left-full ml-2' : '' }}
+            {{ $position === 'left' ? 'end-full me-2' : '' }}
+            {{ $position === 'right' ? 'start-full ms-2' : '' }}
             {{ $contentClass }}"
         style="display: none;"
         tabindex="0"

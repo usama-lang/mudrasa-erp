@@ -6,8 +6,8 @@
 
 @section('admin-content')
 <div>
-    <div class="mb-5 sm:mb-8">
-      <h1 class="mb-2 font-semibold text-gray-700 text-title-sm dark:text-white/90 sm:text-title-md">
+    <div class="mb-6 text-center">
+      <h1 class="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
         {{ $pageTitle ?? __('Sign In') }}
       </h1>
       <p class="text-sm text-gray-500 dark:text-gray-300">
@@ -27,17 +27,21 @@
 
           <div>
             <label class="form-label" for="email">{{ __('Username or Email') }}</label>
-            <input
-              autofocus
-              type="text"
-              id="email"
-              name="email"
-              autocomplete="username"
-              placeholder="{{ __('Enter your username or email') }}"
-              class="form-control"
-              value="{{ old('email', $email ?? '') }}"
-              required
-            />
+            <div class="relative">
+              <iconify-icon icon="lucide:user-round" width="18" height="18" aria-hidden="true"
+                            class="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"></iconify-icon>
+              <input
+                autofocus
+                type="text"
+                id="email"
+                name="email"
+                autocomplete="username"
+                placeholder="{{ __('Enter your username or email') }}"
+                class="form-control !h-11 ps-10"
+                value="{{ old('email', $email ?? '') }}"
+                required
+              />
+            </div>
           </div>
 
           {!! Hook::applyFilters(AuthFilterHook::LOGIN_FORM_FIELDS_AFTER_EMAIL, '') !!}
@@ -74,9 +78,9 @@
           {!! Hook::applyFilters(AuthFilterHook::LOGIN_FORM_FIELDS_BEFORE_SUBMIT, '') !!}
 
           <div>
-            <button type="submit" class="btn-primary w-full" :disabled="loading">
+            <button type="submit" class="btn-primary w-full !min-h-11 shadow-md" :disabled="loading">
               <span x-text="loading ? '' : '{{ __('Sign In') }}'">{{ __('Sign In') }}</span>
-              <iconify-icon :icon="loading ? 'lucide:loader-circle' : 'lucide:log-in'" :class="{ 'animate-spin': loading, 'ml-2': !loading }" />
+              <iconify-icon :icon="loading ? 'lucide:loader-circle' : 'lucide:log-in'" :class="{ 'animate-spin': loading, 'ms-2': !loading }" />
             </button>
           </div>
 
@@ -98,10 +102,10 @@
             <button
               type="button"
               @click="showDemoCredentials = !showDemoCredentials"
-              class="flex justify-between items-center w-full px-4 py-3 text-sm font-medium text-left text-brand-600 dark:text-brand-400 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
+              class="flex justify-between items-center w-full px-4 py-3 text-sm font-medium text-start text-brand-600 dark:text-brand-400 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
             >
               <span>
-                <iconify-icon icon="lucide:info" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:info" class="me-2"></iconify-icon>
                 {{ __('Demo Credentials') }}
               </span>
               <iconify-icon :icon="showDemoCredentials ? 'lucide:chevron-up' : 'lucide:chevron-down'"></iconify-icon>
@@ -129,7 +133,7 @@
                 @click="loading = true"
               >
                 <span x-text="loading ? '' : '{{ __('Login Now') }}'">{{ __('Login Now') }}</span>
-                <iconify-icon :icon="loading ? 'lucide:loader-circle' : 'lucide:log-in'" :class="{ 'animate-spin': loading, 'ml-2': !loading }" />
+                <iconify-icon :icon="loading ? 'lucide:loader-circle' : 'lucide:log-in'" :class="{ 'animate-spin': loading, 'ms-2': !loading }" />
               </button>
             </div>
           </div>

@@ -33,7 +33,7 @@
                     class="transition-all duration-200 group-hover:text-purple-500"
                 ></iconify-icon>
                 {{-- Subtle pulse indicator when AI is ready --}}
-                <span class="absolute -top-0.5 -right-0.5 flex h-2 w-2">
+                <span class="absolute -top-0.5 -end-0.5 flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
                 </span>

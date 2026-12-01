@@ -20,7 +20,7 @@
                 {{ __('Install a theme module to enable frontend features. Theme modules have "theme": true in their module.json file.') }}
             </p>
             <a href="{{ route('admin.modules.index') }}" class="btn btn-primary">
-                <iconify-icon icon="lucide:package" class="mr-2" aria-hidden="true"></iconify-icon>
+                <iconify-icon icon="lucide:package" class="me-2" aria-hidden="true"></iconify-icon>
                 {{ __('Browse Modules') }}
             </a>
         </div>
@@ -55,7 +55,7 @@
                             }">
                                 <iframe
                                     src="{{ $theme['homepage_url'] }}"
-                                    class="absolute top-0 left-0 border-0 pointer-events-none"
+                                    class="absolute top-0 start-0 border-0 pointer-events-none"
                                     :style="'width: 1440px; height: 900px; transform: scale(' + scale + '); transform-origin: top left;'"
                                     tabindex="-1"
                                     aria-hidden="true"
@@ -73,7 +73,7 @@
 
                         {{-- Active Badge --}}
                         @if ($isActive)
-                            <div class="absolute top-3 right-3">
+                            <div class="absolute top-3 end-3">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white shadow-lg">
                                     <iconify-icon icon="lucide:check-circle" class="text-sm" aria-hidden="true"></iconify-icon>
                                     {{ __('Active') }}
@@ -132,13 +132,13 @@
                                     @csrf
                                     <input type="hidden" name="theme" value="{{ $theme['alias'] }}">
                                     <button type="submit" class="btn btn-primary w-full justify-center">
-                                        <iconify-icon icon="lucide:check-circle" class="mr-1.5" aria-hidden="true"></iconify-icon>
+                                        <iconify-icon icon="lucide:check-circle" class="me-1.5" aria-hidden="true"></iconify-icon>
                                         {{ __('Activate') }}
                                     </button>
                                 </form>
                             @else
                                 <a href="{{ route('admin.modules.index') }}" class="btn btn-default w-full justify-center">
-                                    <iconify-icon icon="lucide:power" class="mr-1.5" aria-hidden="true"></iconify-icon>
+                                    <iconify-icon icon="lucide:power" class="me-1.5" aria-hidden="true"></iconify-icon>
                                     {{ __('Enable Module First') }}
                                 </a>
                             @endif

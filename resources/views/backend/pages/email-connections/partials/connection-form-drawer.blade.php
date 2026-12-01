@@ -25,7 +25,7 @@
         x-transition:leave-start="translate-x-0"
         x-transition:leave-end="translate-x-full"
         @click.stop
-        class="fixed top-0 right-0 bottom-0 w-full sm:w-[540px] max-w-full z-50 flex flex-col bg-white dark:bg-gray-800 shadow-xl border-l border-gray-200 dark:border-gray-700"
+        class="fixed top-0 end-0 bottom-0 w-full sm:w-[540px] max-w-full z-50 flex flex-col bg-white dark:bg-gray-800 shadow-xl border-s border-gray-200 dark:border-gray-700"
         style="display: none;"
     >
         <!-- Header -->
@@ -194,7 +194,7 @@
         <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700 flex-shrink-0">
             <div class="flex justify-between items-center">
                 <button type="button" @click="goBack()" class="btn-default" x-show="!isEditing">
-                    <iconify-icon icon="lucide:arrow-left" class="mr-2"></iconify-icon>
+                    <iconify-icon icon="lucide:arrow-left" class="me-2"></iconify-icon>
                     {{ __('Back') }}
                 </button>
                 <button type="button" @click="closeDrawer()" class="btn-default" x-show="isEditing">

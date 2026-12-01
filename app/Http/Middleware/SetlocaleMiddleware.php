@@ -10,13 +10,23 @@ use Symfony\Component\HttpFoundation\Response;
 class SetlocaleMiddleware
 {
     /**
-     * Handle an incoming request.
+     * Apply the application locale.
+     *
+     * Only a Superadmin may override the configured locale through the
+     * session-based language switcher; everyone else always gets the
+     * configured default (Urdu for this installation).
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = session('locale', config('app.locale'));
+        $locale = config('app.locale');
+
+        $user = $request->user();
+        if ($user && method_exists($user, 'isSuperadmin') && $user->isSuperadmin() && session()->has('locale')) {
+            $locale = session('locale');
+        }
+
         App::setLocale($locale);
 
         return $next($request);

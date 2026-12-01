@@ -59,7 +59,7 @@
 
                     <x-slot name="footer">
                         <button type="submit" class="btn btn-primary w-full">
-                            <iconify-icon icon="lucide:save" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:save" class="me-2"></iconify-icon>
                             {{ __('Save Settings') }}
                         </button>
                     </x-slot>

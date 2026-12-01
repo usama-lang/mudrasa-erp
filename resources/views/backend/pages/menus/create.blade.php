@@ -59,7 +59,7 @@
                     <div class="text-sm text-gray-500 dark:text-gray-400 -mt-4">
                         <span class="font-medium">{{ __('Already assigned:') }}</span>
                         @foreach($usedLocations as $usedLocation)
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 ml-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 ms-1">
                                 {{ $locations[$usedLocation] ?? $usedLocation }}
                             </span>
                         @endforeach

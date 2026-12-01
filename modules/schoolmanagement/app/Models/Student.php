@@ -16,6 +16,9 @@ class Student extends Model
     use HasFactory;
     use SoftDeletes;
 
+    /** Enrollment statuses for students who are no longer studying here. */
+    public const LEAVING_STATUSES = ['left_self', 'expelled', 'completed'];
+
     protected static function newFactory(): StudentFactory
     {
         return StudentFactory::new();

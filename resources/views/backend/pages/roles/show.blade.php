@@ -43,7 +43,7 @@
                                                 <div class="flex flex-wrap gap-2">
                                                     @foreach($groupedPermissions[$group->name] as $permission)
                                                         <a href="{{ route('admin.permissions.show', $permission->id) }}" class="badge">
-                                                            <iconify-icon icon="lucide:check" class="mr-1.5 text-xs"></iconify-icon>
+                                                            <iconify-icon icon="lucide:check" class="me-1.5 text-xs"></iconify-icon>
                                                             {{ $permission->name }}
                                                         </a>
                                                     @endforeach
@@ -82,7 +82,7 @@
                                         </div>
                                         @can('user.view')
                                             <a href="{{ route('admin.users.show', $user->id) }}" class="btn-link text-sm">
-                                                <iconify-icon icon="lucide:eye" class="mr-1"></iconify-icon>
+                                                <iconify-icon icon="lucide:eye" class="me-1"></iconify-icon>
                                                 {{ __('View') }}
                                             </a>
                                         @endcan
@@ -189,7 +189,7 @@
                             type="button"
                             class="btn-danger"
                         >
-                            <iconify-icon icon="lucide:trash-2" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:trash-2" class="me-2"></iconify-icon>
                             {{ __('Delete Role') }}
                         </button>
 

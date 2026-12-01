@@ -169,7 +169,7 @@
                 @click="addLink()"
                 class="btn btn-default"
             >
-                <iconify-icon icon="lucide:plus" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:plus" class="me-2"></iconify-icon>
                 {{ __('Add Social Link') }}
             </button>
         </div>

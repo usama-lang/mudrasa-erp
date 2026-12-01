@@ -4,7 +4,7 @@
 
 <div
     x-data="{ loading: @js($skeleton ?? false) }"
-    class="rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03] {{ $class ?? '' }}"
+    class="ld-card rounded-lg border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03] {{ $class ?? '' }}"
 >
     <template x-if="loading">
         <x-card.card-skeleton />

@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace Modules\SchoolManagement\Services;
 
 use App\Enums\Hooks\AdminFilterHook;
-use App\Enums\Hooks\AuthFilterHook;
 use App\Enums\Hooks\PermissionFilterHook;
 use App\Support\Facades\Hook;
 
 class ModuleService
 {
     public function __construct(
-        private readonly MenuService $menuService
+        private readonly MenuService $menuService,
+        private readonly HomeStatsService $homeStatsService
     ) {
     }
 
@@ -24,8 +24,8 @@ class ModuleService
         // Register sidebar menu
         Hook::addFilter(AdminFilterHook::ADMIN_MENU_GROUPS_BEFORE_SORTING, [$this->menuService, 'addMenu']);
 
-        // Redirect to school dashboard after login
-        Hook::addFilter(AuthFilterHook::LOGIN_REDIRECT_PATH, fn ($path) => route('school.dashboard'));
+        // Stat cards on the core home screen (users land on the tile home after login)
+        Hook::addFilter(AdminFilterHook::ADMIN_HOME_STATS, [$this->homeStatsService, 'addStats']);
 
         // Register permissions
         Hook::addFilter(PermissionFilterHook::PERMISSION_GROUPS, [$this, 'addPermissions']);
@@ -70,6 +70,22 @@ class ModuleService
             [
                 'group_name' => 'school_report',
                 'permissions' => ['school_report.view'],
+            ],
+            [
+                'group_name' => 'school_attendance',
+                'permissions' => ['school_attendance.mark', 'school_attendance.view'],
+            ],
+            [
+                'group_name' => 'school_hifz',
+                'permissions' => ['school_hifz.record', 'school_hifz.view'],
+            ],
+            [
+                'group_name' => 'school_exam',
+                'permissions' => ['school_exam.manage', 'school_exam.marks', 'school_exam.view'],
+            ],
+            [
+                'group_name' => 'school_salary',
+                'permissions' => ['school_salary.pay', 'school_salary.view'],
             ],
         ];
     }

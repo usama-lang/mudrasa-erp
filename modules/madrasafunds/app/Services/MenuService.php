@@ -27,6 +27,7 @@ class MenuService
         $children = [
             (new AdminMenuItem())->setAttributes([
                 'label' => mf_bi('Overview'),
+                'icon' => 'lucide:layout-grid',
                 'route' => route('admin.madrasafunds.dashboard'),
                 'active' => Route::is('admin.madrasafunds.dashboard'),
                 'priority' => 1,
@@ -34,6 +35,7 @@ class MenuService
             ]),
             (new AdminMenuItem())->setAttributes([
                 'label' => mf_bi('New Receipt'),
+                'icon' => 'lucide:receipt',
                 'route' => route('admin.madrasafunds.receipts.create'),
                 'active' => Route::is('admin.madrasafunds.receipts.create'),
                 'priority' => 10,
@@ -41,6 +43,7 @@ class MenuService
             ]),
             (new AdminMenuItem())->setAttributes([
                 'label' => mf_bi('Receipts'),
+                'icon' => 'lucide:scroll-text',
                 'route' => route('admin.madrasafunds.receipts.index'),
                 'active' => Route::is('admin.madrasafunds.receipts.*') && ! Route::is('admin.madrasafunds.receipts.create'),
                 'priority' => 20,
@@ -48,6 +51,7 @@ class MenuService
             ]),
             (new AdminMenuItem())->setAttributes([
                 'label' => mf_bi('Students'),
+                'icon' => 'lucide:graduation-cap',
                 'route' => route('admin.madrasafunds.students.index'),
                 'active' => Route::is('admin.madrasafunds.students.*'),
                 'priority' => 30,
@@ -55,6 +59,7 @@ class MenuService
             ]),
             (new AdminMenuItem())->setAttributes([
                 'label' => mf_bi('Reports'),
+                'icon' => 'lucide:chart-column',
                 'route' => route('admin.madrasafunds.reports.index'),
                 'active' => Route::is('admin.madrasafunds.reports.*'),
                 'priority' => 40,
@@ -62,6 +67,7 @@ class MenuService
             ]),
             (new AdminMenuItem())->setAttributes([
                 'label' => mf_bi('Funds'),
+                'icon' => 'lucide:piggy-bank',
                 'route' => route('admin.madrasafunds.funds.index'),
                 'active' => Route::is('admin.madrasafunds.funds.*'),
                 'priority' => 50,
@@ -69,6 +75,7 @@ class MenuService
             ]),
             (new AdminMenuItem())->setAttributes([
                 'label' => mf_bi('Departments'),
+                'icon' => 'lucide:layers',
                 'route' => route('admin.madrasafunds.departments.index'),
                 'active' => Route::is('admin.madrasafunds.departments.*'),
                 'priority' => 60,

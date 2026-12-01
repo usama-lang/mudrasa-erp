@@ -149,7 +149,7 @@
                                     <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                                 </button>
                                 <div x-show="open" @click.outside="open = false" x-transition
-                                        class="absolute right-0 top-10 mt-2 w-48 rounded-md shadow bg-white dark:bg-gray-700 z-10 p-2">
+                                        class="absolute end-0 top-10 mt-2 w-48 rounded-md shadow bg-white dark:bg-gray-700 z-10 p-2">
                                     <ul class="space-y-2">
                                         <li class="cursor-pointer flex items-center gap-1 text-sm text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-500 dark:hover:text-red-50 px-2 py-1.5 rounded transition-colors duration-300"
                                             @click="open = false; bulkDeleteModalOpen = true">
@@ -318,7 +318,7 @@
                                         @endphp
                                         onclick="window.location='{{ request()->fullUrlWithQuery(['sort' => $sortKey, 'direction' => $nextDirection]) }}'"
                                     @endif
-                                    class="ml-1 focus:outline-none"
+                                    class="ms-1 focus:outline-none"
                                 >
                                     @if(isset($header['sortBy']) && $sort === $header['sortBy'] && $direction === 'asc')
                                         <iconify-icon icon="lucide:sort-asc" class="text-primary"></iconify-icon>

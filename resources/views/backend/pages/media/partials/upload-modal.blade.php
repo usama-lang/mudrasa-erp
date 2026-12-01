@@ -54,7 +54,7 @@
 
                         @if(config('app.demo_mode', false))
                         <p class="text-orange-600 dark:text-orange-400 font-medium">
-                            <iconify-icon icon="lucide:info" class="inline w-3 h-3 mr-1"></iconify-icon>
+                            <iconify-icon icon="lucide:info" class="inline w-3 h-3 me-1"></iconify-icon>
                             {{ __('Demo Mode: Only images, audios, videos, PDFs, and documents are allowed.') }}
                         </p>
                         @endif
@@ -145,9 +145,9 @@ document.getElementById('file-input').addEventListener('change', function(e) {
             fileItem.className = 'flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded';
             fileItem.innerHTML = `
                 <div class="flex items-center">
-                    <iconify-icon icon="lucide:file" class="text-gray-400 mr-2"></iconify-icon>
+                    <iconify-icon icon="lucide:file" class="text-gray-400 me-2"></iconify-icon>
                     <span class="text-sm text-gray-700 dark:text-gray-300">${file.name}</span>
-                    <span class="text-xs text-gray-500 ml-2">(${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                    <span class="text-xs text-gray-500 ms-2">(${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
                 </div>
                 <button type="button" onclick="removeFile(${index})" class="text-red-500 hover:text-red-700">
                     <iconify-icon icon="lucide:x" class="w-4 h-4"></iconify-icon>

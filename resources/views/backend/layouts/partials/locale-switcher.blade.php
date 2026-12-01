@@ -14,7 +14,7 @@
 
     // When positioned at bottom of screen, dropdown should open upward
     $openUpward = $openUpward ?? false;
-    $dropdownPositionClass = $openUpward ? 'bottom-full mb-2 origin-bottom-right' : 'mt-2 origin-top-right';
+    $dropdownPositionClass = $openUpward ? 'bottom-full mb-2 origin-bottom-right rtl:origin-bottom-left' : 'mt-2 origin-top-right rtl:origin-top-left';
     $translateStart = $openUpward ? '-translate-y-1' : 'translate-y-1';
 @endphp
 
@@ -47,7 +47,7 @@ class="relative">
         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
         x-transition:leave-end="opacity-0 scale-95 {{ $translateStart }}"
         x-trap.inert.noscroll="open"
-        class="absolute right-0 z-50 {{ $dropdownPositionClass }} w-56 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:bg-gray-800 max-h-[200px] overflow-y-auto"
+        class="absolute end-0 z-50 {{ $dropdownPositionClass }} w-56 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:bg-gray-800 max-h-[200px] overflow-y-auto"
         role="menu"
         aria-orientation="vertical"
         tabindex="-1">
@@ -67,13 +67,13 @@ class="relative">
                     
                     <img src="{{ $iconSrc }}" 
                          alt="{{ $language['name'] }} flag" 
-                         class="mr-3 h-5 w-5 flex-shrink-0 rounded-sm" />
+                         class="me-3 h-5 w-5 flex-shrink-0 rounded-sm" />
                     
                     <span class="flex-1">{{ $language['name'] }}</span>
                     
                     @if($code === $currentLocale)
                         <iconify-icon icon="lucide:check" 
-                                     class="ml-3 h-4 w-4 text-primary" 
+                                     class="ms-3 h-4 w-4 text-primary" 
                                      aria-hidden="true"></iconify-icon>
                     @endif
                 </a>

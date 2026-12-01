@@ -5,7 +5,7 @@
         data-parent-id="{{ $item->parent_id ?? '' }}"
         wire:key="menu-item-{{ $item->id }}"
     >
-        <div class="menu-item bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3 {{ $depth > 0 ? 'ml-6' : '' }}">
+        <div class="menu-item bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3 {{ $depth > 0 ? 'ms-6' : '' }}">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     {{-- Drag Handle --}}
@@ -21,16 +21,16 @@
                     {{-- Item Label --}}
                     <div>
                         <span class="font-medium text-gray-900 dark:text-white">{{ $item->label }}</span>
-                        <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">
+                        <span class="ms-2 text-xs text-gray-500 dark:text-gray-400">
                             ({{ \App\Models\MenuItem::getAvailableTypes()[$item->type] ?? $item->type }})
                         </span>
                         @if($item->target)
-                            <span class="ml-1 text-xs text-gray-400 dark:text-gray-500">
+                            <span class="ms-1 text-xs text-gray-400 dark:text-gray-500">
                                 → {{ Str::limit($item->target, 30) }}
                             </span>
                         @endif
                         @if($item->target_blank)
-                            <iconify-icon icon="lucide:external-link" class="ml-1 text-xs text-gray-400"></iconify-icon>
+                            <iconify-icon icon="lucide:external-link" class="ms-1 text-xs text-gray-400"></iconify-icon>
                         @endif
                     </div>
                 </div>

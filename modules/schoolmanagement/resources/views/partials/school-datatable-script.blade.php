@@ -65,7 +65,7 @@ class SchoolDatatable {
             });
 
             if (!resp.ok) {
-                this.tbody.innerHTML = '<tr><td colspan="100" class="text-center py-8 text-red-500">Error loading data.</td></tr>';
+                this.tbody.innerHTML = '<tr><td colspan="100" class="text-center py-8 text-red-500">{{ bi('Error loading data.') }}</td></tr>';
                 this._renderPagination(null);
                 return;
             }
@@ -75,14 +75,14 @@ class SchoolDatatable {
             this._renderPagination(json.meta);
             this._updateSortIndicators();
         } catch (e) {
-            this.tbody.innerHTML = '<tr><td colspan="100" class="text-center py-8 text-gray-500">Failed to fetch data.</td></tr>';
+            this.tbody.innerHTML = '<tr><td colspan="100" class="text-center py-8 text-gray-500">{{ bi('Failed to fetch data.') }}</td></tr>';
             this._renderPagination(null);
         }
     }
 
     _renderRows(data) {
         if (!data || data.length === 0) {
-            this.tbody.innerHTML = '<tr><td colspan="100" class="text-center py-8 text-gray-500">No records found.</td></tr>';
+            this.tbody.innerHTML = '<tr><td colspan="100" class="text-center py-8 text-gray-500">{{ bi('No records found.') }}</td></tr>';
             return;
         }
         this.tbody.innerHTML = data.map(item => this.renderRow(item)).join('');
@@ -90,7 +90,7 @@ class SchoolDatatable {
 
     _showLoading() {
         const cols = this.columns.length + 1;
-        this.tbody.innerHTML = `<tr><td colspan="${cols}" class="text-center py-8"><div class="flex items-center justify-center gap-2 text-gray-400"><svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>Loading...</div></td></tr>`;
+        this.tbody.innerHTML = `<tr><td colspan="${cols}" class="text-center py-8"><div class="flex items-center justify-center gap-2 text-gray-400"><svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>{{ bi('Loading...') }}</div></td></tr>`;
     }
 
     _renderPagination(meta) {
@@ -116,11 +116,11 @@ class SchoolDatatable {
 
         this.paginationEl.innerHTML = `
             <div class="flex items-center justify-between gap-4 flex-wrap">
-                <p class="text-sm text-gray-600 dark:text-gray-400">Showing ${from}&ndash;${to} of ${total}</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">{{ bi('Showing') }} ${from}&ndash;${to} {{ bi('of') }} ${total}</p>
                 <div class="flex items-center gap-1">
-                    <button class="px-3 py-1 text-sm border rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed" onclick="window.__currentDt.goToPage(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>&laquo; Prev</button>
+                    <button class="px-3 py-1 text-sm border rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed" onclick="window.__currentDt.goToPage(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>{{ bi('Previous') }}</button>
                     ${pages}
-                    <button class="px-3 py-1 text-sm border rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed" onclick="window.__currentDt.goToPage(${current_page + 1})" ${current_page === last_page ? 'disabled' : ''}>Next &raquo;</button>
+                    <button class="px-3 py-1 text-sm border rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed" onclick="window.__currentDt.goToPage(${current_page + 1})" ${current_page === last_page ? 'disabled' : ''}>{{ bi('Next') }}</button>
                 </div>
             </div>`;
     }
@@ -191,11 +191,16 @@ class SchoolDatatable {
             th.querySelector('.sort-icon')?.remove();
             if (th.dataset.sort === this.sort) {
                 const icon = document.createElement('span');
-                icon.className = 'sort-icon ml-1';
+                icon.className = 'sort-icon ms-1';
                 icon.textContent = this.direction === 'asc' ? '↑' : '↓';
                 th.appendChild(icon);
             }
         });
+    }
+
+    // Escape a value before putting it into row HTML.
+    static e(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
     static badge(active, label, activeClass = 'badge-success', inactiveClass = 'badge-default') {
@@ -206,14 +211,14 @@ class SchoolDatatable {
     static actions({ viewUrl, editUrl, deleteUrl, canEdit, canDelete, deleteConfirm }) {
         let html = '<div class="flex items-center gap-1">';
         if (viewUrl) {
-            html += `<a href="${viewUrl}" class="btn btn-default btn-xs" title="View"><iconify-icon icon="lucide:eye" width="14"></iconify-icon></a>`;
+            html += `<a href="${viewUrl}" class="btn btn-default btn-xs" title="{{ bi('View') }}"><iconify-icon icon="lucide:eye" width="14"></iconify-icon></a>`;
         }
         if (canEdit && editUrl) {
-            html += `<a href="${editUrl}" class="btn btn-default btn-xs" title="Edit"><iconify-icon icon="lucide:pencil" width="14"></iconify-icon></a>`;
+            html += `<a href="${editUrl}" class="btn btn-default btn-xs" title="{{ bi('Edit') }}"><iconify-icon icon="lucide:pencil" width="14"></iconify-icon></a>`;
         }
         if (canDelete && deleteUrl) {
-            const confirmMessage = (deleteConfirm || 'Delete this record?').replace(/'/g, "\\'");
-            html += `<button type="button" class="btn btn-danger btn-xs" title="Delete" onclick="SchoolDatatable.deleteRecord('${deleteUrl}', '${confirmMessage}')"><iconify-icon icon="lucide:trash-2" width="14"></iconify-icon></button>`;
+            const confirmMessage = (deleteConfirm || '{{ bi('Delete this record?') }}').replace(/'/g, "\\'");
+            html += `<button type="button" class="btn btn-danger btn-xs" title="{{ bi('Delete') }}" onclick="SchoolDatatable.deleteRecord('${deleteUrl}', '${confirmMessage}')"><iconify-icon icon="lucide:trash-2" width="14"></iconify-icon></button>`;
         }
         html += '</div>';
         return html;
@@ -233,13 +238,13 @@ class SchoolDatatable {
             });
 
             if (!response.ok) {
-                alert('Failed to delete the record.');
+                alert('{{ bi('Failed to delete the record.') }}');
                 return;
             }
 
             window.__currentDt?.load();
         } catch (e) {
-            alert('Failed to delete the record.');
+            alert('{{ bi('Failed to delete the record.') }}');
         }
     }
 }

@@ -14,7 +14,7 @@
 <div class="w-full flex flex-row-reverse">
     <button type="button" id="{{ $buttonId }}" class="btn-default w-65">
         <span>{{ __($label) }}</span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ms-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
         </svg>
     </button>
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Create dropdown.
         dropdownElement = document.createElement('div');
         dropdownElement.className =
-            'absolute left-0 right-0 mt-1 bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 z-[9999]';
+            'absolute start-0 end-0 mt-1 bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 z-[9999]';
         dropdownElement.style.maxHeight = '200px';
         dropdownElement.style.overflowY = 'auto';
 

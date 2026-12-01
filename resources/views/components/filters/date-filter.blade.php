@@ -42,7 +42,7 @@
                             : ''
                     }}"
                 >
-                    <span class="ml-2"> {{ __('Last 6 months') }}</span>
+                    <span class="ms-2"> {{ __('Last 6 months') }}</span>
                 </a>
             </li>
             <li>
@@ -56,7 +56,7 @@
                             : ''
                     }}"
                 >
-                    <span class="ml-2"> {{ __('Last 12 months') }}</span>
+                    <span class="ms-2"> {{ __('Last 12 months') }}</span>
                 </a>
             </li>
             <li>
@@ -70,7 +70,7 @@
                             : ''
                     }}"
                 >
-                    <span class="ml-2"> {{ __('This year') }}</span>
+                    <span class="ms-2"> {{ __('This year') }}</span>
                 </a>
             </li>
             <li>
@@ -84,7 +84,7 @@
                             : ''
                     }}"
                 >
-                    <span class="ml-2"> {{ __('Last year') }}</span>
+                    <span class="ms-2"> {{ __('Last year') }}</span>
                 </a>
             </li>
             <li>
@@ -98,7 +98,7 @@
                             : ''
                     }}"
                 >
-                    <span class="ml-2"> {{ __('Last 30 days') }}</span>
+                    <span class="ms-2"> {{ __('Last 30 days') }}</span>
                 </a>
             </li>
             <li>
@@ -112,7 +112,7 @@
                             : ''
                     }}"
                 >
-                    <span class="ml-2"> {{ __('Last 7 days') }}</span>
+                    <span class="ms-2"> {{ __('Last 7 days') }}</span>
                 </a>
             </li>
             <li>
@@ -126,7 +126,7 @@
                             : ''
                     }}"
                 >
-                    <span class="ml-2"> {{ __('This month') }}</span>
+                    <span class="ms-2"> {{ __('This month') }}</span>
                 </a>
             </li>
         </ul>

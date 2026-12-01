@@ -24,7 +24,7 @@
             name="name"
             :label="bi('Class Name')"
             :value="old('name', $schoolClass?->name)"
-            :placeholder="__('e.g. Class 10-A')"
+            :placeholder="bi('e.g. Class 10-A')"
             required
         />
     </div>
@@ -35,7 +35,7 @@
             name="numeric_name"
             :label="bi('Class Level (Number)')"
             :value="old('numeric_name', $schoolClass?->numeric_name)"
-            :placeholder="__('e.g. 10')"
+            :placeholder="bi('e.g. 10')"
         />
     </div>
 

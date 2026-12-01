@@ -25,7 +25,7 @@
     </a>
     
     <!-- Hover tooltip with larger preview -->
-    <div class="absolute left-0 top-full mt-2 hidden group-hover:block z-50 pointer-events-none">
+    <div class="absolute start-0 top-full mt-2 hidden group-hover:block z-50 pointer-events-none">
         <div class="bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl overflow-hidden" style="width: 200px; height: 300px;">
             @if($emailTemplate->body_html)
                 <div class="w-full h-full overflow-hidden">

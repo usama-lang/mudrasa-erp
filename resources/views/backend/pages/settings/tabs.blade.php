@@ -17,7 +17,7 @@
                     id="{{ $key }}-tab" data-tabs-target="#{{ $key }}" type="button" role="tab" data-tab="{{ $key }}"
                     aria-controls="{{ $key }}" aria-selected="{{ $activeTab === $key ? 'true' : 'false' }}">
                     @if(isset($tab['icon']))
-                        <iconify-icon icon="{{ $tab['icon'] }}" class="mr-2"></iconify-icon>
+                        <iconify-icon icon="{{ $tab['icon'] }}" class="me-2"></iconify-icon>
                     @endif
                     {{ $tab['title'] }}
                 </button>

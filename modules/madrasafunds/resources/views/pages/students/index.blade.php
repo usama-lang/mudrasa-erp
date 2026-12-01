@@ -21,15 +21,15 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table id="mf-students-dt" class="w-full text-sm text-left">
+            <table id="mf-students-dt" class="w-full text-sm text-start">
                 <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
                     <tr>
-                        <th class="px-4 py-3" data-sort="name">{{ mf_bi('Name') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Father Name') }}</th>
-                        <th class="px-4 py-3" data-sort="class">{{ mf_bi('Class') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Department') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Status') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Actions') }}</th>
+                        <th class="px-3 py-1.5" data-sort="name">{{ mf_bi('Name') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Father Name') }}</th>
+                        <th class="px-3 py-1.5" data-sort="class">{{ mf_bi('Class') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Department') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Status') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody id="mf-students-dt-body">
@@ -63,12 +63,12 @@
                 @endcan
             });
             return `<tr class="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                <td class="px-4 py-3 font-medium text-gray-900 dark:text-white">${item.name}</td>
-                <td class="px-4 py-3 text-gray-500">${item.father_name}</td>
-                <td class="px-4 py-3 text-gray-500">${item.class}</td>
-                <td class="px-4 py-3 text-gray-500">${item.department_name}</td>
-                <td class="px-4 py-3">${badge}</td>
-                <td class="px-4 py-3">${actions}</td>
+                <td class="px-3 py-1.5 font-medium text-gray-900 dark:text-white">${item.name}</td>
+                <td class="px-3 py-1.5 text-gray-500">${item.father_name}</td>
+                <td class="px-3 py-1.5 text-gray-500">${item.class}</td>
+                <td class="px-3 py-1.5 text-gray-500">${item.department_name}</td>
+                <td class="px-3 py-1.5">${badge}</td>
+                <td class="px-3 py-1.5">${actions}</td>
             </tr>`;
         },
     });

@@ -141,4 +141,21 @@ return [
     'Total Collection' => 'کل وصولی',
     'Fund Totals' => 'فنڈ کے میزان',
     'Recent Receipts' => 'حالیہ رسیدیں',
+
+    // Misc
+    'MadrasaFunds' => 'مدرسہ فنڈز',
+    'Print' => 'پرنٹ',
+
+    // Datatable
+    'Error loading data.' => 'ڈیٹا لوڈ کرنے میں خرابی۔',
+    'Failed to fetch data.' => 'ڈیٹا حاصل نہیں ہو سکا۔',
+    'Showing' => 'دکھائے جا رہے ہیں',
+    'of' => 'از',
+    'Previous' => 'پچھلا',
+    'Next' => 'اگلا',
+    'Delete this record?' => 'یہ ریکارڈ حذف کریں؟',
+    'Failed to delete the record.' => 'ریکارڈ حذف نہیں ہو سکا۔',
+
+    // Home stats
+    'Today\'s collection' => 'آج کی وصولی',
 ];

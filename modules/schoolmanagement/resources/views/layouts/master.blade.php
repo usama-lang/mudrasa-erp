@@ -1,7 +1,7 @@
 ﻿@extends('backend.layouts.app')
 
 @section('title')
-    @yield('schoolmanagement-title', $breadcrumbs['title'] ?? __('SchoolManagement')) | {{ __('SchoolManagement') }} | {{ config('app.name') }}
+    @yield('schoolmanagement-title', $breadcrumbs['title'] ?? bi('SchoolManagement')) | {{ bi('SchoolManagement') }} | {{ config('app.name') }}
 @endsection
 
 @push('styles')

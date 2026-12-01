@@ -127,7 +127,7 @@
             <x-slot name="title_after">
                 <x-popover position="bottom" width="w-[340px]">
                     <x-slot name="trigger">
-                        <iconify-icon icon="lucide:info" class="text-lg ml-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 cursor-help" title="{{ __('How Email Connections Work') }}"></iconify-icon>
+                        <iconify-icon icon="lucide:info" class="text-lg ms-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 cursor-help" title="{{ __('How Email Connections Work') }}"></iconify-icon>
                     </x-slot>
 
                     <div class="w-[340px] p-4 font-normal">

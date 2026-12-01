@@ -8,11 +8,11 @@
                     class="btn btn-primary transition inline-flex items-center"
                     wire:loading.attr="disabled">
                     <span wire:loading.remove wire:target="file,upload">
-                        <iconify-icon icon="lucide:plus" class="mr-2"></iconify-icon>
+                        <iconify-icon icon="lucide:plus" class="me-2"></iconify-icon>
                         {{ __('Add File') }}
                     </span>
                     <span wire:loading wire:target="file,upload" class="flex items-center">
-                        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="animate-spin -ms-1 me-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg"
                             fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                                 stroke-width="4"></circle>
@@ -55,7 +55,7 @@
                     ]);
                 @endphp
 
-                <div class="w-10 h-10 flex items-center justify-center mr-3 flex-shrink-0">
+                <div class="w-10 h-10 flex items-center justify-center me-3 flex-shrink-0">
                     @if ($isImage)
                         <img src="{{ $fileUrl }}" alt="{{ $fileName }}" class="w-10 h-10 object-cover rounded">
                     @else
@@ -74,7 +74,7 @@
                     @endif
                 </div>
 
-                <div class="flex items-center space-x-2 ml-3">
+                <div class="flex items-center space-x-2 ms-3">
                     <a href="{{ $fileUrl }}" target="_blank"
                         class="text-primary hover:opacity-90"
                         title="{{ __('View') }}">

@@ -5,7 +5,7 @@
         {{-- Loading skeleton --}}
         <div class="flex justify-center items-center py-16">
             <iconify-icon icon="lucide:loader-2" class="animate-spin text-3xl text-gray-400"></iconify-icon>
-            <span class="ml-3 text-gray-500 dark:text-gray-400">{{ __('Loading marketplace...') }}</span>
+            <span class="ms-3 text-gray-500 dark:text-gray-400">{{ __('Loading marketplace...') }}</span>
         </div>
     @elseif ($apiError)
         {{-- Error state --}}
@@ -14,7 +14,7 @@
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">{{ __('Unable to load marketplace') }}</h3>
             <p class="text-gray-500 dark:text-gray-400 mb-4 max-w-md">{{ $apiError }}</p>
             <button wire:click="retry" class="btn-primary">
-                <iconify-icon icon="lucide:refresh-cw" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:refresh-cw" class="me-2"></iconify-icon>
                 {{ __('Try Again') }}
             </button>
         </div>
@@ -22,12 +22,12 @@
         {{-- Search and Filters --}}
         <div class="mb-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <div class="relative w-full sm:w-80">
-                <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></iconify-icon>
+                <iconify-icon icon="lucide:search" class="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"></iconify-icon>
                 <input
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search modules...') }}"
-                    class="form-control pl-10 w-full"
+                    class="form-control ps-10 w-full"
                     aria-label="{{ __('Search marketplace modules') }}"
                 />
             </div>
@@ -160,7 +160,7 @@
                                 <iconify-icon icon="lucide:package" class="text-5xl text-gray-400 dark:text-gray-500"></iconify-icon>
                             @endif
 
-                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded text-xs font-semibold
+                            <span class="absolute top-2 end-2 px-2 py-0.5 rounded text-xs font-semibold
                                 @if ($moduleType === 'free') bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300
                                 @elseif ($moduleType === 'pro') bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300
                                 @else bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300
@@ -189,7 +189,7 @@
 
                                 @if ($isInstalled)
                                     <span class="inline-flex items-center px-3 py-1.5 rounded-md text-sm font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400 cursor-default">
-                                        <iconify-icon icon="lucide:check" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:check" class="me-1"></iconify-icon>
                                         {{ __('Installed') }}
                                     </span>
                                 @elseif ($isFree)
@@ -202,18 +202,18 @@
                                     >
                                         <span wire:loading.remove wire:target="installModule('{{ $moduleSlug }}', '{{ $moduleVersion }}')"
                                             class="inline-flex items-center {{ $isInstalling ? 'hidden' : '' }}">
-                                            <iconify-icon icon="lucide:download" class="mr-1"></iconify-icon>
+                                            <iconify-icon icon="lucide:download" class="me-1"></iconify-icon>
                                             {{ __('Install') }}
                                         </span>
                                         <span wire:loading wire:target="installModule('{{ $moduleSlug }}', '{{ $moduleVersion }}')"
                                             class="inline-flex items-center">
-                                            <iconify-icon icon="lucide:loader-2" class="mr-1 animate-spin"></iconify-icon>
+                                            <iconify-icon icon="lucide:loader-2" class="me-1 animate-spin"></iconify-icon>
                                             {{ __('Installing...') }}
                                         </span>
                                         @if ($isInstalling)
                                             <span wire:loading.remove wire:target="installModule('{{ $moduleSlug }}', '{{ $moduleVersion }}')"
                                                 class="inline-flex items-center">
-                                                <iconify-icon icon="lucide:loader-2" class="mr-1 animate-spin"></iconify-icon>
+                                                <iconify-icon icon="lucide:loader-2" class="me-1 animate-spin"></iconify-icon>
                                                 {{ __('Installing...') }}
                                             </span>
                                         @endif
@@ -226,7 +226,7 @@
                                         @click.stop
                                         class="btn-default text-sm px-3 py-1.5 inline-flex items-center"
                                     >
-                                        <iconify-icon icon="lucide:external-link" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:external-link" class="me-1"></iconify-icon>
                                         @if ($moduleType === 'pro')
                                             {{ __('Purchase') }}
                                         @else
@@ -246,7 +246,7 @@
                     <p class="text-sm text-gray-500 dark:text-gray-400">
                         {{ __('Page :current of :last', ['current' => $meta['current_page'] ?? 1, 'last' => $meta['last_page'] ?? 1]) }}
                         @if (isset($meta['total']))
-                            <span class="ml-1">({{ $meta['total'] }} {{ __('modules') }})</span>
+                            <span class="ms-1">({{ $meta['total'] }} {{ __('modules') }})</span>
                         @endif
                     </p>
 
@@ -256,7 +256,7 @@
                             @if (($meta['current_page'] ?? 1) <= 1) disabled @endif
                             class="btn-default text-sm px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                            <iconify-icon icon="lucide:chevron-left" class="mr-1"></iconify-icon>
+                            <iconify-icon icon="lucide:chevron-left" class="me-1"></iconify-icon>
                             {{ __('Previous') }}
                         </button>
                         <button
@@ -265,7 +265,7 @@
                             class="btn-default text-sm px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {{ __('Next') }}
-                            <iconify-icon icon="lucide:chevron-right" class="ml-1"></iconify-icon>
+                            <iconify-icon icon="lucide:chevron-right" class="ms-1"></iconify-icon>
                         </button>
                     </div>
                 </div>
@@ -319,7 +319,7 @@
                             {{-- Close button --}}
                             <button
                                 x-on:click="showDetail = false"
-                                class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full text-gray-500 hover:text-gray-700 hover:bg-white dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors shadow-sm"
+                                class="absolute top-3 end-3 w-8 h-8 flex items-center justify-center bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full text-gray-500 hover:text-gray-700 hover:bg-white dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors shadow-sm"
                                 aria-label="{{ __('Close') }}"
                             >
                                 <iconify-icon icon="lucide:x" class="text-lg"></iconify-icon>
@@ -333,7 +333,7 @@
                                     'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300': selectedModule.type === 'pro',
                                     'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300': selectedModule.type !== 'free' && selectedModule.type !== 'pro',
                                 }"
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded text-xs font-semibold"
+                                class="absolute top-3 start-3 px-2.5 py-1 rounded text-xs font-semibold"
                             ></span>
                         </div>
 
@@ -344,16 +344,16 @@
                                     <h2 id="module-detail-title" class="text-xl font-bold text-gray-900 dark:text-white" x-text="selectedModule.name"></h2>
                                     <div class="flex items-center gap-3 mt-1 text-sm text-gray-500 dark:text-gray-400">
                                         <span class="inline-flex items-center">
-                                            <iconify-icon icon="lucide:tag" class="mr-1"></iconify-icon>
+                                            <iconify-icon icon="lucide:tag" class="me-1"></iconify-icon>
                                             v<span x-text="selectedModule.version"></span>
                                         </span>
                                         <span class="inline-flex items-center">
-                                            <iconify-icon icon="lucide:shield-check" class="mr-1"></iconify-icon>
+                                            <iconify-icon icon="lucide:shield-check" class="me-1"></iconify-icon>
                                             {{ __('Requires') }} v<span x-text="selectedModule.minRequired"></span>+
                                         </span>
                                         <template x-if="selectedModule.isFeatured">
                                             <span class="inline-flex items-center text-amber-500">
-                                                <iconify-icon icon="lucide:star" class="mr-1"></iconify-icon>
+                                                <iconify-icon icon="lucide:star" class="me-1"></iconify-icon>
                                                 {{ __('Featured') }}
                                             </span>
                                         </template>
@@ -364,7 +364,7 @@
                                 <div x-data>
                                     <template x-if="selectedModule.isInstalled">
                                         <span class="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400">
-                                            <iconify-icon icon="lucide:check" class="mr-1.5"></iconify-icon>
+                                            <iconify-icon icon="lucide:check" class="me-1.5"></iconify-icon>
                                             {{ __('Installed') }}
                                         </span>
                                     </template>
@@ -377,13 +377,13 @@
                                         >
                                             <template x-if="!modalInstalling">
                                                 <span class="inline-flex items-center">
-                                                    <iconify-icon icon="lucide:download" class="mr-1.5"></iconify-icon>
+                                                    <iconify-icon icon="lucide:download" class="me-1.5"></iconify-icon>
                                                     {{ __('Install Module') }}
                                                 </span>
                                             </template>
                                             <template x-if="modalInstalling">
                                                 <span class="inline-flex items-center">
-                                                    <iconify-icon icon="lucide:loader-2" class="mr-1.5 animate-spin"></iconify-icon>
+                                                    <iconify-icon icon="lucide:loader-2" class="me-1.5 animate-spin"></iconify-icon>
                                                     {{ __('Installing...') }}
                                                 </span>
                                             </template>
@@ -396,7 +396,7 @@
                                             rel="noopener"
                                             class="btn-primary px-4 py-2 inline-flex items-center"
                                         >
-                                            <iconify-icon icon="lucide:external-link" class="mr-1.5"></iconify-icon>
+                                            <iconify-icon icon="lucide:external-link" class="me-1.5"></iconify-icon>
                                             <span x-text="selectedModule.type === 'pro' ? '{{ __('Purchase') }}' : '{{ __('Get Module') }}'"></span>
                                         </a>
                                     </template>
@@ -411,7 +411,7 @@
                                     rel="noopener"
                                     class="inline-flex items-center text-sm text-primary hover:underline"
                                 >
-                                    <iconify-icon icon="lucide:store" class="mr-1"></iconify-icon>
+                                    <iconify-icon icon="lucide:store" class="me-1"></iconify-icon>
                                     {{ __('Marketplace Page') }}
                                 </a>
                                 <template x-if="selectedModule.documentationUrl">
@@ -421,7 +421,7 @@
                                         rel="noopener"
                                         class="inline-flex items-center text-sm text-primary hover:underline"
                                     >
-                                        <iconify-icon icon="lucide:book-open" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:book-open" class="me-1"></iconify-icon>
                                         {{ __('Documentation') }}
                                     </a>
                                 </template>
@@ -432,7 +432,7 @@
                                         rel="noopener"
                                         class="inline-flex items-center text-sm text-primary hover:underline"
                                     >
-                                        <iconify-icon icon="lucide:play-circle" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:play-circle" class="me-1"></iconify-icon>
                                         {{ __('Live Demo') }}
                                     </a>
                                 </template>
@@ -443,7 +443,7 @@
                                         rel="noopener"
                                         class="inline-flex items-center text-sm text-primary hover:underline"
                                     >
-                                        <iconify-icon icon="lucide:bug" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:bug" class="me-1"></iconify-icon>
                                         {{ __('Report Issue') }}
                                     </a>
                                 </template>

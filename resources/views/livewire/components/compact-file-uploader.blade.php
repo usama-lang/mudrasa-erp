@@ -10,7 +10,7 @@
             {{ __('Add') }}
         </span>
         <span wire:loading wire:target="file,upload" class="flex items-center">
-            <iconify-icon icon="lucide:loader-2" class="text-xs animate-spin mr-1"></iconify-icon>
+            <iconify-icon icon="lucide:loader-2" class="text-xs animate-spin me-1"></iconify-icon>
             {{ __('Uploading...') }}
         </span>
     </button>

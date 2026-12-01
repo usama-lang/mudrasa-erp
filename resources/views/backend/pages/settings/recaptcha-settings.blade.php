@@ -16,12 +16,12 @@
                     id="recaptcha_site_key"
                     placeholder="{{ __('Enter your reCAPTCHA site key') }}"
                     @if (config('app.demo_mode', false)) disabled @endif
-                    class="form-control pr-14"
+                    class="form-control pe-14"
                     value="{{ config('settings.recaptcha_site_key') ?? '' }}"
                 />
                 <button type="button"
                     onclick="copyRecaptchaToClipboard('recaptcha_site_key')"
-                    class="absolute z-30 text-gray-500 -translate-y-1/2 cursor-pointer right-4 top-1/2 dark:text-gray-300 flex items-center justify-center w-6 h-6 hover:text-gray-700 dark:hover:text-gray-100 transition-colors">
+                    class="absolute z-30 text-gray-500 -translate-y-1/2 cursor-pointer end-4 top-1/2 dark:text-gray-300 flex items-center justify-center w-6 h-6 hover:text-gray-700 dark:hover:text-gray-100 transition-colors">
                     <iconify-icon icon="lucide:copy" width="18" height="18"></iconify-icon>
                 </button>
             </div>
@@ -121,7 +121,7 @@
                         @if(in_array($page, $enabledPages)) checked @endif
                         @if (config('app.demo_mode', false)) disabled @endif
                         class="form-checkbox rounded border-gray-300 text-brand-600 shadow-sm focus:ring-brand-500 dark:border-gray-600 dark:bg-gray-700">
-                    <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ $label }}</span>
+                    <span class="ms-2 text-sm text-gray-700 dark:text-gray-300">{{ $label }}</span>
                 </label>
                 @endforeach
             </div>

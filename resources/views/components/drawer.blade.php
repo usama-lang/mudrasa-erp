@@ -40,7 +40,7 @@
     @if ($btn)
         <button type="button" @click="open = true" class="{{ $btnClass }}">
             @if ($btnIcon)
-                <iconify-icon icon="{{ $btnIcon }}" class="mr-2"></iconify-icon>
+                <iconify-icon icon="{{ $btnIcon }}" class="me-2"></iconify-icon>
             @endif
             {{ $btn }}
         </button>
@@ -55,10 +55,10 @@
 
     <!-- Drawer Sidebar -->
     <div x-show="open" x-transition:enter="transition ease-out duration-300"
-        x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+        x-transition:enter-start="translate-x-full rtl:-translate-x-full" x-transition:enter-end="translate-x-0"
         x-transition:leave="transition ease-in duration-300" x-transition:leave-start="translate-x-0"
-        x-transition:leave-end="translate-x-full" @click.stop
-        class="fixed top-0 right-0 bottom-0 {{ $width }} max-w-md z-50 flex flex-col crm:bg-white dark:bg-gray-800 bg-white shadow-xl border-l border-gray-200 dark:border-gray-700">
+        x-transition:leave-end="translate-x-full rtl:-translate-x-full" @click.stop
+        class="fixed top-0 end-0 bottom-0 {{ $width }} max-w-md z-50 flex flex-col crm:bg-white dark:bg-gray-800 bg-white shadow-xl border-s border-gray-200 dark:border-gray-700">
 
         <!-- Header - Fixed at the top -->
         <div
@@ -68,7 +68,7 @@
                     {{ $title ?? $btn }}
                 </h3>
                 @if ($headerBtn)
-                    <button type="button" class="{{ $headerBtnClass }} ml-3">
+                    <button type="button" class="{{ $headerBtnClass }} ms-3">
                         {{ $headerBtn }}
                     </button>
                 @endif
@@ -99,9 +99,9 @@
                             {{ $footerText }}
                         </div>
                     @endif
-                    <div class="ml-auto">
-                        <button type="button" @click="close()" class="btn-default mr-2">
-                            <iconify-icon icon="lucide:x-circle" class="mr-1"></iconify-icon>
+                    <div class="ms-auto">
+                        <button type="button" @click="close()" class="btn-default me-2">
+                            <iconify-icon icon="lucide:x-circle" class="me-1"></iconify-icon>
                             {{ __('Cancel') }}
                         </button>
                         @if ($footerBtn)

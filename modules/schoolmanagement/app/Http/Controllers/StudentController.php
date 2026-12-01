@@ -8,6 +8,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Modules\SchoolManagement\Http\Requests\RecordStudentLeavingRequest;
 use Modules\SchoolManagement\Http\Requests\StoreStudentRequest;
 use Modules\SchoolManagement\Http\Requests\UpdateParaQuantityRequest;
 use Modules\SchoolManagement\Http\Requests\UpdateStudentRequest;
@@ -80,7 +81,18 @@ class StudentController extends SchoolManagementController
             $query->where('status', (bool) $request->integer('status'));
         }
 
-        $sortable = ['id', 'student_name', 'admission_no', 'status', 'admission_date'];
+        // The main list shows only enrolled students; former students
+        // (left / expelled / graduated) have their own list.
+        if ($request->boolean('former')) {
+            $leaving = $request->string('enrollment_status')->value();
+            in_array($leaving, Student::LEAVING_STATUSES, true)
+                ? $query->where('enrollment_status', $leaving)
+                : $query->whereIn('enrollment_status', Student::LEAVING_STATUSES);
+        } else {
+            $query->where('enrollment_status', 'enrolled');
+        }
+
+        $sortable = ['id', 'student_name', 'admission_no', 'status', 'admission_date', 'leaving_date'];
         $sort = in_array($request->string('sort')->value(), $sortable) ? $request->string('sort')->value() : 'id';
         $dir = $request->string('direction')->value() === 'desc' ? 'desc' : 'asc';
         $query->orderBy($sort, $dir);
@@ -100,6 +112,9 @@ class StudentController extends SchoolManagementController
             'status' => $s->status,
             'enrollment_status' => $s->enrollment_status ?? 'enrolled',
             'admission_date' => $s->admission_date?->format('Y-m-d') ?? '-',
+            'father_name' => $s->father_name ?? '-',
+            'leaving_date' => $s->leaving_date ? \Illuminate\Support\Carbon::parse($s->leaving_date)->format('Y-m-d') : '-',
+            'status_remarks' => $s->status_remarks ?? '',
         ]);
 
         return response()->json([
@@ -185,6 +200,45 @@ class StudentController extends SchoolManagementController
         session()->flash('success', bi('Student updated successfully.'));
 
         return redirect()->route('school.students.index');
+    }
+
+    public function former(): Renderable
+    {
+        abort_unless(auth()->user()->can('school_student.view'), 403);
+
+        $this->setBreadcrumbTitle(bi('Former Students'))
+            ->setBreadcrumbIcon('lucide:user-round-x')
+            ->addBreadcrumbItem(bi('Students'), route('school.students.index'));
+
+        return $this->renderViewWithBreadcrumbs('schoolmanagement::pages.students.former');
+    }
+
+    public function recordLeaving(RecordStudentLeavingRequest $request, int $student): RedirectResponse|JsonResponse
+    {
+        $this->studentService->recordLeaving($student, $request->validated());
+
+        if ($request->wantsJson()) {
+            return response()->json(['success' => true]);
+        }
+
+        session()->flash('success', bi('Student moved to former students.'));
+
+        return redirect()->route('school.students.index');
+    }
+
+    public function readmit(Request $request, int $student): RedirectResponse|JsonResponse
+    {
+        abort_unless(auth()->user()->can('school_student.edit'), 403);
+
+        $this->studentService->readmit($student);
+
+        if ($request->wantsJson()) {
+            return response()->json(['success' => true]);
+        }
+
+        session()->flash('success', bi('Student re-admitted successfully.'));
+
+        return redirect()->route('school.students.former');
     }
 
     public function updateParaQuantity(UpdateParaQuantityRequest $request, int $student): JsonResponse

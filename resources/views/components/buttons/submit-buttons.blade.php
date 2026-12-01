@@ -17,7 +17,7 @@
         <button type="submit" @if (!empty($id)) id="{{ $id }}" @endif
             class="{{ $classNames['primary'] ?? 'btn-primary' }}">
             @if ($showIcon)
-                <iconify-icon icon="lucide:check-circle" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:check-circle" class="me-2"></iconify-icon>
             @endif
 
             @if (!empty($submitLabel))
@@ -33,7 +33,7 @@
     @if (!empty($cancelLabel) && !empty($cancelUrl))
         <a href="{{ $cancelUrl }}" class="{{ $classNames['cancel'] ?? 'btn-default' }}">
             @if ($showIcon)
-                <iconify-icon icon="lucide:x-circle" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:x-circle" class="me-2"></iconify-icon>
             @endif
 
             {{ $cancelLabel }}

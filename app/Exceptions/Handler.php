@@ -39,14 +39,6 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
-        // Handle MissingAppKeyException - redirect to installation wizard
-        if ($exception instanceof MissingAppKeyException) {
-            // Skip if already on install route
-            if (! str_starts_with($request->path(), 'install')) {
-                return redirect('/install');
-            }
-        }
-
         // Handle PostTooLargeException with user-friendly message
         if ($exception instanceof PostTooLargeException) {
             $effectiveMaxFormatted = FileHelper::getMaxUploadSizeFormatted();

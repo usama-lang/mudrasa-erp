@@ -7,7 +7,7 @@
                 class="flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300
                 {{ $currentTab === 'email-settings' ? 'text-primary border-primary dark:text-primary dark:border-primary' : 'text-gray-500 border-transparent dark:text-gray-400' }}"
                 role="tab">
-                <iconify-icon icon="lucide:settings" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:settings" class="me-2"></iconify-icon>
                 {{ __('Email Settings') }}
             </a>
         </li>
@@ -16,7 +16,7 @@
                 class="flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300
                 {{ $currentTab === 'connections' ? 'text-primary border-primary dark:text-primary dark:border-primary' : 'text-gray-500 border-transparent dark:text-gray-400' }}"
                 role="tab">
-                <iconify-icon icon="lucide:plug" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:plug" class="me-2"></iconify-icon>
                 {{ __('Outbound') }}
             </a>
         </li>
@@ -25,7 +25,7 @@
                 class="flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300
                 {{ $currentTab === 'inbound' ? 'text-primary border-primary dark:text-primary dark:border-primary' : 'text-gray-500 border-transparent dark:text-gray-400' }}"
                 role="tab">
-                <iconify-icon icon="lucide:mail-open" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:mail-open" class="me-2"></iconify-icon>
                 {{ __('Inbound') }}
             </a>
         </li>
@@ -34,7 +34,7 @@
                 class="flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300
                 {{ $currentTab === 'email-templates' ? 'text-primary border-primary dark:text-primary dark:border-primary' : 'text-gray-500 border-transparent dark:text-gray-400' }}"
                 role="tab">
-                <iconify-icon icon="lucide:mail" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:mail" class="me-2"></iconify-icon>
                 {{ __('Email Templates') }}
             </a>
         </li>
@@ -43,7 +43,7 @@
                 class="flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300
                 {{ $currentTab === 'notifications' ? 'text-primary border-primary dark:text-primary dark:border-primary' : 'text-gray-500 border-transparent dark:text-gray-400' }}"
                 role="tab">
-                <iconify-icon icon="lucide:bell" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:bell" class="me-2"></iconify-icon>
                 {{ __('Notifications') }}
             </a>
         </li>

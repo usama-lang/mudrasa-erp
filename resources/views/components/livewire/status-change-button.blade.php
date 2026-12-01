@@ -29,7 +29,7 @@
         {{ empty($options[$fieldValueString]) || empty($fieldValueString) ? __('Status') : '' }}
         <iconify-icon
             icon="heroicons:chevron-down"
-            class="w-3 h-3 ml-1"
+            class="w-3 h-3 ms-1"
             :class="{ 'rotate-180': open }"
         ></iconify-icon>
         <span class="sr-only">{{ __("Change Status") }}</span>
@@ -51,7 +51,7 @@
             <button
                 wire:click="changeStatusTo('{{ $key }}')"
                 @click="open = false"
-                class="block w-full text-left px-4 py-2 text-sm
+                class="block w-full text-start px-4 py-2 text-sm
                     {{ $fieldValueString == $key ? 'font-bold bg-gray-100 dark:bg-gray-700' : 'hover:bg-gray-50 dark:hover:bg-gray-700' }}
                     @if ($key == 'open') text-green-700 dark:text-green-400
                     @elseif($key == 'in_progress') text-blue-700 dark:text-blue-400
@@ -79,7 +79,7 @@
     <span
         wire:loading
         wire:target="changeStatusTo"
-        class="ml-2 inline-flex items-center"
+        class="ms-2 inline-flex items-center"
     >
         <span class="h-3 w-3 bg-blue-600 rounded-full animate-ping opacity-75"></span>
         <span class="sr-only">{{ __("Processing...") }}</span>

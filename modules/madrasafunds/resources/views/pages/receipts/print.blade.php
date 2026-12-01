@@ -54,7 +54,7 @@
             <tbody>
                 <tr class="border-b border-gray-100 dark:border-gray-700">
                     <td class="px-6 py-3 text-gray-500">Fund <span class="urdu" dir="rtl">/ فنڈ</span></td>
-                    <td class="px-6 py-3 text-right text-gray-900 dark:text-white">
+                    <td class="px-6 py-3 text-end text-gray-900 dark:text-white">
                         {{ $receipt->fund?->name }}
                         @if($receipt->fund?->name_urdu)<span class="urdu text-gray-500" dir="rtl"> / {{ $receipt->fund->name_urdu }}</span>@endif
                     </td>
@@ -62,7 +62,7 @@
                 @if($fundTypeLabel)
                 <tr class="border-b border-gray-100 dark:border-gray-700">
                     <td class="px-6 py-3 text-gray-500">Type <span class="urdu" dir="rtl">/ قسم</span></td>
-                    <td class="px-6 py-3 text-right text-gray-900 dark:text-white">{{ $fundTypeLabel }}</td>
+                    <td class="px-6 py-3 text-end text-gray-900 dark:text-white">{{ $fundTypeLabel }}</td>
                 </tr>
                 @endif
                 <tr class="border-b border-gray-100 dark:border-gray-700">
@@ -70,29 +70,29 @@
                         {{ $receipt->student ? 'Student' : 'Donor' }}
                         <span class="urdu" dir="rtl">/ {{ $receipt->student ? 'طالب علم' : 'عطیہ دہندہ' }}</span>
                     </td>
-                    <td class="px-6 py-3 text-right text-gray-900 dark:text-white">{{ $payer }}</td>
+                    <td class="px-6 py-3 text-end text-gray-900 dark:text-white">{{ $payer }}</td>
                 </tr>
                 @if($receipt->department)
                 <tr class="border-b border-gray-100 dark:border-gray-700">
                     <td class="px-6 py-3 text-gray-500">Department <span class="urdu" dir="rtl">/ محکمہ</span></td>
-                    <td class="px-6 py-3 text-right text-gray-900 dark:text-white">{{ $receipt->department->name }}</td>
+                    <td class="px-6 py-3 text-end text-gray-900 dark:text-white">{{ $receipt->department->name }}</td>
                 </tr>
                 @endif
                 @if($receipt->mad)
                 <tr class="border-b border-gray-100 dark:border-gray-700">
                     <td class="px-6 py-3 text-gray-500">Head <span class="urdu" dir="rtl">/ مد</span></td>
-                    <td class="px-6 py-3 text-right text-gray-900 dark:text-white">{{ $receipt->mad }}</td>
+                    <td class="px-6 py-3 text-end text-gray-900 dark:text-white">{{ $receipt->mad }}</td>
                 </tr>
                 @endif
                 @if($receipt->given_to)
                 <tr class="border-b border-gray-100 dark:border-gray-700">
                     <td class="px-6 py-3 text-gray-500">Given To <span class="urdu" dir="rtl">/ کسے دی گئی</span></td>
-                    <td class="px-6 py-3 text-right text-gray-900 dark:text-white">{{ $receipt->given_to }}</td>
+                    <td class="px-6 py-3 text-end text-gray-900 dark:text-white">{{ $receipt->given_to }}</td>
                 </tr>
                 @endif
                 <tr class="bg-gray-50 dark:bg-gray-700/40">
                     <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Amount <span class="urdu" dir="rtl">/ رقم</span></td>
-                    <td class="px-6 py-4 text-right text-lg font-bold text-gray-900 dark:text-white">PKR {{ number_format((float) $receipt->amount, 2) }}</td>
+                    <td class="px-6 py-4 text-end text-lg font-bold text-gray-900 dark:text-white">PKR {{ number_format((float) $receipt->amount, 2) }}</td>
                 </tr>
             </tbody>
         </table>
@@ -107,7 +107,7 @@
                 <span class="text-gray-500">Received By / <span class="urdu" dir="rtl">وصول کنندہ</span>:</span>
                 <span class="text-gray-900 dark:text-white">{{ $receipt->createdBy?->name ?? '—' }}</span>
             </div>
-            <div class="text-right">
+            <div class="text-end">
                 <div class="border-t border-gray-400 dark:border-gray-500 w-40 pt-1 mt-6"></div>
                 <span class="text-gray-500">Signature / <span class="urdu" dir="rtl">دستخط</span></span>
             </div>

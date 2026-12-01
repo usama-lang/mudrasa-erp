@@ -1,7 +1,7 @@
 @extends('backend.layouts.app')
 
 @section('title')
-    @yield('madrasafunds-title', $breadcrumbs['title'] ?? __('MadrasaFunds')) | {{ __('MadrasaFunds') }} | {{ config('app.name') }}
+    @yield('madrasafunds-title', $breadcrumbs['title'] ?? mf_bi('MadrasaFunds')) | {{ mf_bi('MadrasaFunds') }} | {{ config('app.name') }}
 @endsection
 
 @push('styles')

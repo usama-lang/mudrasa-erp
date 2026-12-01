@@ -96,7 +96,7 @@
                 <span class="text-gray-500">{{ bi('Collected By') }}:</span>
                 <span class="text-gray-900 dark:text-white">{{ $payment->collectedBy?->name ?? $payment->collectedBy?->first_name ?? '—' }}</span>
             </div>
-            <div class="text-right">
+            <div class="text-end">
                 <div class="border-t border-gray-400 dark:border-gray-500 w-40 pt-1 mt-6"></div>
                 <span class="text-gray-500">{{ bi('Signature') }}</span>
             </div>

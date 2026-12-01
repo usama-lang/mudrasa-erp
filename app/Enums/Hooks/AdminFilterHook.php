@@ -7,6 +7,9 @@ namespace App\Enums\Hooks;
 enum AdminFilterHook: string
 {
     case ADMIN_HEAD = 'filter.admin_head';
+
+    // Home (tile) screen stat cards: array of ['label', 'value', 'icon', 'url'?, 'color'?].
+    case ADMIN_HOME_STATS = 'filter.admin_home_stats';
     case ADMIN_HEAD_MIDDLE = 'filter.admin_head_middle';
     case ADMIN_SITE_ONLY = 'filter.admin_site_only';
     case ADMIN_FOOTER_BEFORE = 'filter.admin_footer_before';

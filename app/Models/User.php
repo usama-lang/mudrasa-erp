@@ -164,6 +164,15 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Whether the user holds the Superadmin role (case-insensitive, since
+     * roles have been created as both "Superadmin" and "superadmin").
+     */
+    public function isSuperadmin(): bool
+    {
+        return $this->roles->contains(fn ($role) => strcasecmp((string) $role->name, 'superadmin') === 0);
+    }
+
+    /**
      * Get the user's avatar media.
      */
     public function avatar(): BelongsTo

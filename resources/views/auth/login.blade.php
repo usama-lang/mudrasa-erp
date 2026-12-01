@@ -87,7 +87,7 @@
                 <button type="submit" class="btn-primary w-full" :disabled="loading">
                     <span x-show="!loading">{{ __('Sign In') }}</span>
                     <iconify-icon x-show="loading" icon="lucide:loader-circle" class="animate-spin"></iconify-icon>
-                    <iconify-icon x-show="!loading" icon="lucide:log-in" class="ml-2"></iconify-icon>
+                    <iconify-icon x-show="!loading" icon="lucide:log-in" class="ms-2"></iconify-icon>
                 </button>
             </div>
 

@@ -3,7 +3,7 @@
     @include('schoolmanagement::partials.school-datatable-script')
 
     <x-card>
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3">
             <input id="dt-search" type="search" class="form-control w-full sm:w-72" placeholder="{{ bi('Search students...') }}">
             <div class="flex items-center gap-2 flex-wrap">
                 @if(auth()->user()->hasRole(['superadmin','admin']))
@@ -31,36 +31,40 @@
                     <option value="1">{{ bi('Active') }}</option>
                     <option value="0">{{ bi('Inactive') }}</option>
                 </select>
+                <a href="{{ route('school.students.former') }}" class="btn btn-default">
+                    <iconify-icon icon="lucide:user-round-x" width="16" aria-hidden="true"></iconify-icon>
+                    {{ bi('Former Students') }}
+                </a>
             </div>
         </div>
 
         <div class="overflow-x-auto">
-            <table id="school-student-dt" class="w-full text-sm text-left">
-                <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
+            <table id="school-student-dt" class="w-full text-sm text-start">
+                <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs">
                     <tr>
-                        <th class="px-4 py-3" data-sort="student_name">{{ bi('Name') }}</th>
-                        <th class="px-4 py-3" data-sort="admission_no">{{ bi('Admission No.') }}</th>
-                        <th class="px-4 py-3">{{ bi('Campus') }}</th>
-                        <th class="px-4 py-3">{{ bi('Department') }}</th>
-                        <th class="px-4 py-3">{{ bi('Class') }}</th>
-                        <th class="px-4 py-3">{{ bi('Phone') }}</th>
-                        <th class="px-4 py-3">{{ bi('Para Quantity') }}</th>
-                        <th class="px-4 py-3">{{ bi('Enrollment Status') }}</th>
-                        <th class="px-4 py-3" data-sort="status">{{ bi('Status') }}</th>
-                        <th class="px-4 py-3">{{ bi('Actions') }}</th>
+                        <th class="px-3 py-2" data-sort="student_name">{{ bi('Name') }}</th>
+                        <th class="px-3 py-2">{{ bi('Father Name') }}</th>
+                        <th class="px-3 py-2" data-sort="admission_no">{{ bi('Admission No.') }}</th>
+                        <th class="px-3 py-2">{{ bi('Campus') }}</th>
+                        <th class="px-3 py-2">{{ bi('Class') }}</th>
+                        <th class="px-3 py-2">{{ bi('Phone') }}</th>
+                        <th class="px-3 py-2">{{ bi('Para Quantity') }}</th>
+                        <th class="px-3 py-2" data-sort="status">{{ bi('Status') }}</th>
+                        <th class="px-3 py-2">{{ bi('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody id="school-student-dt-body">
-                    <tr><td colspan="10" class="text-center py-8 text-gray-500">{{ bi('Loading...') }}</td></tr>
+                    <tr><td colspan="9" class="text-center py-6 text-gray-500">{{ bi('Loading...') }}</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <div id="school-student-dt-pagination" class="mt-4"></div>
+        <div id="school-student-dt-pagination" class="mt-3"></div>
     </x-card>
 
     @can('school_student.edit')
         @include('schoolmanagement::pages.students.partials.para-quantity-modal')
+        @include('schoolmanagement::pages.students.partials.leave-modal')
     @endcan
 
     @push('scripts')
@@ -70,28 +74,20 @@
         tableId: 'school-student-dt',
         bodyId: 'school-student-dt-body',
         paginationId: 'school-student-dt-pagination',
-        columns: ['student_name','admission_no','campus_name','department_name','class_name','phone_no','para_quantity','status'],
+        columns: ['student_name','father_name','admission_no','campus_name','class_name','phone_no','para_quantity','status'],
         renderRow: (item) => {
+            const e = SchoolDatatable.e;
             const statusBadge = item.status
                 ? '<span class="badge badge-success">{{ bi('Active') }}</span>'
                 : '<span class="badge badge-default">{{ bi('Inactive') }}</span>';
-            const esBadgeMap = {
-                enrolled:  '<span class="badge badge-success">{{ bi('Enrolled') }}</span>',
-                left_self: '<span class="badge badge-warning">{{ bi('Left (Self)') }}</span>',
-                expelled:  '<span class="badge badge-danger">{{ bi('Expelled') }}</span>',
-                completed: '<span class="badge badge-primary">{{ bi('Completed') }}</span>',
-            };
-            const enrollBadge = esBadgeMap[item.enrollment_status] || '<span class="badge badge-default">' + item.enrollment_status + '</span>';
             const paraValue = (item.para_quantity !== null && item.para_quantity !== undefined) ? item.para_quantity : '-';
+            const detail = JSON.stringify({ id: item.id, name: item.student_name, value: item.para_quantity ?? null }).replace(/'/g, '&#39;');
             const paraCell = @can('school_student.edit')
-                (() => {
-                    const detail = JSON.stringify({ id: item.id, name: item.student_name, value: item.para_quantity ?? null }).replace(/'/g, '&#39;');
-                    return `<button type="button" class="btn btn-default btn-xs" title="{{ bi('Update Para Quantity') }}" onclick='window.dispatchEvent(new CustomEvent("open-para-quantity-modal", { detail: ${detail} }))'>${paraValue} <iconify-icon icon="lucide:pencil" width="12"></iconify-icon></button>`;
-                })();
+                `<button type="button" class="btn btn-default btn-xs" title="{{ bi('Update Para Quantity') }}" onclick='window.dispatchEvent(new CustomEvent("open-para-quantity-modal", { detail: ${detail} }))'>${paraValue} <iconify-icon icon="lucide:pencil" width="12" aria-hidden="true"></iconify-icon></button>`;
             @else
                 `${paraValue}`;
             @endcan
-            const actions = SchoolDatatable.actions({
+            let actions = SchoolDatatable.actions({
                 @can('school_student.view')
                 viewUrl: `{{ url('admin/school/students') }}/${item.id}`,
                 @endcan
@@ -105,17 +101,19 @@
                 deleteConfirm: '{{ bi('Delete this student?') }}',
                 @endcan
             });
+            @can('school_student.edit')
+            actions = actions.replace('</div>', `<button type="button" class="btn btn-default btn-xs" title="{{ bi('Record Leaving') }}" aria-label="{{ bi('Record Leaving') }}" onclick='window.dispatchEvent(new CustomEvent("open-leave-modal", { detail: ${detail} }))'><iconify-icon icon="lucide:log-out" width="14" aria-hidden="true"></iconify-icon></button></div>`);
+            @endcan
             return `<tr class="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                <td class="px-4 py-3 font-medium">${item.student_name}</td>
-                <td class="px-4 py-3 text-gray-500">${item.admission_no}</td>
-                <td class="px-4 py-3">${item.campus_name}</td>
-                <td class="px-4 py-3">${item.department_name}</td>
-                <td class="px-4 py-3">${item.class_name}</td>
-                <td class="px-4 py-3">${item.phone_no}</td>
-                <td class="px-4 py-3">${paraCell}</td>
-                <td class="px-4 py-3">${enrollBadge}</td>
-                <td class="px-4 py-3">${statusBadge}</td>
-                <td class="px-4 py-3">${actions}</td>
+                <td class="px-3 py-1.5 font-medium">${e(item.student_name)}</td>
+                <td class="px-3 py-1.5">${e(item.father_name)}</td>
+                <td class="px-3 py-1.5 text-gray-500">${e(item.admission_no)}</td>
+                <td class="px-3 py-1.5">${e(item.campus_name)}</td>
+                <td class="px-3 py-1.5">${e(item.class_name)}</td>
+                <td class="px-3 py-1.5 ltr">${e(item.phone_no)}</td>
+                <td class="px-3 py-1.5">${paraCell}</td>
+                <td class="px-3 py-1.5">${statusBadge}</td>
+                <td class="px-3 py-1.5">${actions}</td>
             </tr>`;
         },
     });

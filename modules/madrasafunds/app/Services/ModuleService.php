@@ -11,7 +11,8 @@ use App\Support\Facades\Hook;
 class ModuleService
 {
     public function __construct(
-        private readonly MenuService $menuService
+        private readonly MenuService $menuService,
+        private readonly HomeStatsService $homeStatsService
     ) {
     }
 
@@ -22,6 +23,9 @@ class ModuleService
     {
         // Register sidebar menu
         Hook::addFilter(AdminFilterHook::ADMIN_MENU_GROUPS_BEFORE_SORTING, [$this->menuService, 'addMenu']);
+
+        // Stat cards on the core home screen
+        Hook::addFilter(AdminFilterHook::ADMIN_HOME_STATS, [$this->homeStatsService, 'addStats']);
 
         // Register permissions
         Hook::addFilter(PermissionFilterHook::PERMISSION_GROUPS, [$this, 'addPermissions']);

@@ -76,13 +76,13 @@
     </div>
 
     <!-- Selected Check Icon -->
-    <div x-show="isSelected" class="absolute top-3 right-3">
+    <div x-show="isSelected" class="absolute top-3 end-3">
         <iconify-icon icon="lucide:check-circle-2" class="text-primary text-xl"></iconify-icon>
     </div>
 
     <!-- External Link Icon -->
     @if($externalLink)
-        <div x-show="!isSelected" class="absolute top-3 right-3">
+        <div x-show="!isSelected" class="absolute top-3 end-3">
             <iconify-icon icon="lucide:external-link" class="text-gray-400 group-hover:text-primary text-lg transition-colors"></iconify-icon>
         </div>
     @endif

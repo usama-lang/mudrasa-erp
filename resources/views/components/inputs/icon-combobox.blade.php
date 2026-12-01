@@ -59,7 +59,7 @@
             x-on:keydown.space.prevent="openedWithKeyboard = true; if (isOpen || openedWithKeyboard) { $nextTick(() => $refs.searchField && $refs.searchField.focus()); }"
             x-bind:aria-expanded="isOpen || openedWithKeyboard"
             @if($disabled) disabled @endif>
-            <span class="flex items-center gap-2 text-sm font-normal text-left truncate">
+            <span class="flex items-center gap-2 text-sm font-normal text-start truncate">
                 <template x-if="selectedIcon">
                     <iconify-icon x-bind:icon="selectedIcon" class="text-xl"></iconify-icon>
                 </template>
@@ -93,7 +93,7 @@
         <div
             x-cloak
             x-show="isOpen || openedWithKeyboard"
-            class="absolute z-50 left-0 top-full mt-1 w-full overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-900"
+            class="absolute z-50 start-0 top-full mt-1 w-full overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-900"
             @click.outside="isOpen = false; openedWithKeyboard = false;"
             x-on:keydown.down.prevent="$focus.wrap().next()"
             x-on:keydown.up.prevent="$focus.wrap().previous()"

@@ -133,7 +133,7 @@
                 // Create remove button separately
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
-                removeBtn.className = 'ml-1 inline-flex items-center justify-center h-4 w-4 rounded-full hover:bg-primary-200 dark:hover:bg-primary-800 focus:outline-none';
+                removeBtn.className = 'ms-1 inline-flex items-center justify-center h-4 w-4 rounded-full hover:bg-primary-200 dark:hover:bg-primary-800 focus:outline-none';
                 removeBtn.innerHTML = '<iconify-icon icon="heroicons:x-mark" class="h-3 w-3"></iconify-icon><span class="sr-only">Remove tag</span>';
                 
                 // Add event listener to the button only

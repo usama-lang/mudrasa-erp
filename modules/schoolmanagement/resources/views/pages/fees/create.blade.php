@@ -14,7 +14,7 @@
                         placeholder="{{ bi('Search by name or admission no...') }}"
                         autocomplete="off"
                     >
-                    <div id="student-results" class="absolute z-20 left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg max-h-80 overflow-y-auto hidden"></div>
+                    <div id="student-results" class="absolute z-20 start-0 end-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg max-h-80 overflow-y-auto hidden"></div>
                 </div>
                 <p class="text-xs text-gray-400 mt-2">{{ bi('Search by name or admission no...') }}</p>
             </x-card>
@@ -185,14 +185,14 @@
         function renderResults(students) {
             resultsBox.innerHTML = '';
             if (!students.length) {
-                resultsBox.innerHTML = '<div class="px-4 py-3 text-sm text-gray-500">{{ bi('No students found') }}</div>';
+                resultsBox.innerHTML = '<div class="px-3 py-1.5 text-sm text-gray-500">{{ bi('No students found') }}</div>';
                 resultsBox.classList.remove('hidden');
                 return;
             }
             students.forEach(function (s) {
                 const row = document.createElement('button');
                 row.type = 'button';
-                row.className = 'w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700';
+                row.className = 'w-full text-start px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700';
                 row.innerHTML = '<div class="font-medium text-gray-900 dark:text-white">' + s.student_name + '</div>' +
                                 '<div class="text-xs text-gray-500">' + s.admission_no + ' · ' + s.class_name + '</div>';
                 row.addEventListener('click', function () { selectStudent(s); });
@@ -205,7 +205,7 @@
             const q = this.value.trim();
             clearTimeout(debounce);
             if (q.length < 1) { resultsBox.classList.add('hidden'); return; }
-            resultsBox.innerHTML = '<div class="px-4 py-3 text-sm text-gray-500">{{ bi('Searching...') }}</div>';
+            resultsBox.innerHTML = '<div class="px-3 py-1.5 text-sm text-gray-500">{{ bi('Searching...') }}</div>';
             resultsBox.classList.remove('hidden');
             debounce = setTimeout(function () {
                 fetch(searchUrl + '?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })

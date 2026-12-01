@@ -5,7 +5,7 @@
      x-data="{ open: false }">
     <button type="button"
             @click="open = !open"
-            class="flex w-full items-center justify-between p-5 text-left">
+            class="flex w-full items-center justify-between p-5 text-start">
         <h3 class="text-lg font-medium text-gray-700 dark:text-white">{{ __('Advanced Fields') }}</h3>
         <iconify-icon icon="heroicons:chevron-down"
             class="h-5 w-5 transform transition-transform duration-200 dark:text-gray-300"

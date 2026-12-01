@@ -73,14 +73,14 @@
                     :class="selected === preset.name
                         ? 'ring-2 ring-primary ring-offset-2 dark:ring-offset-gray-800'
                         : 'ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-gray-300 dark:hover:ring-gray-600'"
-                    class="relative rounded-xl p-3 text-left transition-all duration-200 cursor-pointer bg-white dark:bg-gray-800 hover:shadow-md"
+                    class="relative rounded-xl p-3 text-start transition-all duration-200 cursor-pointer bg-white dark:bg-gray-800 hover:shadow-md"
                 >
                     {{-- Color Preview Swatches --}}
                     <div class="flex gap-1 mb-2.5">
-                        <div class="h-8 flex-1 rounded-l-lg" :style="'background:' + preset.preview.primary"></div>
+                        <div class="h-8 flex-1 rounded-s-lg" :style="'background:' + preset.preview.primary"></div>
                         <div class="h-8 flex-1" :style="'background:' + preset.preview.secondary"></div>
                         <div class="h-8 flex-1" :style="'background:' + preset.preview.bg"></div>
-                        <div class="h-8 flex-1 rounded-r-lg" :style="'background:' + preset.preview.dark"></div>
+                        <div class="h-8 flex-1 rounded-e-lg" :style="'background:' + preset.preview.dark"></div>
                     </div>
 
                     {{-- Mini Admin Preview --}}
@@ -125,7 +125,7 @@
                 :class="selected === 'default'
                     ? 'ring-2 ring-gray-400 ring-offset-2 dark:ring-offset-gray-800'
                     : 'ring-1 ring-dashed ring-gray-300 dark:ring-gray-600 hover:ring-gray-400 dark:hover:ring-gray-500'"
-                class="relative rounded-xl p-3 text-left transition-all duration-200 cursor-pointer bg-gray-50 dark:bg-gray-800/50 hover:shadow-md"
+                class="relative rounded-xl p-3 text-start transition-all duration-200 cursor-pointer bg-gray-50 dark:bg-gray-800/50 hover:shadow-md"
             >
                 {{-- Reset Icon --}}
                 <div class="flex items-center justify-center h-8 mb-2.5">

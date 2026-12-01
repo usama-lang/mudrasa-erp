@@ -10,7 +10,7 @@
             name="first_name"
             :label="bi('First Name')"
             :value="old('first_name')"
-            :placeholder="__('Enter First Name')"
+            :placeholder="bi('Enter First Name')"
             required
         />
     </div>
@@ -20,7 +20,7 @@
             name="last_name"
             :label="bi('Last Name')"
             :value="old('last_name')"
-            :placeholder="__('Enter Last Name')"
+            :placeholder="bi('Enter Last Name')"
         />
     </div>
 
@@ -30,7 +30,7 @@
             name="email"
             :label="bi('Email')"
             :value="old('email')"
-            :placeholder="__('teacher@school.edu')"
+            :placeholder="bi('teacher@school.edu')"
             required
         />
     </div>
@@ -39,7 +39,7 @@
         <x-inputs.password
             name="password"
             :label="bi('Password')"
-            :placeholder="__('Enter Password')"
+            :placeholder="bi('Enter Password')"
             :required="true"
             :autogenerate="true"
         />
@@ -54,7 +54,7 @@
             name="first_name"
             :label="bi('First Name')"
             :value="old('first_name', $teacher->user?->first_name)"
-            :placeholder="__('Enter First Name')"
+            :placeholder="bi('Enter First Name')"
             required
         />
     </div>
@@ -64,7 +64,7 @@
             name="last_name"
             :label="bi('Last Name')"
             :value="old('last_name', $teacher->user?->last_name)"
-            :placeholder="__('Enter Last Name')"
+            :placeholder="bi('Enter Last Name')"
         />
     </div>
 
@@ -74,7 +74,7 @@
             name="email"
             :label="bi('Email')"
             :value="old('email', $teacher->user?->email)"
-            :placeholder="__('teacher@school.edu')"
+            :placeholder="bi('teacher@school.edu')"
             required
         />
     </div>
@@ -99,7 +99,7 @@
             name="employee_id"
             :label="bi('Employee ID')"
             :value="old('employee_id', $teacher?->employee_id ?? ($employeeId ?? ''))"
-            :placeholder="__('EMP-00001')"
+            :placeholder="bi('EMP-00001')"
             required
         />
     </div>
@@ -109,7 +109,7 @@
             name="designation"
             :label="bi('Designation')"
             :value="old('designation', $teacher?->designation)"
-            :placeholder="__('e.g. Senior Teacher')"
+            :placeholder="bi('e.g. Senior Teacher')"
         />
     </div>
 
@@ -118,7 +118,7 @@
             name="qualification"
             :label="bi('Qualification')"
             :value="old('qualification', $teacher?->qualification)"
-            :placeholder="__('e.g. M.Sc. Computer Science')"
+            :placeholder="bi('e.g. M.Sc. Computer Science')"
         />
     </div>
 
@@ -128,7 +128,7 @@
             name="salary"
             :label="bi('Monthly Salary')"
             :value="old('salary', $teacher?->salary)"
-            :placeholder="__('0.00')"
+            :placeholder="bi('0.00')"
             step="0.01"
         />
     </div>

@@ -1,10 +1,10 @@
 {
-  "_index-kDbkSEcf.js": {
-    "file": "assets/index-kDbkSEcf.js",
+  "_index-DuPbKELm.js": {
+    "file": "assets/index-DuPbKELm.js",
     "name": "index"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BGLx7EiK.css",
+    "file": "assets/app-DguG5jVv.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -22,21 +22,21 @@
     ]
   },
   "resources/js/lara-builder/entry.jsx": {
-    "file": "assets/entry-D40aNlCT.js",
+    "file": "assets/entry-BNqFab1A.js",
     "name": "entry",
     "src": "resources/js/lara-builder/entry.jsx",
     "isEntry": true,
     "imports": [
-      "_index-kDbkSEcf.js"
+      "_index-DuPbKELm.js"
     ]
   },
   "resources/js/lara-builder/post-entry.jsx": {
-    "file": "assets/post-entry-C7dGrOtS.js",
+    "file": "assets/post-entry-QcoCgazZ.js",
     "name": "post-entry",
     "src": "resources/js/lara-builder/post-entry.jsx",
     "isEntry": true,
     "imports": [
-      "_index-kDbkSEcf.js"
+      "_index-DuPbKELm.js"
     ]
   }
 }

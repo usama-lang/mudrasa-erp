@@ -67,7 +67,7 @@
                                              onerror="console.error('Failed to load image:', this.src); this.style.display='none';">
                                         <button type="button"
                                                 @click="clearSelectedMedia()"
-                                                class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
+                                                class="absolute top-1 end-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
                                             <iconify-icon icon="lucide:x" class="text-xs"></iconify-icon>
                                         </button>
                                     </div>
@@ -82,7 +82,7 @@
                                          onerror="console.error('Failed to load image:', this.src); this.style.display='none';">
                                     <button type="button"
                                             @click="clearSelectedMedia()"
-                                            class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
+                                            class="absolute top-1 end-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
                                         <iconify-icon icon="lucide:x" class="text-xs"></iconify-icon>
                                     </button>
                                 </div>
@@ -100,7 +100,7 @@
                                 </div>
                                 <button type="button"
                                         @click="clearSelectedMedia()"
-                                        class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
+                                        class="absolute top-1 end-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
                                     <iconify-icon icon="lucide:x" class="text-xs"></iconify-icon>
                                 </button>
                             </div>
@@ -120,7 +120,7 @@
                                      class="w-full h-32 object-cover rounded-lg border border-gray-200 dark:border-gray-700">
                                 <button type="button"
                                         @click="removeSelectedMedia(media.id)"
-                                        class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
+                                        class="absolute top-1 end-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
                                     <iconify-icon icon="lucide:x" class="text-xs"></iconify-icon>
                                 </button>
                             </div>
@@ -137,7 +137,7 @@
                                 >
                                 <button type="button"
                                         @click="removeSelectedMedia(media.id)"
-                                        class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
+                                        class="absolute top-1 end-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8">
                                     <iconify-icon icon="lucide:x" class="text-xs"></iconify-icon>
                                 </button>
                             </div>
@@ -152,7 +152,7 @@
                         <input type="checkbox"
                                name="{{ $removeCheckboxName }}"
                                id="{{ $removeCheckboxName }}"
-                               class="form-checkbox mr-2">
+                               class="form-checkbox me-2">
                         <span class="text-sm text-gray-700 dark:text-gray-300">{{ $removeCheckboxLabel }}</span>
                     </label>
                 </div>

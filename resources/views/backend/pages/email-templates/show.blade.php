@@ -10,15 +10,15 @@
             </x-slot>
             <x-slot name="actions_before">
                 <button onclick="openTestEmailModal('{{ $emailTemplate->id }}', 'email-template')" class="btn-default">
-                    <iconify-icon icon="lucide:mail" class="mr-2"></iconify-icon>
+                    <iconify-icon icon="lucide:mail" class="me-2"></iconify-icon>
                     {{ __('Send Test') }}
                 </button>
                 <button onclick='openDuplicateEmailTemplateModal("{{ $emailTemplate->id }}", "{{ route("admin.email-templates.duplicate", $emailTemplate->id) }}")' class="btn-default">
-                    <iconify-icon icon="lucide:copy" class="mr-2"></iconify-icon>
+                    <iconify-icon icon="lucide:copy" class="me-2"></iconify-icon>
                     {{ __('Duplicate') }}
                 </button>
                 <a href="{{ route('admin.email-templates.edit', $emailTemplate->id) }}" class="btn-primary">
-                    <iconify-icon icon="feather:edit-2" class="mr-2"></iconify-icon>
+                    <iconify-icon icon="feather:edit-2" class="me-2"></iconify-icon>
                     {{ __('Edit') }}
                 </a>
             </x-slot>

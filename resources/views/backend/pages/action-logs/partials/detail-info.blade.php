@@ -1,7 +1,7 @@
 <div x-data="{ open: false }" class="inline-block">
     <button type="button" class="btn-default" @click="open = true">
         {{ __('View Details') }}
-        <iconify-icon icon="lucide:expand" class="transition-transform ml-2" :class="{ 'rotate-180': open }"></iconify-icon>
+        <iconify-icon icon="lucide:expand" class="transition-transform ms-2" :class="{ 'rotate-180': open }"></iconify-icon>
     </button>
 
     <x-modal x-bind:open="open">

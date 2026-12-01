@@ -49,7 +49,7 @@
         @if ($errors->any())
             <div class="mb-6 p-4 border border-red-200 bg-red-50 rounded-md dark:border-red-800 dark:bg-red-900/20">
                 <div class="flex">
-                    <iconify-icon icon="lucide:alert-circle" class="text-red-500 text-xl mr-3 mt-0.5"></iconify-icon>
+                    <iconify-icon icon="lucide:alert-circle" class="text-red-500 text-xl me-3 mt-0.5"></iconify-icon>
                     <div>
                         <h3 class="text-sm font-medium text-red-800 dark:text-red-200 mb-2">
                             {{ __('Upload Error') }}
@@ -80,7 +80,7 @@
         <div class="grid grid-cols-2 gap-4 mb-6 md:grid-cols-6 md:gap-6">
             <div class="p-4 bg-white rounded-md border border-gray-200 dark:border-gray-800 dark:bg-white/[0.03]">
                 <div class="flex items-center">
-                    <iconify-icon icon="lucide:files" class="text-2xl text-blue-500 mr-3"></iconify-icon>
+                    <iconify-icon icon="lucide:files" class="text-2xl text-blue-500 me-3"></iconify-icon>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-300">{{ __('Total Files') }}</p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-white">{{ $stats['total'] }}</p>
@@ -90,7 +90,7 @@
 
             <div class="p-4 bg-white rounded-md border border-gray-200 dark:border-gray-800 dark:bg-white/[0.03]">
                 <div class="flex items-center">
-                    <iconify-icon icon="lucide:image" class="text-2xl text-green-500 mr-3"></iconify-icon>
+                    <iconify-icon icon="lucide:image" class="text-2xl text-green-500 me-3"></iconify-icon>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-300">{{ __('Images') }}</p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-white">{{ $stats['images'] }}</p>
@@ -100,7 +100,7 @@
 
             <div class="p-4 bg-white rounded-md border border-gray-200 dark:border-gray-800 dark:bg-white/[0.03]">
                 <div class="flex items-center">
-                    <iconify-icon icon="lucide:video" class="text-2xl text-purple-500 mr-3"></iconify-icon>
+                    <iconify-icon icon="lucide:video" class="text-2xl text-purple-500 me-3"></iconify-icon>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-300">{{ __('Videos') }}</p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-white">{{ $stats['videos'] }}</p>
@@ -110,7 +110,7 @@
 
             <div class="p-4 bg-white rounded-md border border-gray-200 dark:border-gray-800 dark:bg-white/[0.03]">
                 <div class="flex items-center">
-                    <iconify-icon icon="lucide:music" class="text-2xl text-emerald-500 mr-3"></iconify-icon>
+                    <iconify-icon icon="lucide:music" class="text-2xl text-emerald-500 me-3"></iconify-icon>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-300">{{ __('Audio') }}</p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-white">{{ $stats['audio'] ?? 0 }}</p>
@@ -120,7 +120,7 @@
 
             <div class="p-4 bg-white rounded-md border border-gray-200 dark:border-gray-800 dark:bg-white/[0.03]">
                 <div class="flex items-center">
-                    <iconify-icon icon="lucide:file-text" class="text-2xl text-orange-500 mr-3"></iconify-icon>
+                    <iconify-icon icon="lucide:file-text" class="text-2xl text-orange-500 me-3"></iconify-icon>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-300">{{ __('Documents') }}</p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-white">{{ $stats['documents'] }}</p>
@@ -130,7 +130,7 @@
 
             <div class="p-4 bg-white rounded-md border border-gray-200 dark:border-gray-800 dark:bg-white/[0.03]">
                 <div class="flex items-center">
-                    <iconify-icon icon="lucide:hard-drive" class="text-2xl text-red-500 mr-3"></iconify-icon>
+                    <iconify-icon icon="lucide:hard-drive" class="text-2xl text-red-500 me-3"></iconify-icon>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-300">{{ __('Storage Used') }}</p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-white">{{ $stats['total_size'] }}</p>
@@ -164,7 +164,7 @@
                                 x-transition:leave="transition ease-in duration-75"
                                 x-transition:leave-start="transform opacity-100 scale-100"
                                 x-transition:leave-end="transform opacity-0 scale-95"
-                                class="absolute top-full right-0 z-10 w-48 p-2 bg-white rounded-md shadow-lg dark:bg-gray-700 mt-2">
+                                class="absolute top-full end-0 z-10 w-48 p-2 bg-white rounded-md shadow-lg dark:bg-gray-700 mt-2">
                                 <ul class="space-y-2">
                                     <li class="cursor-pointer flex items-center gap-2 text-sm text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-500 dark:hover:text-red-50 px-2 py-1.5 rounded transition-colors duration-300"
                                         @click="bulkDeleteModalOpen = true; bulkActionsDropdownOpen = false">
@@ -198,7 +198,7 @@
                                 x-transition:leave="transition ease-in duration-75"
                                 x-transition:leave-start="transform opacity-100 scale-100"
                                 x-transition:leave-end="transform opacity-0 scale-95"
-                                class="absolute top-full right-0 z-10 w-48 p-2 bg-white rounded-md shadow-lg dark:bg-gray-700 mt-2">
+                                class="absolute top-full end-0 z-10 w-48 p-2 bg-white rounded-md shadow-lg dark:bg-gray-700 mt-2">
                                 <ul class="space-y-2">
                                     <li>
                                         <a href="{{ route('admin.media.index', array_merge(request()->query(), ['type' => null])) }}"
@@ -263,7 +263,7 @@
                                 @foreach ($media as $item)
                                     <div
                                         class="relative group border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-200 bg-white dark:bg-gray-800">
-                                        <div class="absolute top-2 left-2 z-10 transition-opacity duration-200"
+                                        <div class="absolute top-2 start-2 z-10 transition-opacity duration-200"
                                             :class="selectedMedia.includes('{{ $item->id }}') ? 'opacity-100' : 'group-hover:opacity-100'">
                                             <input type="checkbox" value="{{ $item->id }}" x-model="selectedMedia"
                                                 class="form-checkbox">
@@ -453,7 +453,7 @@
                                                     :class="selectedMedia.includes('{{ $item->id }}') ? 'opacity-100' : 'group-hover:opacity-100'">
                                             </td>
                                             <td class="table-td">
-                                                <div class="flex-shrink-0 h-12 w-12 mr-3">
+                                                <div class="flex-shrink-0 h-12 w-12 me-3">
                                                     @if (str_starts_with($item->mime_type, 'image/'))
                                                         <img src="{{ $item->url ?? asset('storage/media/' . $item->file_name) }}"
                                                             alt="{{ $item->name }}"
@@ -581,7 +581,7 @@
             <div class="max-w-4xl max-h-[90vh] p-4" onclick="event.stopPropagation()">
                 <img id="modalImage" src="" alt="" class="max-w-full max-h-full object-contain">
             </div>
-            <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white hover:text-gray-300">
+            <button onclick="closeImageModal()" class="absolute top-4 end-4 text-white hover:text-gray-300">
                 <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
             </button>
         </div>
@@ -599,7 +599,7 @@
                     <!-- Source will be set dynamically -->
                 </video>
             </div>
-            <button onclick="closeVideoModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+            <button onclick="closeVideoModal()" class="absolute top-4 end-4 text-white hover:text-gray-300 z-10">
                 <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
             </button>
         </div>
@@ -634,7 +634,7 @@
                     </div>
                 </div>
             </div>
-            <button onclick="closeAudioModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+            <button onclick="closeAudioModal()" class="absolute top-4 end-4 text-white hover:text-gray-300 z-10">
                 <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
             </button>
         </div>
@@ -673,7 +673,7 @@
                     </div>
                 </div>
             </div>
-            <button onclick="closePdfModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+            <button onclick="closePdfModal()" class="absolute top-4 end-4 text-white hover:text-gray-300 z-10">
                 <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
             </button>
         </div>

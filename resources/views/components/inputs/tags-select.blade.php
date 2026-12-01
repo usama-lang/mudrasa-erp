@@ -103,7 +103,7 @@
                     type="button"
                     @mousedown.prevent.stop="toggleTag(tag)"
                     :class="{ 'bg-gray-100 dark:bg-gray-700': focusedIndex === index }"
-                    class="w-full px-3 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-between focus:outline-none"
+                    class="w-full px-3 py-2 text-start text-sm hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-between focus:outline-none"
                 >
                     <span class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded-full shrink-0" :style="{ backgroundColor: tag.color || '#3b82f6' }"></span>
@@ -118,7 +118,7 @@
                 type="button"
                 x-show="searchQuery.trim() && !tagExists(searchQuery)"
                 @mousedown.prevent.stop="createTag()"
-                class="w-full px-3 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 border-t border-gray-200 dark:border-gray-700 focus:outline-none"
+                class="w-full px-3 py-2 text-start text-sm hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 border-t border-gray-200 dark:border-gray-700 focus:outline-none"
             >
                 <iconify-icon icon="lucide:plus" class="text-primary"></iconify-icon>
                 <span>{{ __('Create') }} "<span x-text="searchQuery"></span>"</span>

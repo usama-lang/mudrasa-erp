@@ -48,7 +48,7 @@
                         <button
                             type="button"
                             @click="selectProvider('{{ $provider['key'] }}')"
-                            class="flex items-center gap-4 p-4 rounded-lg border-2 border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary transition-colors text-left group"
+                            class="flex items-center gap-4 p-4 rounded-lg border-2 border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary transition-colors text-start group"
                         >
                             <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 group-hover:bg-primary/10">
                                 <iconify-icon icon="{{ $provider['icon'] }}" class="text-2xl text-gray-600 dark:text-gray-300 group-hover:text-primary"></iconify-icon>

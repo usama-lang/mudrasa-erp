@@ -33,7 +33,7 @@
         x-transition:leave="transition ease-in duration-75"
         x-transition:leave-start="transform opacity-100 scale-100"
         x-transition:leave-end="transform opacity-0 scale-95"
-        class="absolute {{ $position === 'left' ? 'left-0' : 'right-0' }} mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-lg ring-1 ring-gray-200 dark:ring-gray-700 z-50 overflow-hidden"
+        class="absolute {{ $position === 'left' ? 'start-0' : 'end-0' }} mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-lg ring-1 ring-gray-200 dark:ring-gray-700 z-50 overflow-hidden"
         x-cloak
     >
         <div class="py-1 {{ $dropdownAreaClass ?? '' }}">

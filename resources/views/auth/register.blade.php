@@ -118,7 +118,7 @@
                 <button type="submit" class="btn-primary w-full" :disabled="loading">
                     <span x-show="!loading">{{ __('Create Account') }}</span>
                     <iconify-icon x-show="loading" icon="lucide:loader-circle" class="animate-spin"></iconify-icon>
-                    <iconify-icon x-show="!loading" icon="lucide:user-plus" class="ml-2"></iconify-icon>
+                    <iconify-icon x-show="!loading" icon="lucide:user-plus" class="ms-2"></iconify-icon>
                 </button>
             </div>
 

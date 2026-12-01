@@ -44,14 +44,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Installation routes
-require __DIR__.'/install.php';
-
 /**
  * Admin routes.
  */
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'verified']], function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/home', [DashboardController::class, 'home'])->name('home');
 
     Route::middleware('can:role.view')->group(function () {
         Route::resource('roles', RoleController::class);

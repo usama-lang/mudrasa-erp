@@ -12,23 +12,23 @@
 $positions = [
     'top' => 'bottom-full mb-2 left-1/2 -translate-x-1/2',
     'bottom' => 'top-full mt-2 left-1/2 -translate-x-1/2',
-    'left' => 'right-full mr-2 top-1/2 -translate-y-1/2',
-    'right' => 'left-full ml-2 top-1/2 -translate-y-1/2',
+    'left' => 'end-full me-2 top-1/2 -translate-y-1/2',
+    'right' => 'start-full ms-2 top-1/2 -translate-y-1/2',
 ];
 $positionClass = $positions[$position] ?? $positions['top'];
 
 $arrowPositions = [
     'top' => 'top-full -mt-1.5',
     'bottom' => 'bottom-full -mb-1.5',
-    'left' => 'left-full -ml-1 top-1/2 -translate-y-1/2',
-    'right' => 'right-full -mr-1 top-1/2 -translate-y-1/2',
+    'left' => 'start-full -ms-1 top-1/2 -translate-y-1/2',
+    'right' => 'end-full -me-1 top-1/2 -translate-y-1/2',
 ];
 $arrowPositionClass = $arrowPositions[$position] ?? $arrowPositions['top'];
 
 $arrowAlignClass = [
-    'left' => 'left-4',
+    'left' => 'start-4',
     'center' => 'left-1/2 -translate-x-1/2',
-    'right' => 'right-4',
+    'right' => 'end-4',
 ][$arrowAlign] ?? 'left-1/2 -translate-x-1/2';
 
 // Only apply horizontal alignment for top/bottom positions
@@ -74,7 +74,7 @@ $tooltipBg = 'bg-gray-900 text-white dark:bg-gray-700 dark:text-gray-100';
         @endif
 
         @if($description)
-            <p class="text-xs opacity-90 mt-1 text-left leading-relaxed">{{ $description }}</p>
+            <p class="text-xs opacity-90 mt-1 text-start leading-relaxed">{{ $description }}</p>
         @endif
 
         <!-- Arrow -->

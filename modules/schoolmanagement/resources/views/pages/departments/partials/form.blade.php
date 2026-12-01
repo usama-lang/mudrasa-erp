@@ -15,7 +15,7 @@
             name="name"
             :label="bi('Department Name')"
             :value="old('name', $department?->name)"
-            :placeholder="__('e.g. Computer Science')"
+            :placeholder="bi('e.g. Computer Science')"
             required
         />
     </div>
@@ -25,7 +25,7 @@
             name="description"
             :label="bi('Description')"
             :value="old('description', $department?->description)"
-            :placeholder="__('Brief description of this department')"
+            :placeholder="bi('Brief description of this department')"
             :rows="3"
         />
     </div>

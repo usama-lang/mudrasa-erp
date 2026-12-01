@@ -20,7 +20,7 @@
                 <div class="flex gap-2">
                     @if (auth()->user()->can('user.login_as') && $user->id !== auth()->id())
                         <a href="{{ route('admin.users.login-as', $user->id) }}" class="btn-default">
-                            <iconify-icon icon="lucide:log-in" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:log-in" class="me-2"></iconify-icon>
                             {{ __('Login as') }}
                         </a>
                     @endif
@@ -65,7 +65,7 @@
                             <div class="flex flex-wrap gap-2">
                                 @foreach($user->roles as $role)
                                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-light">
-                                        <iconify-icon icon="lucide:shield" class="mr-1.5 text-sm"></iconify-icon>
+                                        <iconify-icon icon="lucide:shield" class="me-1.5 text-sm"></iconify-icon>
                                         {{ $role->name }}
                                     </span>
                                 @endforeach
@@ -115,12 +115,12 @@
                             <div class="mt-1">
                                 @if($user->email_verified_at)
                                     <span class="badge badge-success">
-                                        <iconify-icon icon="lucide:check-circle" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:check-circle" class="me-1"></iconify-icon>
                                         {{ __('Verified') }}
                                     </span>
                                 @else
                                     <span class="badge badge-warning">
-                                        <iconify-icon icon="lucide:alert-circle" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:alert-circle" class="me-1"></iconify-icon>
                                         {{ __('Not Verified') }}
                                     </span>
                                 @endif
@@ -224,7 +224,7 @@
                             type="button"
                             class="btn-danger"
                         >
-                            <iconify-icon icon="lucide:trash-2" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:trash-2" class="me-2"></iconify-icon>
                             {{ __('Delete User') }}
                         </button>
 

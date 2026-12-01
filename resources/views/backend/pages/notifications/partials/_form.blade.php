@@ -109,7 +109,7 @@
                         <a :href="`{{ route('admin.email-templates.index') }}/${selectedTemplateId}/edit`"
                            class="btn-primary text-sm"
                            target="_blank">
-                            <iconify-icon icon="feather:edit-2" class="mr-1.5"></iconify-icon>
+                            <iconify-icon icon="feather:edit-2" class="me-1.5"></iconify-icon>
                             {{ __('Edit Template') }}
                         </a>
                     </template>
@@ -189,7 +189,7 @@
                     </x-slot>
                     <x-slot name="headerRight">
                         <button type="button" @click="openEmailSenderSettings = !openEmailSenderSettings" class="btn-default">
-                            <iconify-icon :icon="openEmailSenderSettings ? 'lucide:chevron-up' : 'lucide:chevron-down'" class="w-4 h-4 mr-1 inline-block"></iconify-icon>
+                            <iconify-icon :icon="openEmailSenderSettings ? 'lucide:chevron-up' : 'lucide:chevron-down'" class="w-4 h-4 me-1 inline-block"></iconify-icon>
                             <span x-text="openEmailSenderSettings ? '{{ __('Hide Settings') }}' : '{{ __('Show Settings') }}'"></span>
                         </button>
                     </x-slot>

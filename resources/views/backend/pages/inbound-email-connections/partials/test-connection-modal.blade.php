@@ -104,7 +104,7 @@
                 {{ __('Close') }}
             </button>
             <button type="button" @click="testConnection()" class="btn btn-primary" :disabled="isLoading">
-                <iconify-icon icon="lucide:plug-zap" class="mr-2"></iconify-icon>
+                <iconify-icon icon="lucide:plug-zap" class="me-2"></iconify-icon>
                 {{ __('Test Connection') }}
             </button>
         </div>

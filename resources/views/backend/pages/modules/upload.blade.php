@@ -4,13 +4,13 @@
             <x-slot name="title_after">
                 <x-popover position="bottom" width="w-75">
                     <x-slot name="trigger">
-                        <iconify-icon icon="lucide:info" class="text-lg ml-3" title="{{ __('Module Requirements') }}"></iconify-icon>
+                        <iconify-icon icon="lucide:info" class="text-lg ms-3" title="{{ __('Module Requirements') }}"></iconify-icon>
                     </x-slot>
 
                     <div class="w-75 p-4 font-normal">
                         <h3 class="font-medium text-gray-700 dark:text-white mb-2">{{ __('Module Requirements') }}</h3>
                         <p class="mb-2">{{ __('You can upload custom modules to extend functionality.') }}</p>
-                        <ul class="list-disc pl-5 space-y-1 text-sm">
+                        <ul class="list-disc ps-5 space-y-1 text-sm">
                             <li>{{ __('Modules must be in .zip format') }}</li>
                             <li>{{ __('Each module should have a valid module.json file') }}</li>
                             <li>{{ __('Module name must be unique') }}</li>
@@ -487,13 +487,13 @@
                             <button x-show="completedCount > 0 && files.some(f => f.status === 'success' && !f.activated)"
                                     @click="activateAll()"
                                     class="btn-secondary text-sm">
-                                <iconify-icon icon="lucide:power" class="mr-1"></iconify-icon>
+                                <iconify-icon icon="lucide:power" class="me-1"></iconify-icon>
                                 {{ __('Activate All') }}
                             </button>
                             <button x-show="hasFilesToUpload && !isUploading"
                                     @click="startUpload()"
                                     class="btn-primary text-sm">
-                                <iconify-icon icon="lucide:upload" class="mr-1"></iconify-icon>
+                                <iconify-icon icon="lucide:upload" class="me-1"></iconify-icon>
                                 {{ __('Install') }} (<span x-text="pendingFiles.length"></span>)
                             </button>
                         </div>
@@ -643,12 +643,12 @@
                                 <button x-show="files.some(f => f.status === 'success' && !f.activated && f.moduleName)"
                                         @click="activateAll()"
                                         class="btn-secondary text-sm">
-                                    <iconify-icon icon="lucide:power" class="mr-1"></iconify-icon>
+                                    <iconify-icon icon="lucide:power" class="me-1"></iconify-icon>
                                     {{ __('Activate All') }}
                                 </button>
                                 <a href="{{ route('admin.modules.index') }}" class="btn-primary text-sm">
                                     {{ __('View All Modules') }}
-                                    <iconify-icon icon="lucide:arrow-right" class="ml-1"></iconify-icon>
+                                    <iconify-icon icon="lucide:arrow-right" class="ms-1"></iconify-icon>
                                 </a>
                             </div>
                         </div>

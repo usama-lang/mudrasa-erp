@@ -22,16 +22,16 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table id="mf-receipts-dt" class="w-full text-sm text-left">
+            <table id="mf-receipts-dt" class="w-full text-sm text-start">
                 <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
                     <tr>
-                        <th class="px-4 py-3" data-sort="receipt_number">{{ mf_bi('Receipt No.') }}</th>
-                        <th class="px-4 py-3" data-sort="receipt_date">{{ mf_bi('Date') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Fund') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Department') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Donor Name') }}</th>
-                        <th class="px-4 py-3 text-right" data-sort="amount">{{ mf_bi('Amount') }}</th>
-                        <th class="px-4 py-3">{{ mf_bi('Actions') }}</th>
+                        <th class="px-3 py-1.5" data-sort="receipt_number">{{ mf_bi('Receipt No.') }}</th>
+                        <th class="px-3 py-1.5" data-sort="receipt_date">{{ mf_bi('Date') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Fund') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Department') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Donor Name') }}</th>
+                        <th class="px-3 py-1.5 text-end" data-sort="amount">{{ mf_bi('Amount') }}</th>
+                        <th class="px-3 py-1.5">{{ mf_bi('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody id="mf-receipts-dt-body">
@@ -73,13 +73,13 @@
             html += '</div>';
 
             return `<tr class="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 ${item.is_cancelled ? 'opacity-60' : ''}">
-                <td class="px-4 py-3 font-mono text-gray-900 dark:text-white">${item.receipt_number}${cancelled}</td>
-                <td class="px-4 py-3 text-gray-500">${item.receipt_date ?? '-'}</td>
-                <td class="px-4 py-3 text-gray-700 dark:text-gray-300">${item.fund_name}</td>
-                <td class="px-4 py-3 text-gray-500">${item.department_name}</td>
-                <td class="px-4 py-3 text-gray-700 dark:text-gray-300">${item.payer}</td>
-                <td class="px-4 py-3 text-right font-medium text-gray-900 dark:text-white">${item.amount}</td>
-                <td class="px-4 py-3">${html}</td>
+                <td class="px-3 py-1.5 font-mono text-gray-900 dark:text-white">${item.receipt_number}${cancelled}</td>
+                <td class="px-3 py-1.5 text-gray-500">${item.receipt_date ?? '-'}</td>
+                <td class="px-3 py-1.5 text-gray-700 dark:text-gray-300">${item.fund_name}</td>
+                <td class="px-3 py-1.5 text-gray-500">${item.department_name}</td>
+                <td class="px-3 py-1.5 text-gray-700 dark:text-gray-300">${item.payer}</td>
+                <td class="px-3 py-1.5 text-end font-medium text-gray-900 dark:text-white">${item.amount}</td>
+                <td class="px-3 py-1.5">${html}</td>
             </tr>`;
         },
     });

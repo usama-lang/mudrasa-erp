@@ -52,7 +52,7 @@
                 placeholder="{{ mf_bi('Search by name or class...') }}"
                 value="{{ old('student_id') ? optional($receipt?->student)->name : optional($receipt?->student)->name }}">
             <input type="hidden" name="student_id" id="mf-student-id" value="{{ old('student_id', $receipt?->student_id) }}">
-            <div id="mf-student-results" class="absolute z-20 left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg max-h-64 overflow-y-auto hidden"></div>
+            <div id="mf-student-results" class="absolute z-20 start-0 end-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg max-h-64 overflow-y-auto hidden"></div>
         </div>
     </div>
 
@@ -172,7 +172,7 @@
                     students.forEach(function (s) {
                         const row = document.createElement('button');
                         row.type = 'button';
-                        row.className = 'w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700';
+                        row.className = 'w-full text-start px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700';
                         row.innerHTML = '<div class="font-medium text-gray-900 dark:text-white">' + s.name + '</div>' +
                                         '<div class="text-xs text-gray-500">' + s.class + ' · ' + s.department_name + '</div>';
                         row.addEventListener('click', function () {

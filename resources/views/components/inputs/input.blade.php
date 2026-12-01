@@ -31,9 +31,9 @@
         if ($hasAddonLeft && $hasAddonRight) {
             $inputClasses[] = 'rounded-none';
         } elseif ($hasAddonLeft) {
-            $inputClasses[] = 'rounded-l-none rounded-r';
+            $inputClasses[] = 'rounded-s-none rounded-e';
         } elseif ($hasAddonRight) {
-            $inputClasses[] = 'rounded-r-none rounded-l';
+            $inputClasses[] = 'rounded-e-none rounded-s';
         }
     } else {
         $inputClasses[] = 'form-control';
@@ -55,9 +55,9 @@
         <div class="flex rounded ring-1 ring-gray-200 dark:ring-gray-700 focus-within:ring-2 focus-within:ring-primary overflow-hidden">
             {{-- Left Addon --}}
             @if($hasAddonLeft)
-                <span class="inline-flex items-center justify-center px-3 h-10 bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-sm font-medium border-r border-gray-200 dark:border-gray-700">
+                <span class="inline-flex items-center justify-center px-3 h-10 bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-sm font-medium border-e border-gray-200 dark:border-gray-700">
                     @if($addonLeftIcon)
-                        <iconify-icon icon="{{ $addonLeftIcon }}" class="{{ $addonLeft ? 'mr-1.5' : '' }}"></iconify-icon>
+                        <iconify-icon icon="{{ $addonLeftIcon }}" class="{{ $addonLeft ? 'me-1.5' : '' }}"></iconify-icon>
                     @endif
                     {{ $addonLeft }}
                 </span>
@@ -81,9 +81,9 @@
 
             {{-- Right Addon --}}
             @if($hasAddonRight)
-                <span class="inline-flex items-center justify-center px-3 h-10 bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-sm font-medium border-l border-gray-200 dark:border-gray-700">
+                <span class="inline-flex items-center justify-center px-3 h-10 bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-sm font-medium border-s border-gray-200 dark:border-gray-700">
                     @if($addonRightIcon)
-                        <iconify-icon icon="{{ $addonRightIcon }}" class="{{ $addonRight ? 'mr-1.5' : '' }}"></iconify-icon>
+                        <iconify-icon icon="{{ $addonRightIcon }}" class="{{ $addonRight ? 'me-1.5' : '' }}"></iconify-icon>
                     @endif
                     {{ $addonRight }}
                 </span>

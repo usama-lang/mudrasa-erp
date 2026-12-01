@@ -257,4 +257,19 @@ class LanguageService
         // Return the full name if available, otherwise return capitalized locale
         return $this->languageNames[$normalizedLocale] ?? ucfirst($locale);
     }
+
+    /**
+     * Locales written right-to-left.
+     */
+    public const RTL_LOCALES = ['ar', 'fa', 'he', 'ps', 'sd', 'ug', 'ur', 'yi'];
+
+    /**
+     * Whether the given (or current) locale is written right-to-left.
+     */
+    public static function isRtl(?string $locale = null): bool
+    {
+        $locale = strtolower(substr($locale ?? app()->getLocale(), 0, 2));
+
+        return in_array($locale, self::RTL_LOCALES, true);
+    }
 }

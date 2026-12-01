@@ -8,7 +8,7 @@
                     <p class="text-gray-500 dark:text-gray-400 mb-6">{{ __('Create your first navigation menu to get started.') }}</p>
                     @can('create', \App\Models\Menu::class)
                         <a href="{{ route('admin.menus.create') }}" class="btn btn-primary">
-                            <iconify-icon icon="lucide:plus" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:plus" class="me-2"></iconify-icon>
                             {{ __('Create Menu') }}
                         </a>
                     @endcan
@@ -70,7 +70,7 @@
                             <div class="flex items-center justify-end gap-2 w-full">
                                 @can('update', $menu)
                                     <a href="{{ route('admin.menus.builder', $menu->id) }}" class="btn btn-sm btn-primary">
-                                        <iconify-icon icon="lucide:settings-2" class="mr-1"></iconify-icon>
+                                        <iconify-icon icon="lucide:settings-2" class="me-1"></iconify-icon>
                                         {{ __('Manage') }}
                                     </a>
                                 @endcan

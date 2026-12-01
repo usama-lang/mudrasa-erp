@@ -18,7 +18,7 @@
                 wire:click="showAddItemForm"
                 class="btn btn-sm btn-primary"
             >
-                <iconify-icon icon="lucide:plus" class="mr-1"></iconify-icon>
+                <iconify-icon icon="lucide:plus" class="me-1"></iconify-icon>
                 {{ __('Add Item') }}
             </button>
         </x-slot>
@@ -124,7 +124,7 @@
                             {{ __('Cancel') }}
                         </button>
                         <button type="submit" class="btn btn-sm btn-primary">
-                            <iconify-icon icon="lucide:save" class="mr-1"></iconify-icon>
+                            <iconify-icon icon="lucide:save" class="me-1"></iconify-icon>
                             {{ $showEditForm ? __('Update') : __('Add') }}
                         </button>
                     </div>

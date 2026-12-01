@@ -79,7 +79,7 @@
                 >
                     <template x-if="!loading">
                         <span>
-                            <iconify-icon icon="lucide:send" class="mr-2"></iconify-icon>
+                            <iconify-icon icon="lucide:send" class="me-2"></iconify-icon>
                             {{ __('Send Test Email') }}
                         </span>
                     </template>

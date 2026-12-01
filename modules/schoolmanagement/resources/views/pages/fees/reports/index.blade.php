@@ -76,7 +76,7 @@
 
     <x-card>
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+            <table class="w-full text-sm text-start">
                 <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs uppercase">
                     <tr>
                         <th class="px-3 py-3">{{ bi('Receipt No.') }}</th>

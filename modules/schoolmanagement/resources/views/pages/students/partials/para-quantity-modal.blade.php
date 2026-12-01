@@ -68,11 +68,11 @@
 
         <x-slot name="footer">
             <button type="button" class="btn btn-default" @click="open = false" :disabled="isLoading">
-                {{ __('Cancel') }}
+                {{ bi('Cancel') }}
             </button>
             <button type="button" class="btn btn-primary" @click="save()" :disabled="isLoading">
-                <span x-show="!isLoading">{{ __('Save') }}</span>
-                <span x-show="isLoading">{{ __('Saving...') }}</span>
+                <span x-show="!isLoading">{{ bi('Save') }}</span>
+                <span x-show="isLoading">{{ bi('Saving...') }}</span>
             </button>
         </x-slot>
     </x-modal>

@@ -9,7 +9,7 @@
             name="name"
             :label="bi('Campus Name')"
             :value="old('name', $campus?->name)"
-            :placeholder="__('e.g. Main Campus')"
+            :placeholder="bi('e.g. Main Campus')"
             required
         />
     </div>
@@ -19,7 +19,7 @@
             name="code"
             :label="bi('Campus Code')"
             :value="old('code', $campus?->code)"
-            :placeholder="__('e.g. MAIN')"
+            :placeholder="bi('e.g. MAIN')"
             required
         />
     </div>
@@ -30,7 +30,7 @@
             name="email"
             :label="bi('Email')"
             :value="old('email', $campus?->email)"
-            :placeholder="__('campus@school.edu')"
+            :placeholder="bi('campus@school.edu')"
         />
     </div>
 
@@ -39,7 +39,7 @@
             name="phone"
             :label="bi('Phone')"
             :value="old('phone', $campus?->phone)"
-            :placeholder="__('e.g. +1-555-0100')"
+            :placeholder="bi('e.g. +1-555-0100')"
         />
     </div>
 
@@ -48,7 +48,7 @@
             name="address"
             :label="bi('Address')"
             :value="old('address', $campus?->address)"
-            :placeholder="__('Full address of the campus')"
+            :placeholder="bi('Full address of the campus')"
             :rows="3"
         />
     </div>

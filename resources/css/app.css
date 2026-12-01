@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap")
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap")
 layer(base);
 
 @import "tailwindcss";
@@ -15,6 +15,9 @@ layer(base);
 /* Import component styles */
 @import "./components.css";
 
+/* Madrasa theme: Urdu Nastaliq, RTL fixes, compact spacing */
+@import "./madrasa-theme.css";
+
 /* Import block editor styles */
 @import "./block-editor.css";
 
@@ -23,6 +26,7 @@ layer(base);
 
 @plugin 'tailwindcss-animate';
 @source '../views';
+@source '../../modules/*/resources/views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 /* Smooth fade-in animation for the main content */

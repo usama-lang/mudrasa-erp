@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 if (! function_exists('bi')) {
     /**
-     * Return a bilingual label showing both English and Urdu.
-     * Example: bi('Students') → "Students / طلباء"
+     * Return the Urdu label when the app locale is Urdu, otherwise English.
+     * Example: bi('Students') → "طلباء" (ur) or "Students" (en)
      */
     function bi(string $english): string
     {
@@ -18,6 +18,11 @@ if (! function_exists('bi')) {
 
         $urdu = $map[$english] ?? null;
 
-        return $urdu ? "{$english} / {$urdu}" : $english;
+        // Urdu-only when the app runs in Urdu; English everywhere else.
+        if (str_starts_with(app()->getLocale(), 'ur')) {
+            return $urdu ?: $english;
+        }
+
+        return $english;
     }
 }

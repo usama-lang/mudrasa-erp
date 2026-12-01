@@ -91,13 +91,13 @@
                             @keydown.enter.ctrl.prevent="executeCommand"
                             :disabled="processing || !isConfigured"
                             rows="3"
-                            class="form-control-textarea pr-24"
+                            class="form-control-textarea pe-24"
                             :class="{ 'border-red-400 dark:border-red-500 ring-2 ring-red-200 dark:ring-red-800': isRecording }"
                             :placeholder="isConfigured ? '{{ __('Describe what you want to create or do...') }}' : '{{ __('AI is not configured') }}'"
                         ></textarea>
 
                         {{-- Action buttons --}}
-                        <div class="absolute right-3 bottom-3 flex items-center gap-2">
+                        <div class="absolute end-3 bottom-3 flex items-center gap-2">
                             {{-- Voice button with inline listening indicator --}}
                             <template x-if="voiceSupported">
                                 <div class="flex items-center gap-2">
@@ -147,7 +147,7 @@
                         <div class="mt-2 flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
                             <iconify-icon icon="lucide:alert-circle" width="14" height="14"></iconify-icon>
                             <span x-text="voiceError"></span>
-                            <button type="button" @click="voiceError = null" class="ml-auto text-red-500 hover:text-red-700">
+                            <button type="button" @click="voiceError = null" class="ms-auto text-red-500 hover:text-red-700">
                                 <iconify-icon icon="lucide:x" width="12" height="12"></iconify-icon>
                             </button>
                         </div>
@@ -189,7 +189,7 @@
                                 <div class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-800 flex items-center justify-center">
                                     <iconify-icon icon="lucide:loader-2" width="18" height="18" class="text-purple-600 dark:text-purple-300 animate-spin"></iconify-icon>
                                 </div>
-                                <div class="absolute -bottom-1 -right-1 -mt-2.5 w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-gray-800 animate-pulse"></div>
+                                <div class="absolute -bottom-1 -end-1 -mt-2.5 w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-gray-800 animate-pulse"></div>
                             </div>
                             <div class="flex-1">
                                 <p class="text-sm font-medium text-purple-900 dark:text-purple-100" x-text="currentStep || '{{ __('Processing...') }}'"></p>
@@ -219,12 +219,12 @@
                                 {{ __('I can help you with:') }}
                             </p>
                             <div class="relative max-w-[200px] w-full">
-                                <iconify-icon icon="lucide:search" width="14" height="14" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" aria-hidden="true"></iconify-icon>
+                                <iconify-icon icon="lucide:search" width="14" height="14" class="absolute start-2.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" aria-hidden="true"></iconify-icon>
                                 <input
                                     type="text"
                                     x-model="actionSearch"
                                     placeholder="{{ __('Search...') }}"
-                                    class="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-gray-200 bg-gray-50 text-gray-700 placeholder-gray-400 focus:border-purple-300 focus:ring-1 focus:ring-purple-300 focus:bg-white dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:placeholder-gray-500 dark:focus:border-purple-500 dark:focus:ring-purple-500 dark:focus:bg-gray-600 transition-colors"
+                                    class="w-full ps-8 pe-3 py-1.5 text-xs rounded-md border border-gray-200 bg-gray-50 text-gray-700 placeholder-gray-400 focus:border-purple-300 focus:ring-1 focus:ring-purple-300 focus:bg-white dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:placeholder-gray-500 dark:focus:border-purple-500 dark:focus:ring-purple-500 dark:focus:bg-gray-600 transition-colors"
                                 >
                             </div>
                         </div>
@@ -235,7 +235,7 @@
                                 <button
                                     type="button"
                                     @click="selectAction(action)"
-                                    class="group flex items-start gap-3 p-4 text-left rounded-lg border border-gray-200 bg-white hover:border-purple-300 hover:bg-purple-50/50 transition-all dark:border-gray-600 dark:bg-gray-700/50 dark:hover:border-purple-500 dark:hover:bg-purple-900/20"
+                                    class="group flex items-start gap-3 p-4 text-start rounded-lg border border-gray-200 bg-white hover:border-purple-300 hover:bg-purple-50/50 transition-all dark:border-gray-600 dark:bg-gray-700/50 dark:hover:border-purple-500 dark:hover:bg-purple-900/20"
                                 >
                                     <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center transition-colors"
                                          :class="getActionIconClass(action.name)">

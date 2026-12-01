@@ -96,16 +96,36 @@ class AdminMenuService
         return $menuItem->setAttributes($data);
     }
 
+    /**
+     * The menu, built once per request and shared by the sidebar, the header
+     * menu and the home tiles. getMenu() itself appends to $this->groups, so it
+     * must not be called twice on the same instance.
+     */
+    public function getMenuOnce(): array
+    {
+        $request = request();
+        $key = 'admin_menu_groups:' . (auth()->id() ?? 'guest');
+
+        if (! $request->attributes->has($key)) {
+            $request->attributes->set($key, $this->getMenu());
+        }
+
+        return $request->attributes->get($key);
+    }
+
     public function getMenu()
     {
+        // Every signed-in user gets a home screen: Superadmin sees the full
+        // dashboard there, everyone else sees the tile home.
+        $isSuperadmin = (bool) auth()->user()?->isSuperadmin();
         $this->addMenuItem([
-            'label' => __('Dashboard'),
-            'icon' => 'lucide:layout-dashboard',
+            'label' => $isSuperadmin ? __('Dashboard') : __('Home'),
+            'icon' => $isSuperadmin ? 'lucide:layout-dashboard' : 'lucide:house',
             'route' => route('admin.dashboard'),
-            'active' => Route::is('admin.dashboard'),
+            'active' => Route::is('admin.dashboard') || Route::is('admin.home'),
             'id' => 'dashboard',
             'priority' => 1,
-            'permissions' => 'dashboard.view',
+            'permissions' => [],
         ]);
 
         $this->registerPostTypesInMenu(null);
@@ -376,7 +396,7 @@ class AdminMenuService
         foreach ($this->groups as $group => $items) {
             // Filter items by permission.
             $filteredItems = array_filter($items, function (AdminMenuItem $item) {
-                return $item->userHasPermission();
+                return $item->userHasPermission() && ! $this->isHiddenForCurrentUser($item);
             });
 
             // Apply filters that might add/modify menu items.
@@ -389,6 +409,94 @@ class AdminMenuService
         }
 
         return $result;
+    }
+
+    /**
+     * Build home-screen tile sections from the (permission-filtered) sidebar menu.
+     *
+     * A menu item with children becomes its own section; stand-alone items are
+     * collected into a section named after their menu group.
+     *
+     * @return array<int, array{title: string, icon: ?string, tiles: array<int, array{label: string, icon: string, url: string}>}>
+     */
+    public function getHomeTiles(): array
+    {
+        $skipIds = ['dashboard', 'logout'];
+        $sections = [];
+
+        foreach ($this->getMenuOnce() as $groupName => $items) {
+            $loose = [];
+
+            foreach ($items as $item) {
+                if (in_array($item->id, $skipIds, true) || $item->htmlData) {
+                    continue;
+                }
+
+                if (! empty($item->children)) {
+                    $tiles = [];
+                    foreach ($item->children as $child) {
+                        if ($tile = $this->toTile($child, $item->icon)) {
+                            $tiles[] = $tile;
+                        }
+                    }
+                    if ($tiles) {
+                        $sections[] = ['title' => $item->label, 'icon' => $item->icon, 'tiles' => $tiles];
+                    }
+
+                    continue;
+                }
+
+                if ($tile = $this->toTile($item, $item->icon)) {
+                    $loose[] = $tile;
+                }
+            }
+
+            if ($loose) {
+                $sections[] = ['title' => (string) $groupName, 'icon' => null, 'tiles' => $loose];
+            }
+        }
+
+        return $sections;
+    }
+
+    /**
+     * @return array{label: string, icon: string, url: string}|null
+     */
+    protected function toTile(AdminMenuItem $item, ?string $fallbackIcon): ?array
+    {
+        if (! $item->route || $item->route === '#' || $item->htmlData || ! $item->userHasPermission()) {
+            return null;
+        }
+
+        return [
+            'label' => $item->label,
+            'icon' => $item->icon ?: ($fallbackIcon ?: 'lucide:circle'),
+            'url' => $item->route,
+        ];
+    }
+
+    /**
+     * Whether a menu item is reserved for Superadmin (see config/admin-menu.php).
+     */
+    protected function isHiddenForCurrentUser(AdminMenuItem $item): bool
+    {
+        $user = auth()->user();
+
+        if (! $user || (method_exists($user, 'isSuperadmin') && $user->isSuperadmin())) {
+            return false;
+        }
+
+        if ($item->id === null) {
+            return false;
+        }
+
+        foreach ((array) config('admin-menu.superadmin_only', []) as $pattern) {
+            if ($item->id === $pattern || fnmatch($pattern, $item->id)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function shouldExpandSubmenu(AdminMenuItem $menuItem): bool

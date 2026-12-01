@@ -50,11 +50,11 @@
 			@endif
 		@else
 			@if($icon && $iconPosition === 'left')
-				<iconify-icon class="mr-2" icon="{{ $icon }}"></iconify-icon>
+				<iconify-icon class="me-2" icon="{{ $icon }}"></iconify-icon>
 			@endif
 			{{ $slot }}
 			@if($icon && $iconPosition === 'right')
-				<iconify-icon class="ml-2" icon="{{ $icon }}"></iconify-icon>
+				<iconify-icon class="ms-2" icon="{{ $icon }}"></iconify-icon>
 			@endif
 		@endif
 	</a>

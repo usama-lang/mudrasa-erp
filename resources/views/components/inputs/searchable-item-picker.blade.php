@@ -42,7 +42,7 @@
     @endif
 
     <div class="relative">
-        <iconify-icon icon="lucide:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></iconify-icon>
+        <iconify-icon icon="lucide:search" class="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"></iconify-icon>
         <input
             type="text"
             x-model="search"
@@ -70,7 +70,7 @@
             <button
                 type="button"
                 @click="selectItem(item)"
-                class="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 text-left border-b border-gray-100 dark:border-gray-700 last:border-0 transition-colors"
+                class="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 text-start border-b border-gray-100 dark:border-gray-700 last:border-0 transition-colors"
             >
                 <!-- Item Image (optional) -->
                 <template x-if="itemImage">
