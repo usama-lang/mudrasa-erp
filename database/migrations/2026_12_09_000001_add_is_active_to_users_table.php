@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Lets an administrator switch a user account off without deleting it.
+ * Existing users stay active.
+ */
+return new class () extends Migration {
+    public function up(): void
+    {
+        if (Schema::hasColumn('users', 'is_active')) {
+            return;
+        }
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->boolean('is_active')->default(true)->after('password');
+        });
+    }
+
+    public function down(): void
+    {
+        if (Schema::hasColumn('users', 'is_active')) {
+            Schema::table('users', fn (Blueprint $table) => $table->dropColumn('is_active'));
+        }
+    }
+};

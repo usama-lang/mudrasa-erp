@@ -499,5 +499,8 @@
     "Address": "پتہ",
     "Notifications": "اطلاعات",
     "Login": "لاگ ان",
-    "Welcome": "خوش آمدید"
+    "Welcome": "خوش آمدید",
+    "Active (can sign in)": "فعال (لاگ ان کر سکتا ہے)",
+    "You cannot deactivate your own account.": "آپ اپنا اکاؤنٹ غیر فعال نہیں کر سکتے۔",
+    "Your account is inactive. Please contact the administrator.": "آپ کا اکاؤنٹ غیر فعال ہے۔ براہ کرم منتظم سے رابطہ کریں۔"
 }

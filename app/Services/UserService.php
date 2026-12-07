@@ -124,6 +124,10 @@ class UserService
             $userData['password'] = Hash::make($data['password']);
         }
 
+        if (array_key_exists('is_active', $data) && $data['is_active'] !== null) {
+            $userData['is_active'] = (bool) $data['is_active'];
+        }
+
         return $userData;
     }
 

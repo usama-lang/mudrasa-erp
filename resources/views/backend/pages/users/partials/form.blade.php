@@ -188,6 +188,18 @@
                     />
                 {!! Hook::applyFilters(UserFilterHook::USER_FORM_AFTER_ROLES, '', $user) !!}
                 </div>
+
+                @if(! $user || $user->id !== auth()->id())
+                <div class="col-span-2 md:col-span-1">
+                    <span class="form-label">{{ __('Account Status') }}</span>
+                    <input type="hidden" name="is_active" value="0">
+                    <label class="mt-1 inline-flex cursor-pointer items-center gap-2">
+                        <input type="checkbox" name="is_active" value="1" class="form-checkbox"
+                               @checked(old('is_active', $user?->is_active ?? true))>
+                        <span class="text-sm text-gray-700 dark:text-gray-300">{{ __('Active (can sign in)') }}</span>
+                    </label>
+                </div>
+                @endif
                 @endif
 
                 @if($showDisplayName)

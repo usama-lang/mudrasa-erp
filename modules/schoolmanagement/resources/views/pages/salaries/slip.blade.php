@@ -1,7 +1,7 @@
 @extends('schoolmanagement::layouts.print')
 
 @section('title', bi('Salary Slip'))
-@section('campus', $payment->campus?->name)
+@section('campus', $payment->campus?->name ?? '')
 
 @section('content')
     @php $money = fn ($v) => number_format((float) $v, 2); @endphp

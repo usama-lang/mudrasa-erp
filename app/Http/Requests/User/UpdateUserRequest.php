@@ -51,6 +51,13 @@ class UpdateUserRequest extends FormRequest
             /** @example [1, 2, 3] */
             'roles' => 'nullable|array',
             'roles.*' => 'nullable|exists:roles,name',
+
+            /** @example true */
+            'is_active' => ['nullable', 'boolean', function (string $attribute, mixed $value, \Closure $fail) use ($userId) {
+                if (! filter_var($value, FILTER_VALIDATE_BOOLEAN) && (int) ($userId instanceof \App\Models\User ? $userId->id : $userId) === (int) auth()->id()) {
+                    $fail(__('You cannot deactivate your own account.'));
+                }
+            }],
         ], $userId);
     }
 }

@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\SchoolManagement\Http\Controllers\AccountController;
+use Modules\SchoolManagement\Http\Controllers\AccountReportController;
 use Modules\SchoolManagement\Http\Controllers\AttendanceController;
 use Modules\SchoolManagement\Http\Controllers\CampusController;
 use Modules\SchoolManagement\Http\Controllers\DashboardController;
@@ -16,6 +18,7 @@ use Modules\SchoolManagement\Http\Controllers\SectionController;
 use Modules\SchoolManagement\Http\Controllers\StudentController;
 use Modules\SchoolManagement\Http\Controllers\SubjectController;
 use Modules\SchoolManagement\Http\Controllers\TeacherController;
+use Modules\SchoolManagement\Http\Controllers\VoucherController;
 
 Route::middleware(['auth', 'verified'])
     ->prefix('admin/school')
@@ -87,6 +90,27 @@ Route::middleware(['auth', 'verified'])
         Route::post('exams/{exam}/marks', [ExamController::class, 'saveMarks'])->name('exams.marks.save');
         Route::get('exams/{exam}/results', [ExamController::class, 'results'])->name('exams.results');
         Route::get('exams/{exam}/card', [ExamController::class, 'card'])->name('exams.card');
+
+        // Accounts (double-entry)
+        Route::prefix('accounts')->name('accounts.')->group(function () {
+            Route::get('/', [VoucherController::class, 'index'])->name('vouchers.index');
+            Route::get('vouchers/create', [VoucherController::class, 'create'])->name('vouchers.create');
+            Route::post('vouchers', [VoucherController::class, 'store'])->name('vouchers.store');
+            Route::get('vouchers/{voucher}', [VoucherController::class, 'show'])->name('vouchers.show');
+            Route::post('vouchers/{voucher}/cancel', [VoucherController::class, 'cancel'])->name('vouchers.cancel');
+
+            Route::get('chart', [AccountController::class, 'index'])->name('chart');
+            Route::post('chart', [AccountController::class, 'store'])->name('chart.store');
+            Route::put('chart/{account}', [AccountController::class, 'update'])->name('chart.update');
+            Route::post('funds', [AccountController::class, 'storeFund'])->name('funds.store');
+            Route::put('funds/{fund}', [AccountController::class, 'updateFund'])->name('funds.update');
+
+            Route::get('reports/ledger', [AccountReportController::class, 'ledger'])->name('reports.ledger');
+            Route::get('reports/trial-balance', [AccountReportController::class, 'trialBalance'])->name('reports.trial-balance');
+            Route::get('reports/income-expenditure', [AccountReportController::class, 'incomeExpenditure'])->name('reports.income-expenditure');
+            Route::get('reports/balance-sheet', [AccountReportController::class, 'balanceSheet'])->name('reports.balance-sheet');
+            Route::get('reports/funds', [AccountReportController::class, 'funds'])->name('reports.funds');
+        });
 
         // Salaries
         Route::get('salaries', [SalaryController::class, 'index'])->name('salaries.index');

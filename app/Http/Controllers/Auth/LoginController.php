@@ -13,6 +13,7 @@ use App\Support\Facades\Hook;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class LoginController extends Controller
@@ -163,6 +164,17 @@ class LoginController extends Controller
      */
     protected function authenticated(Request $request, $user)
     {
+        // A deactivated account may not sign in.
+        if ($user->getAttribute('is_active') === false) {
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                $this->username() => [__('Your account is inactive. Please contact the administrator.')],
+            ]);
+        }
+
         $this->demoAppService->maybeSetDemoLocaleToEnByDefault();
 
         Hook::doAction(AuthActionHook::AFTER_LOGIN_SUCCESS, $user, $request);

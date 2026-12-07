@@ -1,7 +1,7 @@
 @extends('schoolmanagement::layouts.print')
 
 @section('title', bi('Hifz Progress'))
-@section('campus', $student->campus?->name)
+@section('campus', $student->campus?->name ?? '')
 
 @section('content')
     <div class="doc-title">{{ bi('Hifz Progress') }}</div>

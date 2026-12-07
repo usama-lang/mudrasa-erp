@@ -10,7 +10,12 @@
             class="w-10 h-10 rounded-full me-3"
         />
         <div class="flex flex-col gap-2 flex-1 min-w-0">
-            <span>{{ $user->full_name }}</span>
+            <span>
+                {{ $user->full_name }}
+                @if($user->is_active === false)
+                    <span class="badge badge-danger ms-1">{{ __('Inactive') }}</span>
+                @endif
+            </span>
             <span
                 class="text-xs text-gray-500 dark:text-gray-300"
                 >{{ $user->username }}</span

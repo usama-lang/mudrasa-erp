@@ -57,10 +57,10 @@ class SchoolStaffController extends SchoolManagementController
             ->addBreadcrumbItem(bi('Staff'), route('school.staff.index'));
 
         return $this->renderViewWithBreadcrumbs('schoolmanagement::pages.staff.create', [
-            'campuses'           => Campus::query()->orderBy('name')->pluck('name', 'id')->toArray(),
-            'campusId'           => $campusId,
+            'campuses' => Campus::query()->orderBy('name')->pluck('name', 'id')->toArray(),
+            'campusId' => $campusId,
             'grantablePermissions' => $this->campusUserService->getGrantablePermissions(auth()->user()),
-            'roleTypes'          => $this->getRoleTypes(),
+            'roleTypes' => $this->getRoleTypes(),
         ]);
     }
 
@@ -69,13 +69,13 @@ class SchoolStaffController extends SchoolManagementController
         abort_unless(auth()->user()->can('school_manager.create'), 403);
 
         $data = $request->validate([
-            'campus_id'    => ['required', 'integer', 'exists:school_campuses,id'],
-            'first_name'   => ['required', 'string', 'max:255'],
-            'last_name'    => ['nullable', 'string', 'max:255'],
-            'email'        => ['required', 'email', 'unique:users,email'],
-            'password'     => ['required', 'string', 'min:8'],
-            'role_type'    => ['required', 'in:main_manager,assistant_manager,account_manager,assistant_account_manager,exam_manager,exam_assistant_manager,teacher'],
-            'permissions'  => ['nullable', 'array'],
+            'campus_id' => ['required', 'integer', 'exists:school_campuses,id'],
+            'first_name' => ['required', 'string', 'max:255'],
+            'last_name' => ['nullable', 'string', 'max:255'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8'],
+            'role_type' => ['required', 'in:main_manager,assistant_manager,account_manager,assistant_account_manager,exam_manager,exam_assistant_manager,accounts_exam,teacher'],
+            'permissions' => ['nullable', 'array'],
             'permissions.*' => ['string'],
         ]);
 
@@ -100,9 +100,9 @@ class SchoolStaffController extends SchoolManagementController
             ->addBreadcrumbItem(bi('Staff'), route('school.staff.index'));
 
         return $this->renderViewWithBreadcrumbs('schoolmanagement::pages.staff.edit', [
-            'staff'              => $staff->load(['campus', 'user']),
+            'staff' => $staff->load(['campus', 'user']),
             'grantablePermissions' => $this->campusUserService->getGrantablePermissions(auth()->user()),
-            'roleTypes'          => $this->getRoleTypes(),
+            'roleTypes' => $this->getRoleTypes(),
         ]);
     }
 
@@ -116,9 +116,9 @@ class SchoolStaffController extends SchoolManagementController
         }
 
         $data = $request->validate([
-            'role_type'     => ['required', 'in:main_manager,assistant_manager,account_manager,assistant_account_manager,exam_manager,exam_assistant_manager,teacher'],
-            'is_active'     => ['nullable', 'boolean'],
-            'permissions'   => ['nullable', 'array'],
+            'role_type' => ['required', 'in:main_manager,assistant_manager,account_manager,assistant_account_manager,exam_manager,exam_assistant_manager,accounts_exam,teacher'],
+            'is_active' => ['nullable', 'boolean'],
+            'permissions' => ['nullable', 'array'],
             'permissions.*' => ['string'],
         ]);
 
@@ -148,13 +148,14 @@ class SchoolStaffController extends SchoolManagementController
     private function getRoleTypes(): array
     {
         return [
-            'main_manager'              => bi('Main Manager'),
-            'assistant_manager'         => bi('Assistant Manager'),
-            'account_manager'           => bi('Account Manager'),
+            'main_manager' => bi('Main Manager'),
+            'assistant_manager' => bi('Assistant Manager'),
+            'account_manager' => bi('Account Manager'),
             'assistant_account_manager' => bi('Assistant Account Manager'),
-            'exam_manager'              => bi('Exam Manager'),
-            'exam_assistant_manager'    => bi('Exam Assistant Manager'),
-            'teacher'                   => bi('Teacher'),
+            'exam_manager' => bi('Exam Manager'),
+            'exam_assistant_manager' => bi('Exam Assistant Manager'),
+            'accounts_exam' => bi('Accounts & Exams'),
+            'teacher' => bi('Teacher'),
         ];
     }
 }

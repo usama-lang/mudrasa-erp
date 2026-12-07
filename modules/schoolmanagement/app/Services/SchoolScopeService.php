@@ -12,7 +12,7 @@ class SchoolScopeService
 {
     public static function getUserCampusId(User $user): ?int
     {
-        if ($user->hasRole(['superadmin', 'admin'])) {
+        if (self::isSuperAdmin($user)) {
             return null;
         }
 
@@ -27,7 +27,7 @@ class SchoolScopeService
 
     public static function getUserRoleType(User $user): ?string
     {
-        if ($user->hasRole(['superadmin', 'admin'])) {
+        if (self::isSuperAdmin($user)) {
             return null;
         }
 
@@ -40,9 +40,13 @@ class SchoolScopeService
         return Campus::where('manager_id', $user->id)->exists() ? 'main_manager' : null;
     }
 
+    /**
+     * Superadmin or Admin: sees every campus. Role names exist in mixed case
+     * ("Admin", "superadmin"), so compare case-insensitively.
+     */
     public static function isSuperAdmin(User $user): bool
     {
-        return $user->hasRole(['superadmin', 'admin']);
+        return $user->roles->contains(fn ($role) => in_array(strtolower((string) $role->name), ['superadmin', 'admin'], true));
     }
 
     public static function canManageStaff(User $user): bool

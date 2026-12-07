@@ -1,7 +1,7 @@
 @extends('schoolmanagement::layouts.print')
 
 @section('title', bi('Result Sheet') . ' — ' . $exam->name)
-@section('campus', $exam->campus?->name)
+@section('campus', $exam->campus?->name ?? '')
 @section('orientation', 'landscape')
 @section('sheet_class', 'landscape')
 

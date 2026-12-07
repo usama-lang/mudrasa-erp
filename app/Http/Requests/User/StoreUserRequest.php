@@ -47,6 +47,9 @@ class StoreUserRequest extends FormRequest
             /** @example [1, 2, 3] */
             'roles' => 'nullable|array',
             'roles.*' => 'nullable|exists:roles,name',
+
+            /** @example true */
+            'is_active' => 'nullable|boolean',
         ]);
     }
 }

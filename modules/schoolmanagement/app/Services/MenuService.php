@@ -53,6 +53,20 @@ class MenuService
                 ],
             ],
             [
+                'id' => 'school-accounts', 'label' => 'Accounts', 'icon' => 'lucide:landmark', 'priority' => 7,
+                'pattern' => 'school.accounts.*',
+                'children' => [
+                    ['New Voucher', 'lucide:file-plus-2', 'school.accounts.vouchers.create', 'school_accounts.entry', 1],
+                    ['Day Book', 'lucide:notebook-tabs', 'school.accounts.vouchers.index', 'school_accounts.view', 2],
+                    ['Ledger', 'lucide:book-text', 'school.accounts.reports.ledger', 'school_accounts.view', 3],
+                    ['Trial Balance', 'lucide:scale', 'school.accounts.reports.trial-balance', 'school_accounts.view', 4],
+                    ['Income & Expenditure', 'lucide:trending-up', 'school.accounts.reports.income-expenditure', 'school_accounts.view', 5],
+                    ['Balance Sheet', 'lucide:landmark', 'school.accounts.reports.balance-sheet', 'school_accounts.view', 6],
+                    ['Fund Statement', 'lucide:wallet-cards', 'school.accounts.reports.funds', 'school_accounts.view', 7],
+                    ['Chart of Accounts', 'lucide:list-tree', 'school.accounts.chart', 'school_accounts.manage', 8],
+                ],
+            ],
+            [
                 'id' => 'school-salaries', 'label' => 'Salaries', 'icon' => 'lucide:banknote', 'priority' => 6,
                 'pattern' => 'school.salaries.*',
                 'children' => [

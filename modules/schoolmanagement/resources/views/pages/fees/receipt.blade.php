@@ -1,7 +1,7 @@
 @extends('schoolmanagement::layouts.print')
 
 @section('title', bi('Fee Receipt') . ' ' . $receipt->receipt_no)
-@section('campus', $receipt->campus?->name)
+@section('campus', $receipt->campus?->name ?? '')
 
 @section('toolbar_extra')
     @can('school_fee.collect')

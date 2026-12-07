@@ -1,7 +1,7 @@
 @extends('schoolmanagement::layouts.print')
 
 @section('title', bi('Result Card') . ' — ' . $exam->name)
-@section('campus', $exam->campus?->name)
+@section('campus', $exam->campus?->name ?? '')
 
 @section('content')
     @php $fmt = fn ($v) => rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.'); @endphp

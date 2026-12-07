@@ -6,7 +6,7 @@
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3">
             <input id="dt-search" type="search" class="form-control w-full sm:w-72" placeholder="{{ bi('Search students...') }}">
             <div class="flex items-center gap-2 flex-wrap">
-                @if(auth()->user()->hasRole(['superadmin','admin']))
+                @if(\Modules\SchoolManagement\Services\SchoolScopeService::isSuperAdmin(auth()->user()))
                 <select id="dt-campus" class="form-control text-sm">
                     <option value="">{{ bi('All Campuses') }}</option>
                     @foreach(\Modules\SchoolManagement\Models\Campus::orderBy('name')->get() as $c)

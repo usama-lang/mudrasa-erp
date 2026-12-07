@@ -47,6 +47,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'username',
         'avatar_id',
         'email_subscribed',
+        'is_active',
     ];
 
     /**
@@ -67,6 +68,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'is_active' => 'boolean',
     ];
 
     /**

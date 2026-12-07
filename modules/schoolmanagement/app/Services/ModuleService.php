@@ -87,6 +87,10 @@ class ModuleService
                 'group_name' => 'school_salary',
                 'permissions' => ['school_salary.pay', 'school_salary.view'],
             ],
+            [
+                'group_name' => 'school_accounts',
+                'permissions' => ['school_accounts.view', 'school_accounts.entry', 'school_accounts.cancel', 'school_accounts.manage'],
+            ],
         ];
     }
 }

@@ -52,7 +52,7 @@
         <header class="head">
             <div>
                 <h1>{{ config('app.name') }}</h1>
-                @hasSection('campus')
+                @if (trim($__env->yieldContent('campus')) !== '')
                     <div class="sub">@yield('campus')</div>
                 @endif
             </div>
