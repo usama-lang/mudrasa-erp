@@ -106,7 +106,11 @@ class VoucherController extends SchoolManagementController
 
         $voucher->load(['lines.account', 'fund', 'campus', 'creator', 'canceller']);
 
-        return view('schoolmanagement::pages.accounts.vouchers.print', [
+        // Money received goes out on the madrasa receipt slip; payments and
+        // journals keep the voucher layout with its approval signatures.
+        $view = $voucher->type === Voucher::TYPE_RECEIPT ? 'receipt' : 'print';
+
+        return view("schoolmanagement::pages.accounts.vouchers.{$view}", [
             'voucher' => $voucher,
             'autoPrint' => $request->boolean('print') && ! $voucher->isCancelled(),
         ]);

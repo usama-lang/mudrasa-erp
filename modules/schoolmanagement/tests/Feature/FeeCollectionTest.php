@@ -161,12 +161,17 @@ test('receipt numbers run in sequence for the year', function () {
 test('receipt page shows both copies, the months and the student', function () {
     $receipt = app(FeeService::class)->collect(['student_id' => $this->student->id, 'months' => [($this->m)(1), ($this->m)(0)], 'amount_paid' => 3000, 'payment_method' => 'cash'], $this->admin->id);
 
+    app()->setLocale('ur');
+    config(['app.locale' => 'ur']);
+
     $this->actingAs($this->admin)->get(route('school.fees.receipt', ['receipt' => $receipt->id, 'print' => 1]))
         ->assertOk()
         ->assertSee($receipt->receipt_no)
         ->assertSee('Muhammad Ali')
         ->assertSee('window.print()', false)
-        ->assertSee('receipt-copy', false);
+        ->assertSee('طالب علم کی کاپی')
+        ->assertSee('کتاب نمبر')
+        ->assertSee('دوپہر');
 });
 
 test('student search is quick and matches father name and admission no', function () {

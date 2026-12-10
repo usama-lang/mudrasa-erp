@@ -111,7 +111,9 @@ test('admin can print a receipt', function () {
     $this->actingAs($this->admin)
         ->get(route('admin.madrasafunds.receipts.print', $receipt))
         ->assertOk()
-        ->assertSee($receipt->receipt_number);
+        ->assertSee($receipt->receipt_number)
+        ->assertSee('کتاب نمبر')
+        ->assertSee('051-4623544');
 });
 
 test('creating a receipt requires an amount', function () {

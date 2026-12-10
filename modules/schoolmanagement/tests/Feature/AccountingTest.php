@@ -255,3 +255,18 @@ test('viewers cannot enter, cancel or change the chart', function () {
     $this->actingAs($this->viewer)->post(route('school.accounts.vouchers.store'), voucher(['type' => 'receipt', 'fund_id' => $this->general->id]))->assertForbidden();
     $this->actingAs($this->viewer)->get(route('school.accounts.chart'))->assertForbidden();
 });
+
+test('a receipt voucher prints on the madrasa slip, a payment voucher keeps the voucher layout', function () {
+    $make = fn (string $type, Account $account) => $this->svc->createVoucher(voucher(['type' => $type, 'party' => 'Haji Sahib', 'fund_id' => $this->general->id, 'cash_account_id' => $this->cash->id, 'items' => [['account_id' => $account->id, 'amount' => 1500]]]), null, $this->accountant->id);
+
+    $this->actingAs($this->accountant)->get(route('school.accounts.vouchers.show', $make('receipt', $this->fees)->id))
+        ->assertOk()
+        ->assertViewIs('schoolmanagement::pages.accounts.vouchers.receipt')
+        ->assertSee('Haji Sahib')
+        ->assertSee('1,500/-')
+        ->assertSee('رسید نمبر');
+
+    $this->actingAs($this->accountant)->get(route('school.accounts.vouchers.show', $make('payment', $this->salaries)->id))
+        ->assertOk()
+        ->assertViewIs('schoolmanagement::pages.accounts.vouchers.print');
+});
