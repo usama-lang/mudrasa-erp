@@ -18,10 +18,10 @@ class HifzExamSubject extends Model
 
     protected $table = 'school_hifz_exam_subjects';
 
-    protected $fillable = ['name', 'total_marks', 'source', 'in_paper', 'questions', 'sort_order'];
+    protected $fillable = ['name', 'total_marks', 'source', 'in_paper', 'in_average', 'questions', 'sort_order'];
 
     protected function casts(): array
     {
-        return ['total_marks' => 'integer', 'in_paper' => 'boolean', 'questions' => 'array', 'sort_order' => 'integer'];
+        return ['total_marks' => 'integer', 'in_paper' => 'boolean', 'in_average' => 'boolean', 'questions' => 'array', 'sort_order' => 'integer'];
     }
 }

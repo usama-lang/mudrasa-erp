@@ -15,6 +15,7 @@ use Modules\SchoolManagement\Http\Controllers\HifzController;
 use Modules\SchoolManagement\Http\Controllers\HifzExamController;
 use Modules\SchoolManagement\Http\Controllers\HifzExamPaperController;
 use Modules\SchoolManagement\Http\Controllers\HifzExamSetupController;
+use Modules\SchoolManagement\Http\Controllers\HifzExamSheetController;
 use Modules\SchoolManagement\Http\Controllers\SalaryController;
 use Modules\SchoolManagement\Http\Controllers\SchoolClassController;
 use Modules\SchoolManagement\Http\Controllers\SchoolStaffController;
@@ -112,9 +113,11 @@ Route::middleware(['auth', 'verified'])
             Route::post('{exam}/apply-setup', [HifzExamController::class, 'applySetup'])->name('apply-setup');
             Route::get('{exam}/paper', [HifzExamPaperController::class, 'edit'])->name('paper');
             Route::put('{exam}/paper', [HifzExamPaperController::class, 'update'])->name('paper.update');
-            Route::get('{exam}/paper/print', [HifzExamPaperController::class, 'print'])->name('paper.print');
+            Route::get('{exam}/sheets/{type}', [HifzExamSheetController::class, 'show'])->whereIn('type', ['exam', 'entry', 'seating', 'overview'])->name('sheets');
             Route::get('{exam}/results', [HifzExamController::class, 'results'])->name('results');
             Route::get('{exam}/print', [HifzExamController::class, 'print'])->name('print');
+            Route::get('{exam}/cards', [HifzExamController::class, 'cards'])->name('cards');
+            Route::get('{exam}/students/{student}/card', [HifzExamController::class, 'card'])->name('card');
         });
 
         // Accounts (double-entry)

@@ -3,11 +3,11 @@
 
     @push('scripts')
     <script>
-    window.hifzExamPaper = (papers, students) => ({
+    window.hifzExamPaper = (papers) => ({
         papers,
-        students,
         current: papers[0]?.category_id ?? null,
         classId: '',
+        categoryId: '',
         dirty: {},      // category id -> has unsaved text
         saving: false,
         error: '',
@@ -15,9 +15,6 @@
             window.addEventListener('beforeunload', (e) => { if (this.unsaved) e.preventDefault(); });
         },
         get unsaved() { return Object.values(this.dirty).some(Boolean); },
-        get studentCount() {
-            return this.students.filter(s => s.category_id === this.current && (this.classId === '' || s.class_id === Number(this.classId))).length;
-        },
         written(paper) { return paper.subjects.reduce((n, s) => n + s.questions.filter(q => q.text.trim() !== '').length, 0); },
         asked(paper) { return paper.subjects.reduce((n, s) => n + s.questions.length, 0); },
         async save() {
@@ -44,16 +41,18 @@
                 this.saving = false;
             }
         },
-        printUrl(named) {
-            const query = new URLSearchParams({ category_id: this.current });
-            if (named) { query.set('students', 1); query.set('class_id', this.classId); }
-            return @js(route('school.hifz-exams.paper.print', $exam->id)) + '?' + query;
+        sheetUrl(type, blank = false) {
+            const query = new URLSearchParams();
+            if (this.classId) query.set('class_id', this.classId);
+            if (this.categoryId) query.set('category_id', this.categoryId);
+            if (blank) query.set('blank', 1);
+            return @js(route('school.hifz-exams.sheets', [$exam->id, '__TYPE__'])).replace('__TYPE__', type) + '?' + query;
         },
     });
     </script>
     @endpush
 
-    <div class="flex flex-col gap-4" x-data="hifzExamPaper({{ \Illuminate\Support\Js::from($papers) }}, {{ \Illuminate\Support\Js::from($students) }})">
+    <div class="flex flex-col gap-4" x-data="hifzExamPaper({{ \Illuminate\Support\Js::from($papers) }})">
         <x-card>
             <div class="mb-4 flex flex-wrap items-center gap-2">
                 <div role="tablist" aria-label="{{ bi('Category') }}" class="flex flex-wrap gap-1">
@@ -113,26 +112,45 @@
         </x-card>
 
         <x-card>
-            <h2 class="mb-3 font-semibold text-gray-900 dark:text-white">{{ bi('Print') }}</h2>
+            <h2 class="mb-1 font-semibold text-gray-900 dark:text-white">{{ bi('Print sheets') }}</h2>
+            <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">{{ bi('Four students on one A4 page. Where a question is not written, the examiner gets empty places for para, surah and ayah.') }}</p>
+
+            @if ($withoutParas)
+                <p class="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
+                    {{ bi('Students left out because their paras are not written:') }} <span class="tabular-nums">{{ $withoutParas }}</span>
+                    @can('school_exam.marks')
+                        · <a href="{{ route('school.hifz-exams.marks', $exam->id) }}" class="underline">{{ bi('Write the paras') }}</a>
+                    @endcan
+                </p>
+            @endif
+
             <div class="flex flex-wrap items-end gap-3" x-show="! unsaved">
-                <a :href="printUrl(false)" target="_blank" rel="noopener" class="btn btn-default">
-                    <iconify-icon icon="lucide:printer" width="16" aria-hidden="true"></iconify-icon>
-                    {{ bi('Paper without name') }}
-                </a>
                 <div>
-                    <label class="form-label" for="paper-class">{{ bi('Class') }}</label>
-                    <select id="paper-class" class="form-control w-40" x-model="classId">
+                    <label class="form-label" for="sheet-class">{{ bi('Class') }}</label>
+                    <select id="sheet-class" class="form-control w-40" x-model="classId">
                         <option value="">{{ bi('All Classes') }}</option>
                         @foreach ($classes as $id => $name)
                             <option value="{{ $id }}">{{ $name }}</option>
                         @endforeach
                     </select>
                 </div>
-                <a x-show="studentCount > 0" :href="printUrl(true)" target="_blank" rel="noopener" class="btn btn-default">
-                    <iconify-icon icon="lucide:users" width="16" aria-hidden="true"></iconify-icon>
-                    {{ bi('One paper per student, with name') }} (<span class="tabular-nums" x-text="studentCount"></span>)
+                <div>
+                    <label class="form-label" for="sheet-category">{{ bi('Category') }}</label>
+                    <select id="sheet-category" class="form-control w-40" x-model="categoryId">
+                        <option value="">{{ bi('All Categories') }}</option>
+                        @foreach ($papers as $paper)
+                            <option value="{{ $paper['category_id'] }}">{{ $paper['category'] }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <a :href="sheetUrl('exam')" target="_blank" rel="noopener" class="btn btn-primary">
+                    <iconify-icon icon="lucide:printer" width="16" aria-hidden="true"></iconify-icon>
+                    {{ bi('Exam Sheet') }}
                 </a>
-                <p x-show="studentCount === 0" class="py-2 text-sm text-gray-500 dark:text-gray-400">{{ bi('No student has paras in this category yet.') }}</p>
+                <a :href="sheetUrl('exam', true)" target="_blank" rel="noopener" class="btn btn-default">{{ bi('Blank exam sheet') }}</a>
+                <a :href="sheetUrl('entry')" target="_blank" rel="noopener" class="btn btn-default">{{ bi('Teacher Entry Sheet') }}</a>
+                <a :href="sheetUrl('seating')" target="_blank" rel="noopener" class="btn btn-default">{{ bi('Seating List') }}</a>
+                <a :href="sheetUrl('overview')" target="_blank" rel="noopener" class="btn btn-default">{{ bi('Category Overview') }}</a>
             </div>
             <p x-show="unsaved" class="text-sm text-amber-600 dark:text-amber-400">{{ bi('Save first, then print.') }}</p>
         </x-card>

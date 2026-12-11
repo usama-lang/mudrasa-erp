@@ -55,7 +55,7 @@
         complete(row) { return !! row.category_id && ! row.is_absent && this.structure.subjects.every(s => this.filled(row, s)); },
         total(row) { return this.number(this.structure.subjects.reduce((t, s) => t + this.sum(row, s), 0)); },
         get maxTotal() { return this.structure.subjects.reduce((t, s) => t + s.total, 0); },
-        percent(row) { return this.maxTotal ? Math.round(this.total(row) / this.maxTotal * 1000) / 10 : 0; },
+        percent(row) { return this.maxTotal ? Math.round(this.total(row) / this.maxTotal * 10000) / 100 : 0; },
         number(v) { return Math.round(v * 100) / 100; },
 
         // --- edits ---
@@ -91,7 +91,7 @@
             row.category = category ? category.from + '–' + category.to : null;
             this.send(row, { paras });
         },
-        setAbsent(row, value) { row.is_absent = value; this.send(row, { is_absent: value }); },
+        setFlag(row, flag, value) { row[flag] = value; this.send(row, { [flag]: value }); },
 
         // --- saving: changes of one student are collected for a moment, then sent together ---
         send(row, change) {
@@ -228,6 +228,7 @@
                             @endforeach
                             <th class="px-2 py-2 text-center">{{ bi('Total') }}<div class="font-normal tabular-nums" x-text="maxTotal"></div></th>
                             <th class="px-2 py-2 text-center">%</th>
+                            <th class="px-2 py-2 text-center">{{ bi('Gardan') }}</th>
                             <th class="px-2 py-2 text-center">{{ bi('Absent') }}</th>
                             <th class="px-2 py-2"><span class="sr-only">{{ bi('Status') }}</span></th>
                         </tr>
@@ -262,7 +263,10 @@
                                 <td class="px-2 py-1 text-center font-semibold tabular-nums text-gray-900 dark:text-white" x-text="total(row)"></td>
                                 <td class="px-2 py-1 text-center tabular-nums" x-text="percent(row)"></td>
                                 <td class="px-2 py-1 text-center">
-                                    <input type="checkbox" class="form-checkbox" :checked="row.is_absent" @change="setAbsent(row, $el.checked)" :aria-label="'{{ bi('Absent') }}: ' + row.name">
+                                    <input type="checkbox" class="form-checkbox" :checked="row.gardan" @change="setFlag(row, 'gardan', $el.checked)" :aria-label="'{{ bi('Gardan') }}: ' + row.name">
+                                </td>
+                                <td class="px-2 py-1 text-center">
+                                    <input type="checkbox" class="form-checkbox" :checked="row.is_absent" @change="setFlag(row, 'is_absent', $el.checked)" :aria-label="'{{ bi('Absent') }}: ' + row.name">
                                 </td>
                                 <td class="w-10 px-1 py-1 text-center" aria-live="polite">
                                     <span x-show="state[row.id] === 'saving'" class="text-gray-400"><iconify-icon icon="lucide:loader-circle" class="animate-spin" width="16" aria-hidden="true"></iconify-icon><span class="sr-only">{{ bi('Saving...') }}</span></span>

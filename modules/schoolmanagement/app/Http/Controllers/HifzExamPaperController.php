@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Modules\SchoolManagement\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Modules\SchoolManagement\Http\Requests\SaveHifzExamPaperRequest;
 use Modules\SchoolManagement\Models\HifzExam;
 use Modules\SchoolManagement\Services\HifzExamPaperService;
@@ -39,7 +37,7 @@ class HifzExamPaperController extends SchoolManagementController
             'exam' => $model,
             'papers' => $this->papers->papers($model),
             'classes' => $rows->pluck('class', 'class_id')->filter(),
-            'students' => $rows->whereNotNull('category_id')->map(fn ($r) => ['class_id' => $r['class_id'], 'category_id' => $r['category_id']])->values(),
+            'withoutParas' => $rows->whereNull('category_id')->count(),
             'canEdit' => $this->canEdit($model),
         ]);
     }
@@ -54,28 +52,6 @@ class HifzExamPaperController extends SchoolManagementController
         $this->papers->save($model, (int) $data['category_id'], $data['questions']);
 
         return response()->json(['success' => true]);
-    }
-
-    /**
-     * Blank papers, or with ?students=1 one named paper per student.
-     */
-    public function print(Request $request, int $exam): View
-    {
-        $model = $this->exam($exam);
-        $categoryId = $request->integer('category_id') ?: null;
-        $classId = $request->integer('class_id') ?: null;
-        $papers = $this->papers->papers($model)
-            ->when($categoryId, fn ($p) => $p->where('category_id', $categoryId))
-            ->keyBy('category_id');
-
-        $sheets = $request->boolean('students')
-            ? $this->exams->roster($model, $this->campusId())
-                ->when($classId, fn ($rows) => $rows->where('class_id', $classId))
-                ->filter(fn ($r) => $papers->has($r['category_id']))
-                ->map(fn ($r) => ['student' => $r, 'paper' => $papers[$r['category_id']]])
-            : $papers->map(fn ($p) => ['student' => null, 'paper' => $p]);
-
-        return view('schoolmanagement::pages.hifz-exams.print-paper', ['exam' => $model, 'sheets' => $sheets->values()]);
     }
 
     private function campusId(): ?int

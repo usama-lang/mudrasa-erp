@@ -39,12 +39,12 @@ test('the paper has zabt with its questions, and one question each for tajweed a
     $papers = app(HifzExamPaperService::class)->papers($this->exam)->keyBy('category');
     $marks = fn (string $category) => collect($papers[$category]['subjects'])->mapWithKeys(fn ($s) => [$s['name'] => array_column($s['questions'], 'marks')])->all();
 
-    expect($marks('1–13'))->toBe(['ضبط' => [17, 17, 16], 'تجوید' => [10], 'لہجہ' => [10]])
-        ->and($marks('1–30'))->toBe(['ضبط' => [10, 10, 10, 10, 10], 'تجوید' => [10], 'لہجہ' => [10]])
-        ->and($papers['1–13']['total'])->toBe(70);
+    expect($marks('1–13'))->toBe(['ضبط' => [17, 17, 16], 'تجوید' => [20], 'لہجہ' => [10]])
+        ->and($marks('1–30'))->toBe(['ضبط' => [10, 10, 10, 10, 10], 'تجوید' => [20], 'لہجہ' => [10]])
+        ->and($papers['1–13']['total'])->toBe(80);
 });
 
-test('questions are saved for one category and printed', function () {
+test('questions are saved for one category', function () {
     $this->actingAs($this->admin);
     ($this->put13)([
         $this->sub['ضبط'] => ['پہلا سوال', 'دوسرا سوال', null, 'زائد سوال'],
@@ -58,17 +58,17 @@ test('questions are saved for one category and printed', function () {
         ->and($paper[$this->cat[13]])->not->toHaveKey($this->sub['حاضری']);
 
     $this->get(route('school.hifz-exams.paper', $this->exam->id))->assertOk()->assertSee('hifzExamPaper(', false);
-    $this->get(route('school.hifz-exams.paper.print', [$this->exam->id, 'category_id' => $this->cat[13]]))
-        ->assertOk()->assertSee('دوسرا سوال')->assertSee('قلقلہ کیا ہے')->assertDontSee('زائد سوال');
-    $this->get(route('school.hifz-exams.paper.print', [$this->exam->id, 'category_id' => $this->cat[30]]))->assertOk()->assertDontSee('دوسرا سوال');
+    $sheet = fn (int $to) => $this->get(route('school.hifz-exams.sheets', [$this->exam->id, 'exam', 'blank' => 1, 'category_id' => $this->cat[$to]]))->assertOk();
+    $sheet(13)->assertSee('دوسرا سوال')->assertSee('قلقلہ کیا ہے')->assertDontSee('زائد سوال');
+    $sheet(30)->assertDontSee('دوسرا سوال');
 });
 
-test('named papers are printed for the students of the category and class', function () {
+test('the exam sheet is printed for the students of the category and class', function () {
     $a = Student::factory()->create(['student_name' => 'Hamza', 'para_quantity' => 10, 'enrollment_status' => 'enrolled']);
     Student::factory()->create(['student_name' => 'Usman', 'para_quantity' => 10, 'enrollment_status' => 'enrolled']);
     Student::factory()->create(['student_name' => 'Bilal', 'para_quantity' => 25, 'enrollment_status' => 'enrolled']);
 
-    $url = fn (array $query) => route('school.hifz-exams.paper.print', [$this->exam->id, 'students' => 1] + $query);
+    $url = fn (array $query) => route('school.hifz-exams.sheets', [$this->exam->id, 'exam'] + $query);
     $this->actingAs($this->admin);
     $this->get($url(['category_id' => $this->cat[13]]))->assertOk()->assertSee('Hamza')->assertSee('Usman')->assertDontSee('Bilal');
     $this->get($url(['category_id' => $this->cat[13], 'class_id' => $a->class_id]))->assertSee('Hamza')->assertDontSee('Usman');
@@ -90,7 +90,8 @@ test('only exam managers see the paper, and a both-campus paper is written by ad
     $teacher = User::factory()->create();
     $teacher->givePermissionTo('school_exam.marks');
     $this->actingAs($teacher)->get(route('school.hifz-exams.paper', $this->exam->id))->assertForbidden();
-    $this->get(route('school.hifz-exams.paper.print', $this->exam->id))->assertForbidden();
+    $this->get(route('school.hifz-exams.sheets', [$this->exam->id, 'exam']))->assertForbidden();   // it carries the questions
+    $this->get(route('school.hifz-exams.sheets', [$this->exam->id, 'entry']))->assertOk();
     ($this->put13)([$this->sub['ضبط'] => ['x']])->assertForbidden();
 
     $campus = Campus::factory()->create();

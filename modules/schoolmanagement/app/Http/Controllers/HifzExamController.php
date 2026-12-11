@@ -12,6 +12,7 @@ use Modules\SchoolManagement\Http\Requests\SaveHifzExamRowRequest;
 use Modules\SchoolManagement\Http\Requests\StoreHifzExamRequest;
 use Modules\SchoolManagement\Models\Campus;
 use Modules\SchoolManagement\Models\HifzExam;
+use Modules\SchoolManagement\Services\HifzExamResultService;
 use Modules\SchoolManagement\Services\HifzExamService;
 use Modules\SchoolManagement\Services\HifzExamSetupService;
 use Modules\SchoolManagement\Services\SchoolScopeService;
@@ -23,6 +24,7 @@ class HifzExamController extends SchoolManagementController
 {
     public function __construct(
         private readonly HifzExamService $exams,
+        private readonly HifzExamResultService $results,
         private readonly HifzExamSetupService $setup
     ) {
     }
@@ -128,47 +130,98 @@ class HifzExamController extends SchoolManagementController
         abort_unless(auth()->user()->can('school_exam.view'), 403);
 
         $model = $this->visibleExam($exam);
+        $structure = $this->setup->forExam($model);
+        $rows = $this->results->results($model, $this->campusId());
 
         $this->setBreadcrumbTitle(bi('Results') . ' — ' . $model->name)
             ->setBreadcrumbIcon('lucide:trophy')
             ->addBreadcrumbItem(bi('Hifz Exams'), route('school.hifz-exams.index'));
 
-        return $this->renderViewWithBreadcrumbs('schoolmanagement::pages.hifz-exams.results', $this->resultData($model));
+        return $this->renderViewWithBreadcrumbs('schoolmanagement::pages.hifz-exams.results', [
+            'exam' => $model,
+            'structure' => $structure,
+            'rows' => $rows,
+            'summary' => $this->results->summary($rows, $structure),
+            'groups' => [
+                'class' => $this->results->groups($rows, $structure, 'class'),
+                'category' => $this->results->groups($rows, $structure, 'category'),
+            ],
+        ]);
     }
 
     /**
-     * Printable: the result list (?class_id, ?category_id) or a report (?report=class|category).
+     * Printed reports (?report=list|classes|summary|top_class|top_category), with the list's filters.
      */
     public function print(Request $request, int $exam): View
     {
         abort_unless(auth()->user()->can('school_exam.view'), 403);
 
         $model = $this->visibleExam($exam);
+        $structure = $this->setup->forExam($model);
+        $rows = $this->results->results($model, $this->campusId(), $this->filters($request));
         $report = $request->string('report')->value();
 
         return view('schoolmanagement::pages.hifz-exams.print', [
-            'report' => in_array($report, ['class', 'category'], true) ? $report : null,
-        ] + $this->resultData($model, $request->integer('class_id') ?: null, $request->integer('category_id') ?: null));
+            'exam' => $model,
+            'structure' => $structure,
+            'rows' => $rows,
+            'report' => in_array($report, ['classes', 'summary', 'top_class', 'top_category'], true) ? $report : 'list',
+            'summary' => $this->results->summary($rows, $structure),
+            'groups' => [
+                'class' => $this->results->groups($rows, $structure, 'class'),
+                'category' => $this->results->groups($rows, $structure, 'category'),
+            ],
+        ]);
+    }
+
+    /**
+     * Result cards, four to a sheet, front and back for double-sided printing.
+     * Students without any marks are left out.
+     */
+    public function cards(Request $request, int $exam): View
+    {
+        abort_unless(auth()->user()->can('school_exam.view'), 403);
+
+        $model = $this->visibleExam($exam);
+
+        return view('schoolmanagement::pages.hifz-exams.cards', [
+            'exam' => $model,
+            'structure' => $this->setup->forExam($model),
+            'rows' => $this->results->results($model, $this->campusId(), $this->filters($request))
+                ->filter(fn ($r) => $r['complete'] || $r['is_absent'] || $r['obtained'] > 0)
+                ->sortBy([['class_id', 'asc'], ['name', 'asc']])
+                ->values(),
+        ]);
+    }
+
+    public function card(int $exam, int $student): View
+    {
+        abort_unless(auth()->user()->can('school_exam.view'), 403);
+
+        $model = $this->visibleExam($exam);
+        $row = $this->results->results($model, $this->campusId(), ['student_id' => $student])->first();
+        abort_unless($row !== null, 404);
+
+        return view('schoolmanagement::pages.hifz-exams.card', [
+            'exam' => $model,
+            'structure' => $this->setup->forExam($model),
+            'row' => $row,
+        ]);
     }
 
     /**
      * @return array<string, mixed>
      */
-    private function resultData(HifzExam $exam, ?int $classId = null, ?int $categoryId = null): array
+    private function filters(Request $request): array
     {
-        $structure = $this->setup->forExam($exam);
-        $roster = $this->exams->roster($exam, $this->campusId())
-            ->when($classId, fn ($rows) => $rows->where('class_id', $classId))
-            ->when($categoryId, fn ($rows) => $rows->where('category_id', $categoryId));
+        $state = $request->string('state')->value();
 
         return [
-            'exam' => $exam,
-            'structure' => $structure,
-            'rows' => $this->exams->ranked($roster)->values(),
-            'reports' => [
-                'class' => $this->exams->report($roster, $structure, 'class'),
-                'category' => $this->exams->report($roster, $structure, 'category'),
-            ],
+            'class_id' => $request->integer('class_id') ?: null,
+            'category_id' => $request->integer('category_id') ?: null,
+            'para_from' => $request->float('para_from') ?: null,
+            'para_to' => $request->float('para_to') ?: null,
+            'state' => in_array($state, HifzExamResultService::STATES, true) ? $state : null,
         ];
     }
 

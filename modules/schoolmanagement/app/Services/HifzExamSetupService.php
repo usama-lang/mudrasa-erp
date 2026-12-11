@@ -14,7 +14,7 @@ use Modules\SchoolManagement\Models\HifzExamSubject;
  *
  * A "structure" is the plain array form used everywhere else:
  *   categories: [{id, from, to}]
- *   subjects:   [{id, name, total, source, in_paper, questions: {categoryId: count}}]
+ *   subjects:   [{id, name, total, source, in_paper, in_average, questions: {categoryId: count}}]
  */
 class HifzExamSetupService
 {
@@ -39,6 +39,7 @@ class HifzExamSetupService
                     'total' => $s->total_marks,
                     'source' => $s->source,
                     'in_paper' => $s->in_paper,
+                    'in_average' => $s->in_average,
                     'questions' => collect($s->questions ?? [])->only($ids)->map(fn ($n) => (int) $n)->all(),
                 ])->all(),
         ];
@@ -86,6 +87,7 @@ class HifzExamSetupService
                     'total_marks' => $row['total'],
                     'source' => $row['source'],
                     'in_paper' => (bool) ($row['in_paper'] ?? false),
+                    'in_average' => (bool) ($row['in_average'] ?? false),
                     'questions' => $questions ?: null,
                     'sort_order' => $i + 1,
                 ])->save();
@@ -93,6 +95,18 @@ class HifzExamSetupService
             }
             HifzExamSubject::query()->whereKeyNot($kept)->delete();
         });
+    }
+
+    /**
+     * Banner and address for cards and sheets of a campus.
+     *
+     * @return array{banner: string, address: string}
+     */
+    public static function letterhead(?string $campus): array
+    {
+        $all = config('schoolmanagement.hifz_exam.letterheads');
+
+        return $all[$campus] ?? $all[config('schoolmanagement.hifz_exam.default_letterhead')];
     }
 
     /**

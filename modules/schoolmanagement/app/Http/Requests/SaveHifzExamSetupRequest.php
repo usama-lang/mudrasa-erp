@@ -30,6 +30,7 @@ class SaveHifzExamSetupRequest extends FormRequest
             'subjects.*.total' => ['required', 'integer', 'min:1', 'max:1000'],
             'subjects.*.source' => ['required', 'in:' . implode(',', HifzExamSubject::SOURCES)],
             'subjects.*.in_paper' => ['nullable', 'boolean'],
+            'subjects.*.in_average' => ['nullable', 'boolean'],
             'subjects.*.questions' => ['nullable', 'array'],
             'subjects.*.questions.*' => ['nullable', 'integer', 'min:1', 'max:20'],
         ];

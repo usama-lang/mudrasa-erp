@@ -51,4 +51,34 @@ return [
         ['min' => 0, 'label' => 'راسب'],
     ],
     'fail_grade' => 'راسب',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Hifz exam
+    |--------------------------------------------------------------------------
+    |
+    | Grades: lowest percentage => label, highest first; below the last one is a
+    | fail. Letterheads: banner (relative to public/) and footer address on the
+    | result cards and sheets, by campus name.
+    |
+    */
+    'hifz_exam' => [
+        'grades' => [90 => 'A+', 85 => 'A', 80 => 'B+', 75 => 'B', 70 => 'C+', 65 => 'C', 60 => 'D'],
+        'fail_grade' => 'فیل',
+
+        'photo' => 'images/hifz-exam/madrasa.jpg',
+        'logo' => 'images/hifz-exam/logo.jpg',
+
+        'default_letterhead' => 'Campus 2',
+        'letterheads' => [
+            'Campus 1' => [
+                'banner' => 'images/hifz-exam/banner-campus-1.png',
+                'address' => '20-HC، واہ کینٹ',
+            ],
+            'Campus 2' => [
+                'banner' => 'images/hifz-exam/banner-campus-2.png',
+                'address' => 'اے بلاک، نیو سٹی فیز 2 ایکسٹینشن، واہ کینٹ',
+            ],
+        ],
+    ],
 ];

@@ -77,7 +77,7 @@
                                         @can('school_exam.manage')
                                             <a href="{{ route('school.hifz-exams.paper', $exam->id) }}" class="btn btn-default btn-xs">
                                                 <iconify-icon icon="lucide:file-question" width="14" aria-hidden="true"></iconify-icon>
-                                                {{ bi('Question Paper') }}
+                                                {{ bi('Paper & Sheets') }}
                                             </a>
                                         @endcan
                                         @can('school_exam.marks')
@@ -90,6 +90,10 @@
                                             <a href="{{ route('school.hifz-exams.results', $exam->id) }}" class="btn btn-default btn-xs">
                                                 <iconify-icon icon="lucide:trophy" width="14" aria-hidden="true"></iconify-icon>
                                                 {{ bi('Results') }}
+                                            </a>
+                                            <a href="{{ route('school.hifz-exams.cards', $exam->id) }}" target="_blank" rel="noopener" class="btn btn-default btn-xs">
+                                                <iconify-icon icon="lucide:id-card" width="14" aria-hidden="true"></iconify-icon>
+                                                {{ bi('Result Cards') }}
                                             </a>
                                         @endcan
                                         @if (auth()->user()->can('school_exam.manage') && ($ownCampusId === null || $exam->campus_id === $ownCampusId))

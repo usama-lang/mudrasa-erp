@@ -37,7 +37,7 @@
         },
         addSubject() {
             this.subjects.push({
-                id: null, key: 'new' + (++this.counter), name: '', total: 10, source: 'manual', in_paper: false,
+                id: null, key: 'new' + (++this.counter), name: '', total: 10, source: 'manual', in_paper: false, in_average: false,
             });
             this.dirty = true;
             this.$nextTick(() => [...this.$root.querySelectorAll('[data-subject-name]')].pop()?.focus());
@@ -45,7 +45,8 @@
         removeCategory(index) {
             const [gone] = this.categories.splice(index, 1);
             delete this.questions[gone.key];
-            this.dirty = true; },
+            this.dirty = true;
+        },
         removeSubject(index) { this.subjects.splice(index, 1); this.dirty = true; },
         move(index, step) {
             const to = index + step;
@@ -129,6 +130,7 @@
                             <th class="px-2 py-2 text-start">{{ bi('Total Marks') }}</th>
                             <th class="px-2 py-2 text-start">{{ bi('Marks come from') }}</th>
                             <th class="px-2 py-2 text-center">{{ bi('On the paper') }}</th>
+                            <th class="px-2 py-2 text-center" title="{{ bi('Subjects that make up the overall average in reports') }}">{{ bi('In overall average') }}</th>
                             <th class="px-2 py-2"><span class="sr-only">{{ bi('Actions') }}</span></th>
                         </tr>
                     </thead>
@@ -147,6 +149,9 @@
                                 <td class="px-2 py-2 text-center">
                                     <input type="checkbox" class="form-checkbox mt-2" x-model="subject.in_paper" @change="dirty = true" :aria-label="'{{ bi('On the paper') }}: ' + subject.name">
                                 </td>
+                                <td class="px-2 py-2 text-center">
+                                    <input type="checkbox" class="form-checkbox mt-2" x-model="subject.in_average" @change="dirty = true" :aria-label="'{{ bi('In overall average') }}: ' + subject.name">
+                                </td>
                                 <td class="px-2 py-2">
                                     <div class="flex gap-1">
                                         <button type="button" class="btn btn-default btn-xs" @click="move(index, -1)" :disabled="index === 0" aria-label="{{ bi('Move up') }}"><iconify-icon icon="lucide:arrow-up" width="14" aria-hidden="true"></iconify-icon></button>
@@ -161,7 +166,7 @@
                         <tr class="font-semibold text-gray-900 dark:text-white">
                             <td class="px-2 py-2">{{ bi('Total') }}</td>
                             <td class="px-2 py-2 text-center tabular-nums" x-text="total"></td>
-                            <td colspan="3"></td>
+                            <td colspan="4"></td>
                         </tr>
                     </tfoot>
                 </table>

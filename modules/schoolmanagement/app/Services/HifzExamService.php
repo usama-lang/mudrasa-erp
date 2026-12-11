@@ -16,14 +16,12 @@ use Modules\SchoolManagement\Models\SchoolClass;
 use Modules\SchoolManagement\Models\Student;
 
 /**
- * Marks entry and results of the hifz exam.
+ * Marks entry of the hifz exam. Grades and positions are in HifzExamResultService.
  */
 class HifzExamService
 {
-    public function __construct(
-        private readonly HifzExamSetupService $setup,
-        private readonly ResultService $grades
-    ) {
+    public function __construct(private readonly HifzExamSetupService $setup)
+    {
     }
 
     /**
@@ -48,7 +46,8 @@ class HifzExamService
             ->when($studentIds !== null, fn ($q) => $q->whereKey($studentIds))
             ->orderBy('class_id')
             ->orderBy('student_name')
-            ->get(['id', 'student_name', 'father_name', 'admission_no', 'class_id', 'para_quantity'])
+            ->with('campus:id,name')
+            ->get(['id', 'campus_id', 'student_name', 'father_name', 'admission_no', 'class_id', 'para_quantity'])
             ->toBase()
             ->map(fn (Student $s) => $this->row($s, $entries->get($s->id), $structure, $classNames));
     }
@@ -57,7 +56,7 @@ class HifzExamService
      * Save what changed for one student. Subjects not sent stay as they are, so
      * two teachers can mark different subjects of the same student.
      *
-     * @param  array{paras?: ?float, is_absent?: bool, marks?: array<int|string, array<int, mixed>>}  $data
+     * @param  array{paras?: ?float, is_absent?: bool, gardan?: bool, marks?: array<int|string, array<int, mixed>>}  $data
      * @return array<string, mixed> the student's fresh roster row
      */
     public function saveRow(HifzExam $exam, int $studentId, array $data, ?int $campusId, ?int $userId): array
@@ -127,104 +126,7 @@ class HifzExamService
     }
 
     /**
-     * Rows with grade and position, best first. Only complete results are ranked.
-     *
-     * @param  Collection<int, array<string, mixed>>  $roster
-     * @return Collection<int, array<string, mixed>>
-     */
-    public function ranked(Collection $roster): Collection
-    {
-        $position = 0;
-        $seen = 0;
-        $last = null;
-
-        return $roster
-            ->sortBy([['complete', 'desc'], ['obtained', 'desc'], ['name', 'asc']])
-            ->values()
-            ->map(function (array $row) use (&$position, &$seen, &$last) {
-                $row['position'] = null;
-                $row['grade'] = null;
-                if ($row['complete']) {
-                    $seen++;
-                    if ($row['obtained'] !== $last) {
-                        $position = $seen;
-                        $last = $row['obtained'];
-                    }
-                    $row['position'] = $position;
-                    $row['grade'] = $this->grades->grade($row['percentage'], true);
-                }
-
-                return $row;
-            });
-    }
-
-    /**
-     * Average percentage and the top three of every subject, for each class or
-     * each category. The "total" column covers the whole exam.
-     *
-     * @param  Collection<int, array<string, mixed>>  $roster
-     * @param  array<string, mixed>  $structure
-     * @param  'class'|'category'  $by
-     * @return array<int, array<string, mixed>>
-     */
-    public function report(Collection $roster, array $structure, string $by): array
-    {
-        $columns = [...array_column($structure['subjects'], 'id'), 'total'];
-        $groups = $roster->filter(fn ($r) => $r[$by . '_id'] !== null)->groupBy($by . '_id');
-
-        // Categories keep their setup order, smallest range first.
-        $order = $by === 'category' ? array_column($structure['categories'], 'id') : $groups->keys()->all();
-
-        return collect($order)
-            ->filter(fn ($id) => $groups->has($id))
-            ->map(fn ($id) => [
-                'id' => $id,
-                'label' => $groups[$id]->first()[$by],
-                'students' => $groups[$id]->count(),
-                'cells' => collect($columns)->mapWithKeys(fn ($c) => [$c => $this->reportCell($groups[$id], $c)])->all(),
-            ])
-            ->values()
-            ->all();
-    }
-
-    /**
-     * @param  Collection<int, array<string, mixed>>  $rows
-     * @return array{average: ?float, marked: int, top: array<int, array<string, mixed>>, more: int}
-     */
-    private function reportCell(Collection $rows, int|string $column): array
-    {
-        $results = $rows
-            ->filter(fn ($r) => ! $r['is_absent'])
-            ->map(function ($r) use ($column) {
-                $cell = $column === 'total' ? $r : $r['subjects'][$column];
-
-                return [
-                    'name' => $r['name'],
-                    'obtained' => $column === 'total' && ! $r['complete'] ? null : $cell['obtained'],
-                    'percentage' => $cell['percentage'],
-                    'overall' => $r['obtained'],
-                ];
-            })
-            ->filter(fn ($r) => $r['obtained'] !== null)
-            // Equal marks in a subject: the better overall result comes first.
-            ->sortBy([['obtained', 'desc'], ['overall', 'desc'], ['name', 'asc']])
-            ->values();
-
-        $third = $results->get(2);
-
-        return [
-            'average' => $results->isEmpty() ? null : round((float) $results->avg('percentage'), 1),
-            'marked' => $results->count(),
-            'top' => $results->take(3)->map(fn ($r) => ['name' => $r['name'], 'obtained' => $r['obtained'], 'percentage' => $r['percentage']])->all(),
-            // Students level with third place who do not fit in the three.
-            'more' => $results->slice(3)
-                ->filter(fn ($r) => $r['obtained'] === $third['obtained'] && $r['overall'] === $third['overall'])
-                ->count(),
-        ];
-    }
-
-    /**
-     * @param  array{paras?: ?float, is_absent?: bool, marks?: array<int|string, array<int, mixed>>}  $data
+     * @param  array{paras?: ?float, is_absent?: bool, gardan?: bool, marks?: array<int|string, array<int, mixed>>}  $data
      */
     private function storeRow(HifzExam $exam, int $studentId, array $data, ?int $campusId, ?int $userId): void
     {
@@ -248,8 +150,10 @@ class HifzExamService
                 $entry->paras = (float) $student->para_quantity;
             }
 
-            if (array_key_exists('is_absent', $data)) {
-                $entry->is_absent = $data['is_absent'];
+            foreach (['is_absent', 'gardan'] as $flag) {
+                if (array_key_exists($flag, $data)) {
+                    $entry->{$flag} = $data[$flag];
+                }
             }
 
             $category = HifzExamSetupService::categoryFor($entry->paras, $structure['categories']);
@@ -294,7 +198,7 @@ class HifzExamService
             $subjects[$subject['id']] = [
                 'marks' => $marks,
                 'obtained' => $sum,
-                'percentage' => $sum === null ? null : round($sum / max(1, $subject['total']) * 100, 1),
+                'percentage' => $sum === null ? null : round($sum / max(1, $subject['total']) * 100, 2),
             ];
         }
         $total = array_sum(array_column($structure['subjects'], 'total'));
@@ -304,15 +208,18 @@ class HifzExamService
             'name' => $student->student_name,
             'father' => $student->father_name,
             'admission_no' => $student->admission_no,
+            'campus_id' => $student->campus_id,
+            'campus' => $student->campus?->name,
             'class_id' => $classId,
             'class' => $classNames->get($classId),
             'paras' => $paras,
             'category_id' => $category['id'] ?? null,
             'category' => $category ? $category['from'] . '–' . $category['to'] : null,
             'is_absent' => $absent,
+            'gardan' => (bool) $entry?->gardan,
             'subjects' => $subjects,
             'obtained' => round($obtained, 2),
-            'percentage' => $total > 0 ? round($obtained / $total * 100, 1) : 0.0,
+            'percentage' => $total > 0 ? round($obtained / $total * 100, 2) : 0.0,
             'complete' => $complete,
         ];
     }

@@ -67,9 +67,6 @@ test('every screen opens', function () {
     $this->get(route('school.hifz-exams.setup'))->assertOk()->assertSee('hifzExamSetup(', false);
     $this->get(route('school.hifz-exams.marks', $this->exam->id))->assertOk()->assertSee('Hamza');
     $this->get(route('school.hifz-exams.results', $this->exam->id))->assertOk()->assertSee('Hamza');
-    foreach ([[], ['report' => 'class'], ['report' => 'category']] as $query) {
-        $this->get(route('school.hifz-exams.print', [$this->exam->id] + $query))->assertOk();
-    }
 });
 
 test('the setup screen saves categories, subjects and questions together', function () {
@@ -164,49 +161,10 @@ test('moving to a category with other questions removes only the marks that no l
     ($this->save)($s, ['paras' => 18])->assertJsonPath('row.obtained', 7);
 });
 
-test('results rank complete students and share equal positions', function () {
-    foreach (['A' => 50, 'B' => 45, 'C' => 45, 'D' => 20] as $name => $zabt) {
-        ($this->save)(($this->student)(['student_name' => $name]), ($this->all)($zabt))->assertOk();
-    }
-    ($this->save)(($this->student)(['student_name' => 'E']), ['marks' => [$this->zabt => [17, 17, 16]]]);
-    ($this->save)(($this->student)(['student_name' => 'F']), ['is_absent' => true]);
-
-    $service = app(HifzExamService::class);
-    $rows = $service->ranked($service->roster($this->exam->fresh(), null))->keyBy('name');
-
-    expect($rows->map(fn ($r) => $r['position'])->all())->toEqual(['A' => 1, 'B' => 2, 'C' => 2, 'D' => 4, 'E' => null, 'F' => null])
-        ->and($rows['A']['percentage'])->toBe(90.0)
-        ->and($rows['A']['grade'])->toBe('ممتاز')
-        ->and($rows['E']['grade'])->toBeNull();
-});
-
-test('the report gives the average and only three names per subject for classes and categories', function () {
-    $first = ($this->student)(['student_name' => 'A']);
-    ($this->save)($first, ($this->all)(50));
-    foreach (['B' => 40, 'C' => 30, 'D' => 20] as $name => $zabt) {
-        ($this->save)(($this->student)(['student_name' => $name, 'class_id' => $first->class_id]), ($this->all)($zabt));
-    }
-    ($this->save)(($this->student)(['student_name' => 'Z', 'para_quantity' => 25]), ($this->all)(10));
-
-    $service = app(HifzExamService::class);
-    $exam = $this->exam->fresh();
-    $roster = $service->roster($exam, null);
-    $class = collect($service->report($roster, $exam->structure, 'class'))->firstWhere('id', $first->class_id);
-    $categories = collect($service->report($roster, $exam->structure, 'category'));
-
-    expect(array_column($class['cells'][$this->zabt]['top'], 'name'))->toBe(['A', 'B', 'C'])
-        ->and($class['cells'][$this->zabt]['average'])->toBe(70.0)                          // (100 + 80 + 60 + 40) / 4
-        // Everyone has 8/10 in tajweed: the better overall result comes first.
-        ->and(array_column($class['cells'][$this->sub['تجوید']]['top'], 'name'))->toBe(['A', 'B', 'C'])
-        ->and(array_column($class['cells']['total']['top'], 'name'))->toBe(['A', 'B', 'C'])
-        ->and($categories->pluck('label')->all())->toBe(['1–13', '1–27'])
-        ->and(array_column($categories[1]['cells'][$this->zabt]['top'], 'name'))->toBe(['Z']);
-});
-
 test('attendance and the previous exam fill their subjects, leaving written marks alone', function () {
     $s = ($this->student)();
     $written = ($this->student)();
-    ($this->save)($s, ($this->all)(50, 10));   // 100% in the first exam
+    ($this->save)($s, ($this->all)(50, 10));   // 110 of 150 in the first exam
     foreach (['present', 'present', 'late', 'absent'] as $i => $status) {
         Attendance::create(['campus_id' => $s->campus_id, 'date' => "2027-01-0" . ($i + 1), 'attendee_type' => 'student', 'attendee_id' => $s->id, 'status' => $status]);
     }
@@ -216,11 +174,11 @@ test('attendance and the previous exam fill their subjects, leaving written mark
     $fill = fn (string $name) => $this->postJson(route('school.hifz-exams.autofill', $this->exam->id), ['subject_id' => $this->sub[$name]])->assertOk();
 
     $fill('حاضری')->assertJsonPath('filled', 1);
-    $fill('سابقہ امتحان')->assertJsonPath('filled', 1);
+    $fill('گزشتہ جائزہ')->assertJsonPath('filled', 1);
 
     $rows = app(HifzExamService::class)->roster($this->exam->fresh(), null)->keyBy('id');
     expect($rows[$s->id]['subjects'][$this->sub['حاضری']]['obtained'])->toBe(8.0)            // 3 of 4 days = 75% of 10, rounded
-        ->and($rows[$s->id]['subjects'][$this->sub['سابقہ امتحان']]['obtained'])->toBe(10.0)
+        ->and($rows[$s->id]['subjects'][$this->sub['گزشتہ جائزہ']]['obtained'])->toBe(7.0)
         ->and($rows[$written->id]['subjects'][$this->sub['حاضری']]['obtained'])->toBe(3.0);
 });
 
@@ -232,7 +190,7 @@ test('a new setup can be applied to a running exam and only fitting marks stay',
     $this->postJson(route('school.hifz-exams.apply-setup', $this->exam->id))->assertOk();
 
     $row = app(HifzExamService::class)->roster($this->exam->fresh(), null)->first();
-    expect($row['subjects'][$this->zabt]['marks'])->toBe([])->and($row['obtained'])->toBe(25.0);
+    expect($row['subjects'][$this->zabt]['marks'])->toBe([])->and($row['obtained'])->toBe(30.0);
 });
 
 test('exams are added, changed and deleted from the popup', function () {

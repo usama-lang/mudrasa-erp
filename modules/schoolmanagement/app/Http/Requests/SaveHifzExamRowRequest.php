@@ -18,6 +18,7 @@ class SaveHifzExamRowRequest extends FormRequest
         return [
             'paras' => ['sometimes', 'nullable', 'numeric', 'min:0', 'max:30'],
             'is_absent' => ['sometimes', 'boolean'],
+            'gardan' => ['sometimes', 'boolean'],
             'marks' => ['sometimes', 'array'],
             'marks.*' => ['array'],
             // Each question's highest mark is checked in HifzExamService.
