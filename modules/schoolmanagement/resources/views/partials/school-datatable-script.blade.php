@@ -80,12 +80,22 @@ class SchoolDatatable {
         }
     }
 
+    // Change one loaded row in place, without asking the server for the list again.
+    updateRow(id, changes) {
+        const item = (this.items || []).find(i => i.id === id);
+        const row = this.tbody?.querySelector(`tr[data-id="${id}"]`);
+        if (!item || !row) return;
+        Object.assign(item, changes);
+        row.outerHTML = this.renderRow(item).replace('<tr', `<tr data-id="${id}"`);
+    }
+
     _renderRows(data) {
+        this.items = data || [];
         if (!data || data.length === 0) {
             this.tbody.innerHTML = '<tr><td colspan="100" class="text-center py-8 text-gray-500">{{ bi('No records found.') }}</td></tr>';
             return;
         }
-        this.tbody.innerHTML = data.map(item => this.renderRow(item)).join('');
+        this.tbody.innerHTML = data.map(item => this.renderRow(item).replace('<tr', `<tr data-id="${item.id}"`)).join('');
     }
 
     _showLoading() {

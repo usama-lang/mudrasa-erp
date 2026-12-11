@@ -37,7 +37,7 @@
             }
 
             this.open = false;
-            window.__currentDt?.load();
+            window.__currentDt?.updateRow(this.studentId, { para_quantity: data.para_quantity });
         } catch (e) {
             this.error = '{{ bi('Something went wrong.') }}';
         } finally {

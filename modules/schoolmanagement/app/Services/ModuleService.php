@@ -65,7 +65,7 @@ class ModuleService
             ],
             [
                 'group_name' => 'school_fee',
-                'permissions' => ['school_fee.view', 'school_fee.collect', 'school_fee.report', 'school_fee.delete'],
+                'permissions' => ['school_fee.view', 'school_fee.collect', 'school_fee.report', 'school_fee.delete', 'school_fee.set'],
             ],
             [
                 'group_name' => 'school_report',

@@ -10,7 +10,11 @@ use Modules\SchoolManagement\Http\Controllers\DepartmentController;
 use Modules\SchoolManagement\Http\Controllers\ExamController;
 use Modules\SchoolManagement\Http\Controllers\FeeController;
 use Modules\SchoolManagement\Http\Controllers\FeeReportController;
+use Modules\SchoolManagement\Http\Controllers\FeeSheetController;
 use Modules\SchoolManagement\Http\Controllers\HifzController;
+use Modules\SchoolManagement\Http\Controllers\HifzExamController;
+use Modules\SchoolManagement\Http\Controllers\HifzExamPaperController;
+use Modules\SchoolManagement\Http\Controllers\HifzExamSetupController;
 use Modules\SchoolManagement\Http\Controllers\SalaryController;
 use Modules\SchoolManagement\Http\Controllers\SchoolClassController;
 use Modules\SchoolManagement\Http\Controllers\SchoolStaffController;
@@ -35,6 +39,7 @@ Route::middleware(['auth', 'verified'])
         Route::get('teachers/data', [TeacherController::class,      'data'])->name('teachers.data');
         Route::get('students/data', [StudentController::class,      'data'])->name('students.data');
         Route::patch('students/{student}/para-quantity', [StudentController::class, 'updateParaQuantity'])->name('students.para-quantity.update');
+        Route::patch('students/{student}/status', [StudentController::class, 'updateStatus'])->name('students.status.update');
         Route::get('students/former', [StudentController::class, 'former'])->name('students.former');
         Route::patch('students/{student}/leave', [StudentController::class, 'recordLeaving'])->name('students.leave');
         Route::patch('students/{student}/readmit', [StudentController::class, 'readmit'])->name('students.readmit');
@@ -52,6 +57,8 @@ Route::middleware(['auth', 'verified'])
             Route::get('/', [FeeController::class, 'index'])->name('index');
             Route::get('/collect', [FeeController::class, 'create'])->name('create');
             Route::post('/collect', [FeeController::class, 'store'])->name('store');
+            Route::get('/student-list', [FeeSheetController::class, 'index'])->name('sheet');
+            Route::put('/student-list', [FeeSheetController::class, 'update'])->name('sheet.update');
             Route::get('/search-student', [FeeController::class, 'searchStudent'])->name('search-student');
             Route::get('/students/{student}/dues', [FeeController::class, 'dues'])->name('dues');
             Route::get('/receipts/{receipt}', [FeeController::class, 'receipt'])->name('receipt');
@@ -90,6 +97,25 @@ Route::middleware(['auth', 'verified'])
         Route::post('exams/{exam}/marks', [ExamController::class, 'saveMarks'])->name('exams.marks.save');
         Route::get('exams/{exam}/results', [ExamController::class, 'results'])->name('exams.results');
         Route::get('exams/{exam}/card', [ExamController::class, 'card'])->name('exams.card');
+
+        // Hifz exams (para categories, questions per subject)
+        Route::prefix('hifz-exams')->name('hifz-exams.')->group(function () {
+            Route::get('setup', [HifzExamSetupController::class, 'edit'])->name('setup');
+            Route::put('setup', [HifzExamSetupController::class, 'update'])->name('setup.update');
+            Route::get('/', [HifzExamController::class, 'index'])->name('index');
+            Route::post('/', [HifzExamController::class, 'store'])->name('store');
+            Route::put('{exam}', [HifzExamController::class, 'update'])->whereNumber('exam')->name('update');
+            Route::delete('{exam}', [HifzExamController::class, 'destroy'])->whereNumber('exam')->name('destroy');
+            Route::get('{exam}/marks', [HifzExamController::class, 'marks'])->name('marks');
+            Route::patch('{exam}/students/{student}', [HifzExamController::class, 'saveRow'])->name('rows.save');
+            Route::post('{exam}/autofill', [HifzExamController::class, 'autofill'])->name('autofill');
+            Route::post('{exam}/apply-setup', [HifzExamController::class, 'applySetup'])->name('apply-setup');
+            Route::get('{exam}/paper', [HifzExamPaperController::class, 'edit'])->name('paper');
+            Route::put('{exam}/paper', [HifzExamPaperController::class, 'update'])->name('paper.update');
+            Route::get('{exam}/paper/print', [HifzExamPaperController::class, 'print'])->name('paper.print');
+            Route::get('{exam}/results', [HifzExamController::class, 'results'])->name('results');
+            Route::get('{exam}/print', [HifzExamController::class, 'print'])->name('print');
+        });
 
         // Accounts (double-entry)
         Route::prefix('accounts')->name('accounts.')->group(function () {

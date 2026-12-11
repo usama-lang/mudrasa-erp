@@ -12,9 +12,11 @@ use Modules\SchoolManagement\Http\Requests\RecordStudentLeavingRequest;
 use Modules\SchoolManagement\Http\Requests\StoreStudentRequest;
 use Modules\SchoolManagement\Http\Requests\UpdateParaQuantityRequest;
 use Modules\SchoolManagement\Http\Requests\UpdateStudentRequest;
+use Modules\SchoolManagement\Http\Requests\UpdateStudentStatusRequest;
 use Modules\SchoolManagement\Models\Student;
 use Modules\SchoolManagement\Services\CampusService;
 use Modules\SchoolManagement\Services\DepartmentService;
+use Modules\SchoolManagement\Services\FeeRateService;
 use Modules\SchoolManagement\Services\SchoolClassService;
 use Modules\SchoolManagement\Services\SchoolScopeService;
 use Modules\SchoolManagement\Services\SectionService;
@@ -27,7 +29,8 @@ class StudentController extends SchoolManagementController
         private readonly CampusService $campusService,
         private readonly DepartmentService $departmentService,
         private readonly SchoolClassService $classService,
-        private readonly SectionService $sectionService
+        private readonly SectionService $sectionService,
+        private readonly FeeRateService $feeRates
     ) {
     }
 
@@ -109,6 +112,8 @@ class StudentController extends SchoolManagementController
             'section_name' => $s->section?->name ?? '-',
             'phone_no' => $s->phone_no ?? '-',
             'para_quantity' => $s->para_quantity !== null ? (float) $s->para_quantity : null,
+            'monthly_fee' => (float) $s->monthly_fee,
+            'food_charges' => $this->feeRates->paysForFood($s) ? (float) $s->food_charges : null,
             'status' => $s->status,
             'enrollment_status' => $s->enrollment_status ?? 'enrolled',
             'admission_date' => $s->admission_date?->format('Y-m-d') ?? '-',
@@ -248,6 +253,20 @@ class StudentController extends SchoolManagementController
         return response()->json([
             'success' => true,
             'para_quantity' => $studentModel->para_quantity !== null ? (float) $studentModel->para_quantity : null,
+        ]);
+    }
+
+    /**
+     * Switch a student between active and inactive from the list popup.
+     */
+    public function updateStatus(UpdateStudentStatusRequest $request, int $student): JsonResponse
+    {
+        $campusId = SchoolScopeService::getUserCampusId(auth()->user());
+        $model = Student::query()->when($campusId, fn ($q) => $q->where('campus_id', $campusId))->findOrFail($student);
+
+        return response()->json([
+            'success' => true,
+            'status' => $this->studentService->updateStatus($model, $request->boolean('status'))->status,
         ]);
     }
 

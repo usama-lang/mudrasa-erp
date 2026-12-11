@@ -46,10 +46,12 @@ class MenuService
             ],
             [
                 'id' => 'school-exams', 'label' => 'Exams & Results', 'icon' => 'lucide:file-check-2', 'priority' => 5,
-                'pattern' => 'school.exams.*|school.subjects.*',
+                'pattern' => 'school.hifz-exams.*|school.exams.*|school.subjects.*',
                 'children' => [
-                    ['Exams', 'lucide:file-check-2', 'school.exams.index', ['school_exam.view', 'school_exam.marks', 'school_exam.manage'], 1],
-                    ['Subjects', 'lucide:book-marked', 'school.subjects.index', 'school_exam.manage', 2],
+                    ['Hifz Exams', 'lucide:book-open-check', 'school.hifz-exams.index', ['school_exam.view', 'school_exam.marks', 'school_exam.manage'], 1],
+                    ['Hifz Exam Setup', 'lucide:sliders-horizontal', 'school.hifz-exams.setup', 'school_exam.manage', 2],
+                    ['Exams', 'lucide:file-check-2', 'school.exams.index', ['school_exam.view', 'school_exam.marks', 'school_exam.manage'], 3],
+                    ['Subjects', 'lucide:book-marked', 'school.subjects.index', 'school_exam.manage', 4],
                 ],
             ],
             [
@@ -184,7 +186,15 @@ class MenuService
                 'label' => bi('Fees'),
                 'icon' => 'lucide:wallet',
                 'route' => route('school.fees.index'),
-                'active' => Route::is('school.fees.*') && ! Route::is('school.fees.reports.*'),
+                'active' => Route::is('school.fees.*') && ! Route::is('school.fees.reports.*', 'school.fees.sheet'),
+                'priority' => 65,
+                'permissions' => ['school_fee.view'],
+            ]),
+            (new AdminMenuItem())->setAttributes([
+                'label' => bi('Student Fee List'),
+                'icon' => 'lucide:list-checks',
+                'route' => route('school.fees.sheet'),
+                'active' => Route::is('school.fees.sheet'),
                 'priority' => 65,
                 'permissions' => ['school_fee.view'],
             ]),

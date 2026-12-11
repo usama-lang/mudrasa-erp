@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\SchoolManagement\Database\Factories\StudentFactory;
 
@@ -105,6 +106,11 @@ class Student extends Model
     public function section(): BelongsTo
     {
         return $this->belongsTo(Section::class, 'section_id');
+    }
+
+    public function feeChanges(): HasMany
+    {
+        return $this->hasMany(StudentFeeChange::class, 'student_id');
     }
 
     public function user(): BelongsTo

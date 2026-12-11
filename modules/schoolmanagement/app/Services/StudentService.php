@@ -12,6 +12,10 @@ use Modules\SchoolManagement\Models\Student;
 
 class StudentService extends BaseService
 {
+    public function __construct(private readonly FeeRateService $rates)
+    {
+    }
+
     protected function getModelClass(): string
     {
         return Student::class;
@@ -63,7 +67,8 @@ class StudentService extends BaseService
             $studentData['food_at_madrasa'] = isset($data['food_at_madrasa']) ? (bool) $data['food_at_madrasa'] : false;
             $studentData = $this->handleFileUploads($studentData, $data, $student);
 
-            $student->update($studentData);
+            // A changed fee applies from this month; older months keep the old one.
+            $this->rates->update($student, $studentData, now()->format('Y-m'), auth()->id());
 
             return $student->fresh();
         });
@@ -110,6 +115,13 @@ class StudentService extends BaseService
         $student->update(['para_quantity' => $paraQuantity]);
 
         return $student->fresh();
+    }
+
+    public function updateStatus(Student $student, bool $status): Student
+    {
+        $student->update(['status' => $status]);
+
+        return $student;
     }
 
     private function mapStudentFields(array $data): array

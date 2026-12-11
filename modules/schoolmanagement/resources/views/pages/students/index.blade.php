@@ -48,13 +48,14 @@
                         <th class="px-3 py-2">{{ bi('Campus') }}</th>
                         <th class="px-3 py-2">{{ bi('Class') }}</th>
                         <th class="px-3 py-2">{{ bi('Phone') }}</th>
+                        <th class="px-3 py-2">{{ bi('Monthly Fee') }}</th>
                         <th class="px-3 py-2">{{ bi('Para Quantity') }}</th>
                         <th class="px-3 py-2" data-sort="status">{{ bi('Status') }}</th>
                         <th class="px-3 py-2">{{ bi('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody id="school-student-dt-body">
-                    <tr><td colspan="9" class="text-center py-6 text-gray-500">{{ bi('Loading...') }}</td></tr>
+                    <tr><td colspan="10" class="text-center py-6 text-gray-500">{{ bi('Loading...') }}</td></tr>
                 </tbody>
             </table>
         </div>
@@ -65,6 +66,11 @@
     @can('school_student.edit')
         @include('schoolmanagement::pages.students.partials.para-quantity-modal')
         @include('schoolmanagement::pages.students.partials.leave-modal')
+        @include('schoolmanagement::pages.students.partials.status-modal')
+    @endcan
+
+    @can('school_fee.set')
+        @include('schoolmanagement::pages.fees.partials.fee-modal')
     @endcan
 
     @push('scripts')
@@ -74,18 +80,32 @@
         tableId: 'school-student-dt',
         bodyId: 'school-student-dt-body',
         paginationId: 'school-student-dt-pagination',
-        columns: ['student_name','father_name','admission_no','campus_name','class_name','phone_no','para_quantity','status'],
+        columns: ['student_name','father_name','admission_no','campus_name','class_name','phone_no','monthly_fee','para_quantity','status'],
         renderRow: (item) => {
             const e = SchoolDatatable.e;
-            const statusBadge = item.status
+            const statusLabel = item.status
                 ? '<span class="badge badge-success">{{ bi('Active') }}</span>'
                 : '<span class="badge badge-default">{{ bi('Inactive') }}</span>';
+            const statusDetail = JSON.stringify({ id: item.id, name: item.student_name, status: !!item.status }).replace(/'/g, '&#39;');
+            const statusBadge = @can('school_student.edit')
+                `<button type="button" class="btn btn-default btn-xs" title="{{ bi('Change Status') }}" onclick='window.dispatchEvent(new CustomEvent("open-status-modal", { detail: ${statusDetail} }))'>${statusLabel} <iconify-icon icon="lucide:pencil" width="12" aria-hidden="true"></iconify-icon></button>`;
+            @else
+                statusLabel;
+            @endcan
             const paraValue = (item.para_quantity !== null && item.para_quantity !== undefined) ? item.para_quantity : '-';
             const detail = JSON.stringify({ id: item.id, name: item.student_name, value: item.para_quantity ?? null }).replace(/'/g, '&#39;');
             const paraCell = @can('school_student.edit')
                 `<button type="button" class="btn btn-default btn-xs" title="{{ bi('Update Para Quantity') }}" onclick='window.dispatchEvent(new CustomEvent("open-para-quantity-modal", { detail: ${detail} }))'>${paraValue} <iconify-icon icon="lucide:pencil" width="12" aria-hidden="true"></iconify-icon></button>`;
             @else
                 `${paraValue}`;
+            @endcan
+            const feeText = Number(item.monthly_fee).toLocaleString('en-US')
+                + (item.food_charges ? ` + ${Number(item.food_charges).toLocaleString('en-US')} {{ bi('Food') }}` : '');
+            const feeDetail = JSON.stringify({ ids: [item.id], name: item.student_name, fee: item.monthly_fee, food: item.food_charges }).replace(/'/g, '&#39;');
+            const feeCell = @can('school_fee.set')
+                `<button type="button" class="btn btn-default btn-xs" title="{{ bi('Edit Fee') }}" onclick='window.dispatchEvent(new CustomEvent("open-fee-modal", { detail: ${feeDetail} }))'>${feeText} <iconify-icon icon="lucide:pencil" width="12" aria-hidden="true"></iconify-icon></button>`;
+            @else
+                `${feeText}`;
             @endcan
             let actions = SchoolDatatable.actions({
                 @can('school_student.view')
@@ -114,6 +134,7 @@
                 <td class="px-3 py-1.5">${e(item.campus_name)}</td>
                 <td class="px-3 py-1.5">${e(item.class_name)}</td>
                 <td class="px-3 py-1.5 ltr">${e(item.phone_no)}</td>
+                <td class="px-3 py-1.5 tabular-nums">${feeCell}</td>
                 <td class="px-3 py-1.5">${paraCell}</td>
                 <td class="px-3 py-1.5">${statusBadge}</td>
                 <td class="px-3 py-1.5">${actions}</td>

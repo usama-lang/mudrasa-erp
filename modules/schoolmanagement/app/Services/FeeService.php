@@ -17,6 +17,10 @@ class FeeService
     /** How many months ahead can be paid in advance. */
     public const ADVANCE_MONTHS = 3;
 
+    public function __construct(private readonly FeeRateService $rates)
+    {
+    }
+
     /**
      * The student's current monthly charge split into fee and food.
      *
@@ -24,12 +28,7 @@ class FeeService
      */
     public function currentCharge(Student $student): array
     {
-        $monthlyFee = (float) $student->monthly_fee;
-        $food = ($student->residential_status === 'non_resident' && $student->food_at_madrasa)
-            ? (float) $student->food_charges
-            : 0.0;
-
-        return ['monthly_fee' => $monthlyFee, 'food_charges' => $food, 'total' => round($monthlyFee + $food, 2)];
+        return $this->rates->currentCharge($student);
     }
 
     /**
@@ -40,12 +39,8 @@ class FeeService
      */
     public function dues(Student $student): array
     {
-        $charge = $this->currentCharge($student);
         $thisMonth = now()->startOfMonth();
-        $start = ($student->admission_date ?? $thisMonth)->copy()->startOfMonth();
-        if ($start->greaterThan($thisMonth)) {
-            $start = $thisMonth->copy();
-        }
+        $start = $this->rates->firstMonth($student);
         $end = $thisMonth->copy()->addMonths(self::ADVANCE_MONTHS);
 
         $lines = FeePayment::query()
@@ -63,7 +58,7 @@ class FeeService
 
             $due = $monthLines->isNotEmpty()
                 ? (float) ($monthLines->first()->month_due ?? ((float) $monthLines->first()->monthly_fee + (float) $monthLines->first()->food_charges))
-                : $charge['total'];
+                : $this->rates->chargeFor($student, $key)['total'];
             $paid = (float) $monthLines->sum(fn ($l) => (float) $l->amount_paid + (float) $l->discount);
             $remaining = round(max($due - $paid, 0), 2);
 
@@ -134,7 +129,6 @@ class FeeService
                 'collected_by' => $userId,
             ]);
 
-            $charge = $this->currentCharge($student);
             $discountLeft = $discount;
             $amountLeft = $amount;
 
@@ -147,6 +141,7 @@ class FeeService
                 $discountLeft = round($discountLeft - $d, 2);
                 $amountLeft = round($amountLeft - $p, 2);
                 $isFirstLine = $due['paid'] <= 0;
+                $charge = $this->rates->chargeFor($student, $due['month']);
 
                 FeePayment::create([
                     'receipt_id' => $receipt->id,
